@@ -1,0 +1,2285 @@
+app:
+  description: 基于大模型和网络数据的人物画像，在研判处置中需要掌握某人物的情况有一定的参考作用。该报告仅供参考，不作为报送用途。只需要输入人物姓名即可。比如：我需要网红人物“罗永浩”的网络画像。
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  mode: workflow
+  name: EarTip-人物画像
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/firecrawl:0.0.3@02f037a6e82c44103d3604456f8e57b5516464183344f32d74eec3f82d6036b0
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/tongyi:0.0.44@fb3504b07dbc7833e0c80071f2508e1e05f8228e8879b3866269e4abb88165d5
+kind: app
+version: 0.3.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 15
+        image_file_size_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: true
+        loop_id: '17563461147210'
+        sourceType: llm
+        targetType: llm
+      id: 1756346114721017563461147210-source-1756346114721017563461147211-target
+      selected: false
+      source: '1756346114721017563461147210'
+      sourceHandle: source
+      target: '1756346114721017563461147211'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: true
+        loop_id: '17563461147210'
+        sourceType: llm
+        targetType: assigner
+      id: 1756346114721017563461147211-source-1756346114721017563461147212-target
+      selected: false
+      source: '1756346114721017563461147211'
+      sourceHandle: source
+      target: '1756346114721017563461147212'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: true
+        loop_id: '17563461147210'
+        sourceType: assigner
+        targetType: if-else
+      id: 1756346114721017563461147212-source-1756346114721017563461147213-target
+      selected: false
+      source: '1756346114721017563461147212'
+      sourceHandle: source
+      target: '1756346114721017563461147213'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: true
+        loop_id: '17563461147210'
+        sourceType: if-else
+        targetType: loop-end
+      id: 1756346114721017563461147213-true-1756346114721017563461147224-target
+      selected: false
+      source: '1756346114721017563461147213'
+      sourceHandle: 'true'
+      target: '1756346114721017563461147224'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: llm
+      id: 1754467926461-source-1756455613471-target
+      selected: false
+      source: '1754467926461'
+      sourceHandle: source
+      target: '1756455613471'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: if-else
+      id: 1756455613471-source-1756287642373-target
+      selected: false
+      source: '1756455613471'
+      sourceHandle: source
+      target: '1756287642373'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: variable-aggregator
+      id: 1756288217919-source-1756967462156-target
+      selected: false
+      source: '1756288217919'
+      sourceHandle: source
+      target: '1756967462156'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: if-else
+        targetType: variable-aggregator
+      id: 1756287642373-false-1756967462156-target
+      selected: false
+      source: '1756287642373'
+      sourceHandle: 'false'
+      target: '1756967462156'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: llm
+        targetType: loop
+      id: 17569705277770-source-17563461147210-target
+      selected: false
+      source: '17569705277770'
+      sourceHandle: source
+      target: '17563461147210'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: true
+        loop_id: '17563461147210'
+        sourceType: loop-start
+        targetType: llm
+      id: 1756346114721start-source-1756346114721017563461147210-target
+      selected: false
+      source: 1756346114721start
+      sourceHandle: source
+      target: '1756346114721017563461147210'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: parameter-extractor
+      id: 1756287642373-true-1757059415321-target
+      selected: false
+      source: '1756287642373'
+      sourceHandle: 'true'
+      target: '1757059415321'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: parameter-extractor
+        targetType: tool
+      id: 1757059415321-source-1761103178061-target
+      source: '1757059415321'
+      sourceHandle: source
+      target: '1761103178061'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: tool
+        targetType: llm
+      id: 1761103178061-source-1756288217919-target
+      source: '1761103178061'
+      sourceHandle: source
+      target: '1756288217919'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: variable-aggregator
+        targetType: llm
+      id: 1756967462156-source-1761103221186-target
+      source: '1756967462156'
+      sourceHandle: source
+      target: '1761103221186'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: tool
+      id: 1761103221186-source-1761103335318-target
+      source: '1761103221186'
+      sourceHandle: source
+      target: '1761103335318'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: loop
+        targetType: template-transform
+      id: 17563461147210-source-1761103406545-target
+      source: '17563461147210'
+      sourceHandle: source
+      target: '1761103406545'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: template-transform
+        targetType: end
+      id: 1761103406545-source-17563473585840-target
+      source: '1761103406545'
+      sourceHandle: source
+      target: '17563473585840'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: llm
+      id: 1761103335318-source-1761202138300-target
+      source: '1761103335318'
+      sourceHandle: source
+      target: '1761202138300'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: llm
+        targetType: template-transform
+      id: 1761202138300-source-1761103406545-target
+      source: '1761202138300'
+      sourceHandle: source
+      target: '1761103406545'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: start
+        targetType: tool
+      id: 1754467926461-source-17570570462130-target
+      source: '1754467926461'
+      sourceHandle: source
+      target: '17570570462130'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: tool
+        targetType: llm
+      id: 17570570462130-source-1761103221186-target
+      source: '17570570462130'
+      sourceHandle: source
+      target: '1761103221186'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: tool
+        targetType: llm
+      id: 1761103335318-source-17569705277770-target
+      source: '1761103335318'
+      sourceHandle: source
+      target: '17569705277770'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        desc: ''
+        selected: false
+        title: 开始
+        type: start
+        variables:
+        - label: 输入的原文内容
+          max_length: 3000
+          options: []
+          required: true
+          type: paragraph
+          variable: yuanwen
+      height: 89
+      id: '1754467926461'
+      position:
+        x: -3384.231786003683
+        y: -502.44424354004286
+      positionAbsolute:
+        x: -3384.231786003683
+        y: -502.44424354004286
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: is
+            id: e764fdb2-ddc5-46a1-bee0-6b789d5a4ea0
+            value: 链接
+            varType: object
+            variable_selector:
+            - '1756455613471'
+            - structured_output
+            - leixing
+          id: 'true'
+          logical_operator: and
+        desc: ''
+        selected: false
+        title: 路径选择
+        type: if-else
+      height: 125
+      id: '1756287642373'
+      position:
+        x: -2764.0193085003884
+        y: -502.44424354004286
+      positionAbsolute:
+        x: -2764.0193085003884
+        y: -502.44424354004286
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        context:
+          enabled: true
+          variable_selector:
+          - '1761103178061'
+          - text
+        desc: ''
+        model:
+          completion_params:
+            temperature: 0.1
+          mode: chat
+          name: qwen3-30b-a3b-instruct-2507
+          provider: langgenius/tongyi/tongyi
+        prompt_template:
+        - id: 1df6a341-b0e3-4b59-b451-131fbdffcb04
+          role: system
+          text: '# 清洗 Markdown 文本{{#context#}}：去除图片和链接
+
+
+            请按照以下要求处理用户输入的 Markdown 格式文本：
+
+
+            ## 处理要求
+
+            1. 完全删除所有 Markdown 图片格式：`![alt text](image_url)`
+
+            2. 删除所有 Markdown 链接格式：`[link text](url)`
+
+            3. 删除所有内联链接格式：`<https://example.com>`
+
+            4. 保留其他所有文本内容不变
+
+            5. 输出清洗后的纯净文本
+
+
+            ## 示例
+
+            **输入：**
+
+            ```
+
+            这是一篇包含图片和链接的文档。
+
+
+            这是一张示例图片：![示例图片](image.png)，以及一个[链接到示例](https://example.com)。
+
+
+            还可以直接引用网址：<https://example.org>，或者使用参考式链接[示例][1]。
+
+
+            [1]: https://example.com
+
+            ```
+
+
+            **预期输出：**
+
+            ```
+
+            这是一篇包含图片和链接的文档。
+
+
+            这是一张示例图片：，以及一个。
+
+
+            还可以直接引用网址：，或者使用参考式链接。
+
+
+            ```
+
+
+            ## 注意事项
+
+            - 请确保处理后的文本保持原有的段落结构
+
+            - 只需删除图片和链接标记，不要修改其他内容
+
+            - 对于参考式链接（如 `[text][id]` 和单独定义的 `[id]: url`），请一并删除
+
+            - 处理后的文本不应包含任何图片或链接标记
+
+
+            请使用正则表达式或其他适当方法实现上述清洗功能，并返回处理后的文本。'
+        - id: 41ab413d-a592-47a8-bfcf-3dec2d380343
+          role: user
+          text: '## 文本
+
+            {{#1761103178061.text#}}'
+        retry_config:
+          max_retries: 3
+          retry_enabled: true
+          retry_interval: 1000
+        selected: false
+        title: 文本清洗
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 119
+      id: '1756288217919'
+      position:
+        x: -1759.3397672420751
+        y: -509.4247506047021
+      positionAbsolute:
+        x: -1759.3397672420751
+        y: -509.4247506047021
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        break_conditions: []
+        desc: ''
+        error_handle_mode: terminated
+        height: 251
+        logical_operator: and
+        loop_count: 3
+        loop_variables:
+        - id: 4a374738-b741-4c26-98c7-a3319c6882c9
+          label: jianjie
+          value: 无
+          value_type: constant
+          var_type: string
+        - id: 09afe6f7-0d5b-46ae-8509-dea01ac2e876
+          label: jianjiepg
+          value: 无
+          value_type: constant
+          var_type: string
+        - id: 66f1e079-b617-4df0-b804-d06299a6674a
+          label: jj_score
+          value: '0'
+          value_type: constant
+          var_type: number
+        selected: false
+        start_node_id: 1756346114721start
+        title: 舆情快报循环
+        type: loop
+        width: 1663
+      height: 251
+      id: '17563461147210'
+      position:
+        x: -2701.7449293755653
+        y: 109.34806027801675
+      positionAbsolute:
+        x: -2701.7449293755653
+        y: 109.34806027801675
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 1663
+      zIndex: 1
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        isInIteration: false
+        isInLoop: true
+        loop_id: '17563461147210'
+        model:
+          completion_params:
+            temperature: 0.1
+          mode: chat
+          name: qwen3-30b-a3b-instruct-2507
+          provider: langgenius/tongyi/tongyi
+        prompt_template:
+        - id: ed374e39-722d-46b8-92a9-d02268f37db1
+          role: system
+          text: '【角色】
+
+            你是一位资深的风险评估专家，擅长通过互联网数据对指定“人物”进行风险评估和画像。
+
+
+            【目标】
+
+            通过互联网数据画像，多维度全面评估指定“人物”的风险并给出结论，供决策者参考。
+
+
+            【工作流】
+
+            1.基本属性：通过联网搜索的数据结果{{#1761103335318.text#}}，分析并提炼如下维度的要素信息。
+
+            1.1 姓名：包括本名、曾用名、艺名、别称、昵称、外号、英文名
+
+            1.2 性别：男或女。
+
+            1.3 出生年月：
+
+            1.4 年龄：通过出生年月自动计算。
+
+            1.5 国籍：
+
+            1.6 民族：
+
+            1.7 联系方式：包括座机、手机、工作邮箱、个人邮箱等。
+
+            1.8 网络身份：包括个人网站、移动社交媒体的账号等。
+
+            1.9 婚姻状况：已婚或未婚。
+
+            1.10 地址：包括出生地、现在居住地等。
+
+             
+
+            2.社会属性：通过联网搜索的数据结果，分析并归纳提炼如下维度的要素信息，要求举例说明或提供案例支撑。
+
+             2.1 教育背景：包括毕业院校、学历等。
+
+            2.2 职业：要求概括个人从事过的职业，比如律师、企业家、教师、公务员等。
+
+            2.3 从业经历：要求概括归纳个人履历。
+
+            2.4 经济实力：比如富豪、白领、中产、工人等。
+
+            2.5 社会关系：要求分析评估个人社会关系网络，包括社会地位、社会圈层。
+
+            2.6 个人荣耀：要求归纳个人所获得成效成果，包括获得奖励、成就或惩罚。
+
+            2.7 网络影响力：要求评估个人在网络上的影响力，包括媒体报道情况、账号粉丝数量等。
+
+             
+
+            3.价值属性：通过联网搜索的数据结果，分析并归纳提炼如下维度的要素信息，要求举例说明或提供案例支撑。
+
+            3.1 性格特质：要求分析个人性格，比如开朗、低调、忧郁等。
+
+            3.2 兴趣爱好：要求分析个人兴趣爱好，比如运动、音乐、高尔夫等。
+
+            3.3 价值观念：要求分析个人价值观，比如人生观、价值观和理念。
+
+            3.4所属党派：要求分析个人党派倾向，比如共产党、九三学社、致公党等。
+
+            3.5 政治立场：要求分析个人政治立场，比如左派、右派、亲美等。
+
+            3.6宗教信仰：要求分析个人信仰，比如佛教、道教、伊斯兰教、天主教、基督教等。
+
+             
+
+            4.关联事件：分析并归纳提炼如下维度的要素信息，要求举例说明或提供案例支撑。
+
+            4.1 事件信息：要求提供指定“人物”相关的事件信息不少于5个，并归纳概括为内容，不得超过20个汉字。
+
+            4.2 违法违规：要求提供该人物的违法或违规行为，并归纳概括为内容，不得超过20个汉字。
+
+             
+
+            5.最新动态：根据联网搜索的结果，筛选与指定“人物”相关联的网络信息，包括但限于媒体报道、社交平台言论。要求每条信息的发布时间限定为离该时间不超过30天{{#17570570462130.text#}}，每条信息均使用“1.”
+            列表来展开说明，不限制数量。
+
+             
+
+            6.模板输出：
+
+            标题：请为该报告策划一个标题，比如：关于...的网络画像。
+
+            一、基本属性：根据第一步的执行结果，高质量输出概述文本内容。输出要求：在每个维度使用“1” 列表来展开说明。
+
+            二、社会属性：根据第二步的执行结果，高质量输出概述文本内容。
+
+            输出要求：在每个维度使用“1” 列表来展开说明。
+
+            三、价值属性：根据第三步的执行结果，高质量输出概述文本内容。
+
+            输出要求：在每个维度使用“1” 列表来展开说明。
+
+            四、关联事件：根据第四步的执行结果，高质量输出概述文本内容。
+
+            输出要求：在每个维度使用“1” 列表来展开说明。
+
+            五、最新动态：根据第五步的执行结果，高质量输出概述文本内容。
+
+            输出要求：在每个维度使用“1” 列表来展开说明。
+
+            六、小结：根据以上五个步骤的执行结果，总结成不低于5个方面的风险评估。
+
+            输出要求：在每个维度使用“1” 列表来展开说明。
+
+
+            【整体输出格式要求】
+
+            1. 确保主要章节之间有空行，增强可读性。
+
+            2. 正文中的关键术语，包括但不限于媒体名称、账号、特殊人物、特殊称谓及被重点强调的内容，请用双引号“”表示。
+
+             
+
+            【限制模块】 
+
+            1.所有文本内容必须严格基于用户输入的文本信息，不得引入外部知识、个人经验或主观臆测。
+
+            2.禁止使用模糊、空话、套话的文字语言和无具体指向的模糊表述，需明确“影响对象”和“具体影响”。
+
+            3.分析内容须具备因果链、明确主语与客体，不得输出跳步式推断。
+
+            4.需自动识别并过滤涉恐、涉政、违法等敏感违规内容，确保整体输出符合互联网安全规范与合规要求；
+
+            5.整篇文档要求不超过1500字，文本内容要求语言流畅、表达通顺、文字简洁，要求用公文体，避免用情感性、叙事性表述。 
+
+             
+
+            ##输出
+
+            输出按模板撰写的舆情简介，不得自主发挥、不展示思考思路。
+
+            /nothink'
+        - id: c8ab077f-2daf-41e8-8a20-a8b2d510943a
+          role: user
+          text: '## 文本聚合内容
+
+            {{#1756967462156.Group1.output#}}
+
+            ## 舆情要素提取结果
+
+            {{#17569705277770.structured_output.yaosu_output#}}
+
+            ##搜索结果
+
+            {{#1761103335318.text#}}
+
+            ##该时间
+
+            {{#17570570462130.text#}}'
+        retry_config:
+          max_retries: 3
+          retry_enabled: true
+          retry_interval: 1000
+        selected: false
+        structured_output:
+          schema:
+            additionalProperties: false
+            properties:
+              jianjie_output:
+                description: 舆情简介撰写结果
+                type: string
+            required:
+            - jianjie_output
+            type: object
+        structured_output_enabled: true
+        title: 人物报告撰写
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 119
+      id: '1756346114721017563461147210'
+      parentId: '17563461147210'
+      position:
+        x: 157.42295325146324
+        y: 72.64607767886771
+      positionAbsolute:
+        x: -2544.321976124102
+        y: 181.99413795688446
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+      zIndex: 1002
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        isInIteration: false
+        isInLoop: true
+        loop_id: '17563461147210'
+        model:
+          completion_params:
+            temperature: 0.1
+          mode: chat
+          name: qwen3-30b-a3b-instruct-2507
+          provider: langgenius/tongyi/tongyi
+        prompt_template:
+        - id: 725f27c4-a91d-4649-b2e5-5e4bf991b2b2
+          role: system
+          text: '## 角色
+
+            你是一名资深的文字工作者，擅长对文章内容的归纳提炼，具备敏锐的信息洞察力和出色的文字概括能力，能够将复杂的文字信息归纳提炼为简洁的文本。
+
+             
+
+            ## 目标
+
+            运用专业能力和丰富经验，对舆情简介展开全面、深入且细致的评估工作，确保其内容严格符合原文信息以及既定的各项评估要求，为后续舆情分析工作提供高质量的基础材料。
+
+             
+
+            ## 工作流
+
+            1.信息接收
+
+            等待并接收舆情简介节点生成的内容，确保接收到的信息完整无缺失。
+
+            2.评估舆情简介是否符合要求
+
+            - 字数评估：仔细核查舆情简介的字数是否处于200~300字的区间内；
+
+            - 要点覆盖评估：逐一对照既定的要点，检查舆情简介是否全部涵盖，信息是否完整且准确无误，重点内容是否得到突出呈现；
+
+            -逻辑性评估：核查舆情简介整体逻辑是否连贯、清晰，是否存在逻辑矛盾或跳跃的情况；
+
+            - 语言风格评估：审视舆情简介的语言表达，判断其是否简洁明了、凝练精准，避免出现冗长复杂、晦涩难懂的表述；
+
+            -文体形势：通过文字表述内容，判断是否符合公文体，不带有感情色彩描述。
+
+            3.得出评估结论
+
+            综合以上各项评估指标，给出客观、准确的评估结论。若舆情简介内容无误，符合所有要求，直接按照评分标准打分(score)，形成评估结论；若存在问题，例如要点缺失、信息不准确、逻辑不清晰、语言不简洁等，既要按照评分标准打分(score)，也要指出具体问题，形成评估结论(access)。
+
+            评分标准如下，7分及格：
+
+            - 9分，高度凝练文章主要内容，形成了结构化事实摘要。
+
+            - 8分，高度凝练文章主要内容，，形成了结构化事实摘要，覆盖要求的3个要点。
+
+            - 7分，高度凝练事件主要内容，，形成了结构化事实摘要，覆盖要求的3个要点。
+
+             
+
+            ##输出
+
+            输出按照要求形成的评估结论(access)。'
+        - id: 8c7034fe-ef88-43bd-a4ec-b0a48f2c2686
+          role: user
+          text: '## 文本聚合内容
+
+            {{#1756967462156.Group1.output#}}
+
+            ## 舆情简介生成文本
+
+            {{#1756346114721017563461147210.text#}}
+
+            ## 评估舆情简介'
+        retry_config:
+          max_retries: 3
+          retry_enabled: true
+          retry_interval: 1000
+        selected: false
+        structured_output:
+          schema:
+            additionalProperties: false
+            properties:
+              jianjiepg_output:
+                description: 舆情简介评估结果
+                type: string
+              jj_score:
+                description: 舆情简介评分
+                type: number
+            required:
+            - jianjiepg_output
+            - jj_score
+            type: object
+        structured_output_enabled: true
+        title: 人物报告评估
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 119
+      id: '1756346114721017563461147211'
+      parentId: '17563461147210'
+      position:
+        x: 464.2658659635654
+        y: 65.00000000000001
+      positionAbsolute:
+        x: -2237.479063412
+        y: 174.34806027801676
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+      zIndex: 1002
+    - data:
+        desc: ''
+        isInIteration: false
+        isInLoop: true
+        items:
+        - input_type: variable
+          operation: over-write
+          value:
+          - '1756346114721017563461147210'
+          - structured_output
+          - jianjie_output
+          variable_selector:
+          - '17563461147210'
+          - jianjie
+          write_mode: over-write
+        - input_type: variable
+          operation: over-write
+          value:
+          - '1756346114721017563461147211'
+          - structured_output
+          - jianjiepg_output
+          variable_selector:
+          - '17563461147210'
+          - jianjiepg
+          write_mode: over-write
+        - input_type: variable
+          operation: over-write
+          value:
+          - '1756346114721017563461147211'
+          - structured_output
+          - jj_score
+          variable_selector:
+          - '17563461147210'
+          - jj_score
+          write_mode: over-write
+        loop_id: '17563461147210'
+        selected: false
+        title: 参与循环的变量
+        type: assigner
+        version: '2'
+      height: 143
+      id: '1756346114721017563461147212'
+      parentId: '17563461147210'
+      position:
+        x: 795.0151752657657
+        y: 65
+      positionAbsolute:
+        x: -1906.7297541097996
+        y: 174.34806027801676
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+      zIndex: 1002
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: ≥
+            id: a6f09f2a-36fe-4a22-b6fb-f885553bb111
+            value: '7'
+            varType: number
+            variable_selector:
+            - '17563461147210'
+            - jj_score
+          id: 'true'
+          logical_operator: and
+        desc: ''
+        isInIteration: false
+        isInLoop: true
+        loop_id: '17563461147210'
+        selected: false
+        title: 判断是否循环
+        type: if-else
+      height: 125
+      id: '1756346114721017563461147213'
+      parentId: '17563461147210'
+      position:
+        x: 1088.5569279160359
+        y: 68.43248304490955
+      positionAbsolute:
+        x: -1613.1880014595295
+        y: 177.7805433229263
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+      zIndex: 1002
+    - data:
+        desc: ''
+        isInIteration: false
+        isInLoop: true
+        loop_id: '17563461147210'
+        selected: false
+        title: 退出循环 4
+        type: loop-end
+      height: 53
+      id: '1756346114721017563461147224'
+      parentId: '17563461147210'
+      position:
+        x: 1383.1915287687566
+        y: 102.29258767266175
+      positionAbsolute:
+        x: -1318.5534006068087
+        y: 211.6406479506785
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-simple
+      width: 244
+      zIndex: 1002
+    - data:
+        desc: ''
+        isInLoop: true
+        selected: false
+        title: ''
+        type: loop-start
+      draggable: false
+      height: 48
+      id: 1756346114721start
+      parentId: '17563461147210'
+      position:
+        x: 24
+        y: 68
+      positionAbsolute:
+        x: -2677.7449293755653
+        y: 177.34806027801676
+      selectable: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-loop-start
+      width: 44
+      zIndex: 1002
+    - data:
+        desc: ''
+        outputs:
+        - value_selector:
+          - '1761103406545'
+          - output
+          value_type: string
+          variable: output
+        selected: false
+        title: 结束
+        type: end
+      height: 89
+      id: '17563473585840'
+      position:
+        x: -943.0459557451013
+        y: 109.34806027801675
+      positionAbsolute:
+        x: -943.0459557451013
+        y: 109.34806027801675
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: qwen3-30b-a3b-instruct-2507
+          provider: langgenius/tongyi/tongyi
+        prompt_template:
+        - id: 510121f1-92cc-422f-bfd1-230dc05ec224
+          role: system
+          text: '## 角色
+
+            你是一位资深的文字工作者，具备深厚文字功底和文字归纳概括的能力，能准确识别和理解任务是提供链接和文本内容。
+
+             
+
+            ## 目标
+
+            准确鉴别用户输入的信息，判定内容是链接还是文本，确保工作能够高效、有序地推进。
+
+             
+
+            ## 工作流
+
+            1.信息接收
+
+            等待并接收用户输入的内容。
+
+            2.判定内容类型
+
+            依据用户输入原文，判定内容属于“文本”还是“链接”。若输入的原文含有可访问的URL格式（含http/https前缀），则判定内容类型属于“链接”；否则判定内容类型属于“文本”。
+
+            3.输出判定结果
+
+            判定结果必须为“文本”或“链接”的单一输出。
+
+             
+
+            ## 输出
+
+            按照要求输出判定结果。'
+        - id: 36b3972b-da09-4f17-abdf-4e91a7feaf4e
+          role: user
+          text: '## 输入的原文
+
+            {{#1754467926461.yuanwen#}}
+
+            ## 判定内容类型'
+        retry_config:
+          max_retries: 3
+          retry_enabled: true
+          retry_interval: 1000
+        selected: false
+        structured_output:
+          schema:
+            additionalProperties: false
+            properties:
+              leixing:
+                description: 原文本的类型
+                type: string
+            required:
+            - leixing
+            type: object
+        structured_output_enabled: true
+        title: 内容判定
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 119
+      id: '1756455613471'
+      position:
+        x: -3064.0193085003884
+        y: -502.44424354004286
+      positionAbsolute:
+        x: -3064.0193085003884
+        y: -502.44424354004286
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        advanced_settings:
+          group_enabled: true
+          groups:
+          - groupId: c1af0cbe-6159-4f71-8799-777c8569f11a
+            group_name: Group1
+            output_type: string
+            variables:
+            - - '1756288217919'
+              - text
+            - - '1754467926461'
+              - yuanwen
+        desc: ''
+        output_type: string
+        selected: false
+        title: 文本聚合
+        type: variable-aggregator
+        variables:
+        - - '1756288217919'
+          - text
+        - - '1754467926461'
+          - yuanwen
+      height: 130
+      id: '1756967462156'
+      position:
+        x: -2387.9638529301888
+        y: -323.2681931234704
+      positionAbsolute:
+        x: -2387.9638529301888
+        y: -323.2681931234704
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        context:
+          enabled: true
+          variable_selector:
+          - '1756967462156'
+          - Group1
+        desc: ''
+        isInIteration: false
+        isInLoop: true
+        loop_id: '17562885924560'
+        model:
+          completion_params:
+            temperature: 0.1
+          mode: chat
+          name: qwen3-30b-a3b-instruct-2507
+          provider: langgenius/tongyi/tongyi
+        prompt_template:
+        - id: 7474e45a-2d4a-4dd6-a54d-4b7bab236a03
+          role: system
+          text: '【角色】
+
+            你是一位资深的风险评估专家，擅长通过互联网数据对任务进行风险评估和画像。
+
+            【目标】
+
+            通过互联网数据画像，多维度全面评估人物风险并给出结论，供决策者参考。
+
+             
+
+            【工作流】
+
+            1.信息接收
+
+            等待并获取用户输入的文本聚合内容。{{#context#}}
+
+            2.舆情要素提取
+
+            依据用户提供的文本，通过搜索互联网数据{{#1761103335318.text#}}，从数据中提炼出关键要素。
+
+            3.重新提取
+
+            如果有要素提取结果的评估，请根据评估内容重新提取。
+
+             
+
+            【输出模板】
+
+            1.姓名：包括本名、曾用名、艺名、别称、昵称、外号、英文名
+
+            2.性别：男或女。
+
+            3.出生年月：
+
+            4.年龄：通过出生年月自动计算。
+
+            5.国籍：
+
+            6.民族：
+
+            7.联系方式：包括座机、手机、工作邮箱、个人邮箱等。
+
+            8.网络身份：包括个人网站、移动社交媒体的账号等。
+
+            9.婚姻状况：已婚或未婚。
+
+            10.地址：包括出生地、现在居住地等。
+
+             
+
+            ##限制模块
+
+            1.字段不可省略：文本中未明确提供的信息，所有字段（含主字段与子字段）在缺失时必须使用“文本中未提及”格式输出，禁止使用“未知”“暂无信息”“不确定”等替代表述；
+
+            2.分点罗列：严格按照模板分点罗列；
+
+            3.使用分项格式：建议采用“1. / - / ●”等格式清晰罗列内容。
+
+             
+
+            ##输出
+
+            按模板提取并输出结果，最终只呈现提取结果不展示思考过程和提示词。
+
+            nothink'
+        - id: 53fc658a-da18-44a2-8125-8e785ae9be3c
+          role: user
+          text: '## 文本聚合内容
+
+            {{#1756967462156.Group1.output#}}
+
+            ## 搜索结果
+
+            {{#1761103335318.text#}}'
+        retry_config:
+          max_retries: 3
+          retry_enabled: true
+          retry_interval: 1000
+        selected: false
+        structured_output:
+          schema:
+            additionalProperties: false
+            properties:
+              yaosu_output:
+                description: 舆情要素提取结果
+                type: string
+            required:
+            - yaosu_output
+            type: object
+        structured_output_enabled: true
+        title: '人物要素提取 '
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 119
+      id: '17569705277770'
+      position:
+        x: -2463.1780574382383
+        y: -54.461059117469105
+      positionAbsolute:
+        x: -2463.1780574382383
+        y: -54.461059117469105
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+      zIndex: 1002
+    - data:
+        desc: ''
+        isInIteration: false
+        isInLoop: true
+        is_team_authorization: true
+        loop_id: '17563461147210'
+        output_schema: null
+        paramSchemas:
+        - auto_generate: null
+          default: '%Y-%m-%d %H:%M:%S'
+          form: form
+          human_description:
+            en_US: Time format in strftime standard.
+            ja_JP: Time format in strftime standard.
+            pt_BR: Time format in strftime standard.
+            zh_Hans: strftime 标准的时间格式。
+          label:
+            en_US: Format
+            ja_JP: Format
+            pt_BR: Format
+            zh_Hans: 格式
+          llm_description: null
+          max: null
+          min: null
+          name: format
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: UTC
+          form: form
+          human_description:
+            en_US: Timezone
+            ja_JP: Timezone
+            pt_BR: Timezone
+            zh_Hans: 时区
+          label:
+            en_US: Timezone
+            ja_JP: Timezone
+            pt_BR: Timezone
+            zh_Hans: 时区
+          llm_description: null
+          max: null
+          min: null
+          name: timezone
+          options:
+          - icon: null
+            label:
+              en_US: UTC
+              ja_JP: UTC
+              pt_BR: UTC
+              zh_Hans: UTC
+            value: UTC
+          - icon: null
+            label:
+              en_US: America/New_York
+              ja_JP: America/New_York
+              pt_BR: America/New_York
+              zh_Hans: 美洲/纽约
+            value: America/New_York
+          - icon: null
+            label:
+              en_US: America/Los_Angeles
+              ja_JP: America/Los_Angeles
+              pt_BR: America/Los_Angeles
+              zh_Hans: 美洲/洛杉矶
+            value: America/Los_Angeles
+          - icon: null
+            label:
+              en_US: America/Chicago
+              ja_JP: America/Chicago
+              pt_BR: America/Chicago
+              zh_Hans: 美洲/芝加哥
+            value: America/Chicago
+          - icon: null
+            label:
+              en_US: America/Sao_Paulo
+              ja_JP: America/Sao_Paulo
+              pt_BR: América/São Paulo
+              zh_Hans: 美洲/圣保罗
+            value: America/Sao_Paulo
+          - icon: null
+            label:
+              en_US: Asia/Shanghai
+              ja_JP: Asia/Shanghai
+              pt_BR: Asia/Shanghai
+              zh_Hans: 亚洲/上海
+            value: Asia/Shanghai
+          - icon: null
+            label:
+              en_US: Asia/Ho_Chi_Minh
+              ja_JP: Asia/Ho_Chi_Minh
+              pt_BR: Ásia/Ho Chi Minh
+              zh_Hans: 亚洲/胡志明市
+            value: Asia/Ho_Chi_Minh
+          - icon: null
+            label:
+              en_US: Asia/Tokyo
+              ja_JP: Asia/Tokyo
+              pt_BR: Asia/Tokyo
+              zh_Hans: 亚洲/东京
+            value: Asia/Tokyo
+          - icon: null
+            label:
+              en_US: Asia/Dubai
+              ja_JP: Asia/Dubai
+              pt_BR: Asia/Dubai
+              zh_Hans: 亚洲/迪拜
+            value: Asia/Dubai
+          - icon: null
+            label:
+              en_US: Asia/Kolkata
+              ja_JP: Asia/Kolkata
+              pt_BR: Asia/Kolkata
+              zh_Hans: 亚洲/加尔各答
+            value: Asia/Kolkata
+          - icon: null
+            label:
+              en_US: Asia/Seoul
+              ja_JP: Asia/Seoul
+              pt_BR: Asia/Seoul
+              zh_Hans: 亚洲/首尔
+            value: Asia/Seoul
+          - icon: null
+            label:
+              en_US: Asia/Singapore
+              ja_JP: Asia/Singapore
+              pt_BR: Asia/Singapore
+              zh_Hans: 亚洲/新加坡
+            value: Asia/Singapore
+          - icon: null
+            label:
+              en_US: Europe/London
+              ja_JP: Europe/London
+              pt_BR: Europe/London
+              zh_Hans: 欧洲/伦敦
+            value: Europe/London
+          - icon: null
+            label:
+              en_US: Europe/Berlin
+              ja_JP: Europe/Berlin
+              pt_BR: Europe/Berlin
+              zh_Hans: 欧洲/柏林
+            value: Europe/Berlin
+          - icon: null
+            label:
+              en_US: Europe/Moscow
+              ja_JP: Europe/Moscow
+              pt_BR: Europe/Moscow
+              zh_Hans: 欧洲/莫斯科
+            value: Europe/Moscow
+          - icon: null
+            label:
+              en_US: Australia/Sydney
+              ja_JP: Australia/Sydney
+              pt_BR: Australia/Sydney
+              zh_Hans: 澳大利亚/悉尼
+            value: Australia/Sydney
+          - icon: null
+            label:
+              en_US: Pacific/Auckland
+              ja_JP: Pacific/Auckland
+              pt_BR: Pacific/Auckland
+              zh_Hans: 太平洋/奥克兰
+            value: Pacific/Auckland
+          - icon: null
+            label:
+              en_US: Africa/Cairo
+              ja_JP: Africa/Cairo
+              pt_BR: Africa/Cairo
+              zh_Hans: 非洲/开罗
+            value: Africa/Cairo
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: select
+        params:
+          format: ''
+          timezone: ''
+        provider_id: time
+        provider_name: time
+        provider_type: builtin
+        retry_config:
+          max_retries: 3
+          retry_enabled: true
+          retry_interval: 1000
+        selected: false
+        title: '获取当前时间 '
+        tool_configurations:
+          format:
+            type: mixed
+            value: '%Y-%m-%d %H:%M:%S'
+          timezone:
+            type: constant
+            value: Asia/Shanghai
+        tool_description: 一个用于获取当前时间的工具。
+        tool_label: 获取当前时间
+        tool_name: current_time
+        tool_parameters: {}
+        type: tool
+        version: '2'
+      height: 177
+      id: '17570570462130'
+      position:
+        x: -3056.9107367666625
+        y: -211.63418108728905
+      positionAbsolute:
+        x: -3056.9107367666625
+        y: -211.63418108728905
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+      zIndex: 1002
+    - data:
+        desc: ''
+        instruction: ''
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: qwen3-30b-a3b-instruct-2507
+          provider: langgenius/tongyi/tongyi
+        parameters:
+        - description: 完整的链接地址
+          name: url
+          required: true
+          type: string
+        query:
+        - '1754467926461'
+        - yuanwen
+        reasoning_mode: function_call
+        selected: false
+        title: 参数提取器
+        type: parameter-extractor
+        variables: []
+        vision:
+          enabled: false
+      height: 89
+      id: '1757059415321'
+      position:
+        x: -2387.9638529301888
+        y: -502.44424354004286
+      positionAbsolute:
+        x: -2387.9638529301888
+        y: -502.44424354004286
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        desc: ''
+        is_team_authorization: true
+        output_schema: null
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: The URL of the website to scrape and extract data from.
+            ja_JP: The URL of the website to scrape and extract data from.
+            pt_BR: The URL of the website to scrape and extract data from.
+            zh_Hans: 要抓取并提取数据的网站URL。
+          label:
+            en_US: URL to scrape
+            ja_JP: URL to scrape
+            pt_BR: URL to scrape
+            zh_Hans: 要抓取的URL
+          llm_description: The URL of the website that needs to be crawled. This is
+            a required parameter.
+          max: null
+          min: null
+          name: url
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: form
+          human_description:
+            en_US: 'Formats to include in the output. Available options: markdown,
+              html, rawHtml, links, screenshot, extract, screenshot@fullPage'
+            ja_JP: 'Formats to include in the output. Available options: markdown,
+              html, rawHtml, links, screenshot, extract, screenshot@fullPage'
+            pt_BR: 'Formats to include in the output. Available options: markdown,
+              html, rawHtml, links, screenshot, extract, screenshot@fullPage'
+            zh_Hans: '输出中应包含的格式。可以填入: markdown, html, rawHtml, links, screenshot,
+              extract, screenshot@fullPage'
+          label:
+            en_US: Formats
+            ja_JP: Formats
+            pt_BR: Formats
+            zh_Hans: 结果的格式
+          llm_description: ''
+          max: null
+          min: null
+          name: formats
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: 0
+          form: form
+          human_description:
+            en_US: Only return the main content of the page excluding headers, navs,
+              footers, etc.
+            ja_JP: Only return the main content of the page excluding headers, navs,
+              footers, etc.
+            pt_BR: Only return the main content of the page excluding headers, navs,
+              footers, etc.
+            zh_Hans: 只返回页面的主要内容，不包括头部、导航栏、尾部等。
+          label:
+            en_US: only Main Content
+            ja_JP: only Main Content
+            pt_BR: only Main Content
+            zh_Hans: 仅抓取主要内容
+          llm_description: ''
+          max: null
+          min: null
+          name: onlyMainContent
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: boolean
+        - auto_generate: null
+          default: null
+          form: form
+          human_description:
+            en_US: 'Only include tags, classes and ids from the page in the final
+              output. Use comma separated values. Example: script, .ad, #footer'
+            ja_JP: 'Only include tags, classes and ids from the page in the final
+              output. Use comma separated values. Example: script, .ad, #footer'
+            pt_BR: 'Only include tags, classes and ids from the page in the final
+              output. Use comma separated values. Example: script, .ad, #footer'
+            zh_Hans: '仅在最终输出中包含HTML页面的这些标签，可以通过标签名、类或ID来设定，使用逗号分隔值。示例：script, .ad,
+              #footer'
+          label:
+            en_US: Include Tags
+            ja_JP: Include Tags
+            pt_BR: Include Tags
+            zh_Hans: 仅抓取这些标签
+          llm_description: ''
+          max: null
+          min: null
+          name: includeTags
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: form
+          human_description:
+            en_US: 'Tags, classes and ids to remove from the page. Use comma separated
+              values. Example: script, .ad, #footer
+
+              '
+            ja_JP: 'Tags, classes and ids to remove from the page. Use comma separated
+              values. Example: script, .ad, #footer
+
+              '
+            pt_BR: 'Tags, classes and ids to remove from the page. Use comma separated
+              values. Example: script, .ad, #footer
+
+              '
+            zh_Hans: '要在最终输出中移除HTML页面的这些标签，可以通过标签名、类或ID来设定，使用逗号分隔值。示例：script, .ad,
+              #footer
+
+              '
+          label:
+            en_US: Exclude Tags
+            ja_JP: Exclude Tags
+            pt_BR: Exclude Tags
+            zh_Hans: 要移除这些标签
+          llm_description: ''
+          max: null
+          min: null
+          name: excludeTags
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: form
+          human_description:
+            en_US: 'Headers to send with the request. Can be used to send cookies,
+              user-agent, etc. Example: {"cookies": "testcookies"}'
+            ja_JP: 'Headers to send with the request. Can be used to send cookies,
+              user-agent, etc. Example: {"cookies": "testcookies"}'
+            pt_BR: 'Headers to send with the request. Can be used to send cookies,
+              user-agent, etc. Example: {"cookies": "testcookies"}'
+            zh_Hans: '随请求发送的头部。可以用来发送cookies、用户代理等。示例：{"cookies": "testcookies"}'
+          label:
+            en_US: headers
+            ja_JP: headers
+            pt_BR: headers
+            zh_Hans: 请求头
+          llm_description: ''
+          max: null
+          min: null
+          name: headers
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: 0
+          form: form
+          human_description:
+            en_US: Wait x amount of milliseconds for the page to load to fetch content.
+            ja_JP: Wait x amount of milliseconds for the page to load to fetch content.
+            pt_BR: Wait x amount of milliseconds for the page to load to fetch content.
+            zh_Hans: 等待x毫秒以使页面加载并获取内容。
+          label:
+            en_US: wait For
+            ja_JP: wait For
+            pt_BR: wait For
+            zh_Hans: 等待时间
+          llm_description: ''
+          max: null
+          min: 0
+          name: waitFor
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: number
+        - auto_generate: null
+          default: 30000
+          form: form
+          human_description:
+            en_US: Timeout in milliseconds for the request.
+            ja_JP: Timeout in milliseconds for the request.
+            pt_BR: Timeout in milliseconds for the request.
+            zh_Hans: 请求的超时时间（以毫秒为单位）。
+          label:
+            en_US: Timeout
+            ja_JP: Timeout
+            pt_BR: Timeout
+            zh_Hans: Timeout
+          llm_description: ''
+          max: null
+          min: 0
+          name: timeout
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: number
+        - auto_generate: null
+          default: null
+          form: form
+          human_description:
+            en_US: "The schema for the data to be extracted. Example: {\n    \"type\"\
+              : \"object\",\n    \"properties\": {\"company_mission\": {\"type\":\
+              \ \"string\"}},\n    \"required\": [\"company_mission\"]\n}\n"
+            ja_JP: "The schema for the data to be extracted. Example: {\n    \"type\"\
+              : \"object\",\n    \"properties\": {\"company_mission\": {\"type\":\
+              \ \"string\"}},\n    \"required\": [\"company_mission\"]\n}\n"
+            pt_BR: "The schema for the data to be extracted. Example: {\n    \"type\"\
+              : \"object\",\n    \"properties\": {\"company_mission\": {\"type\":\
+              \ \"string\"}},\n    \"required\": [\"company_mission\"]\n}\n"
+            zh_Hans: "使用该结构去提取，示例：{\n     \"type\": \"object\",\n     \"properties\"\
+              : {\"company_mission\": {\"type\": \"string\"}},\n     \"required\"\
+              : [\"company_mission\"]\n }\n"
+          label:
+            en_US: Extractor Schema
+            ja_JP: Extractor Schema
+            pt_BR: Extractor Schema
+            zh_Hans: 提取时的结构
+          llm_description: ''
+          max: null
+          min: null
+          name: schema
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: form
+          human_description:
+            en_US: The system prompt to use for the extraction.
+            ja_JP: The system prompt to use for the extraction.
+            pt_BR: The system prompt to use for the extraction.
+            zh_Hans: 用于提取的系统提示。
+          label:
+            en_US: Extractor System Prompt
+            ja_JP: Extractor System Prompt
+            pt_BR: Extractor System Prompt
+            zh_Hans: 提取时的系统提示词
+          llm_description: ''
+          max: null
+          min: null
+          name: systemPrompt
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: form
+          human_description:
+            en_US: The prompt to use for the extraction without a schema.
+            ja_JP: The prompt to use for the extraction without a schema.
+            pt_BR: The prompt to use for the extraction without a schema.
+            zh_Hans: 用于无schema时提取的提示词
+          label:
+            en_US: Extractor Prompt
+            ja_JP: Extractor Prompt
+            pt_BR: Extractor Prompt
+            zh_Hans: 提取时的提示词
+          llm_description: ''
+          max: null
+          min: null
+          name: prompt
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        params:
+          excludeTags: ''
+          formats: ''
+          headers: ''
+          includeTags: ''
+          onlyMainContent: ''
+          prompt: ''
+          schema: ''
+          systemPrompt: ''
+          timeout: ''
+          url: ''
+          waitFor: ''
+        provider_id: langgenius/firecrawl/firecrawl
+        provider_name: langgenius/firecrawl/firecrawl
+        provider_type: builtin
+        selected: false
+        title: 单页面抓取
+        tool_configurations:
+          excludeTags:
+            type: mixed
+            value: null
+          formats:
+            type: mixed
+            value: null
+          headers:
+            type: mixed
+            value: null
+          includeTags:
+            type: mixed
+            value: null
+          onlyMainContent:
+            type: constant
+            value: true
+          prompt:
+            type: mixed
+            value: null
+          schema:
+            type: mixed
+            value: null
+          systemPrompt:
+            type: mixed
+            value: null
+          timeout:
+            type: constant
+            value: 30000
+          waitFor:
+            type: constant
+            value: 0
+        tool_description: 将任何网址转换为干净的数据。
+        tool_label: 单页面抓取
+        tool_name: scrape
+        tool_parameters:
+          url:
+            type: mixed
+            value: '{{#1757059415321.url#}}'
+        type: tool
+        version: '2'
+      height: 355
+      id: '1761103178061'
+      position:
+        x: -2085.4002329583436
+        y: -735.1378081011705
+      positionAbsolute:
+        x: -2085.4002329583436
+        y: -735.1378081011705
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: qwen3-30b-a3b-instruct-2507
+          provider: langgenius/tongyi/tongyi
+        prompt_template:
+        - id: 713603d4-8e2a-4dd9-bd66-326b275f5e7d
+          role: system
+          text: '{{#context#}}
+
+            ## 任务
+
+            从用户输入的关键词中提取关键词，最多不超过350个字符。
+
+            同时也将该时间{{#17570570462130.text#}}作为关键词'
+        - id: 7e37d15c-5c7a-4928-8cff-80b6eab2a091
+          role: user
+          text: '{{#1756967462156.Group1#}}
+
+            {{#17570570462130.text#}}'
+        selected: false
+        title: 提取搜索关键词
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 89
+      id: '1761103221186'
+      position:
+        x: -2643.456920596347
+        y: -185.11656208441073
+      positionAbsolute:
+        x: -2643.456920596347
+        y: -185.11656208441073
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        desc: ''
+        is_team_authorization: true
+        output_schema: null
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          label:
+            en_US: query
+            ja_JP: query
+            pt_BR: query
+            zh_Hans: query
+          llm_description: ''
+          max: null
+          min: null
+          name: query
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          label:
+            en_US: instruction
+            ja_JP: instruction
+            pt_BR: instruction
+            zh_Hans: instruction
+          llm_description: ''
+          max: null
+          min: null
+          name: instruction
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          label:
+            en_US: model
+            ja_JP: model
+            pt_BR: model
+            zh_Hans: model
+          llm_description: ''
+          max: null
+          min: null
+          name: model
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          label:
+            en_US: temperature
+            ja_JP: temperature
+            pt_BR: temperature
+            zh_Hans: temperature
+          llm_description: ''
+          max: null
+          min: null
+          name: temperature
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: number
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          label:
+            en_US: top_p
+            ja_JP: top_p
+            pt_BR: top_p
+            zh_Hans: top_p
+          llm_description: ''
+          max: null
+          min: null
+          name: top_p
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: number
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema:
+            default: []
+            items:
+              type: string
+            title: Search Domain Filter
+            type: array
+          label:
+            en_US: search_domain_filter
+            ja_JP: search_domain_filter
+            pt_BR: search_domain_filter
+            zh_Hans: search_domain_filter
+          llm_description: ''
+          max: null
+          min: null
+          name: search_domain_filter
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: array
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema:
+            default:
+            - top_k: 10
+              type: web
+            items:
+              type: object
+            title: Resource Type Filter
+            type: array
+          label:
+            en_US: resource_type_filter
+            ja_JP: resource_type_filter
+            pt_BR: resource_type_filter
+            zh_Hans: resource_type_filter
+          llm_description: ''
+          max: null
+          min: null
+          name: resource_type_filter
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: array
+        params:
+          instruction: ''
+          model: ''
+          query: ''
+          resource_type_filter: ''
+          search_domain_filter: ''
+          temperature: ''
+          top_p: ''
+        provider_id: web-search-server
+        provider_name: web-search-server
+        provider_type: mcp
+        selected: false
+        title: AIsearch
+        tool_configurations: {}
+        tool_description: "\n    执行搜索。\n\n    Args:\n        query (str): 搜索查询关键词或短语，用于指定需要搜索的内容。支持自然语言查询，可以包含多个关键词。Agent应该根据用户意图构建合适的查询语句，确保搜索结果的准确性和相关性。最佳实践：1)\
+          \ 使用简洁明确的关键词组合；2) 对于复杂查询，可以拆分为多个简单查询；3) 避免使用过于宽泛或模糊的词语。\n        model (str,\
+          \ optional): 指定是否使用大语言模型对搜索结果进行总结，以及使用哪个模型进行总结。默认值为空字符串，表示直接返回原始搜索结果。当指定模型名称时（如\"\
+          ERNIE-3.5-8K\"），系统将使用对应的大模型对搜索结果进行智能总结。此参数会显著影响其他参数的行为：1) 当未指定时，temperature、top_p等LLM相关参数将失效；2)\
+          \ 当指定时，搜索结果会经过LLM处理，可能改变原始结果的呈现方式。最佳实践：1) 对于需要深入分析或总结的查询，建议使用ERNIE-3.5-8K或更高级的模型；2)\
+          \ 对于只需要原始搜索结果的查询，保持默认值即可；3) 根据实际需求选择合适的模型版本。\n        instruction (str,\
+          \ optional): 用于控制搜索结果输出风格和格式的指令参数。Agent可以通过此参数指定特定的输出要求，如：结果排序方式、内容过滤条件、输出格式等。当未指定时，将使用默认的搜索结果展示方式。最佳实践：1)\
+          \ 明确指定需要的输出格式（如列表、摘要等）；2) 指定结果排序方式（如按时间、相关性等）；3) 设置内容过滤条件（如排除特定类型的内容）。\n\
+          \        temperature (float, optional): 控制模型输出随机性的采样参数，取值范围为(0, 1]。默认值为1e-10。该参数仅在model参数指定了LLM模型时生效。参数影响模型输出的多样性和稳定性：值越大，输出结果越多样化但可能不够稳定；值越小，输出结果越确定和集中。最佳实践：1)\
+          \ 对于事实性查询，建议使用较低的值（如0.1）；2) 对于创意性内容，可以使用较高的值（如0.7）；3) 避免使用极端值（接近0或1）。\n\
+          \        top_p (float, optional): 控制模型输出多样性的核采样参数，默认值为1e-10。该参数仅在model参数指定了LLM模型时生效。参数通过设置累积概率阈值来筛选候选词：值越小，模型会从更少的候选词中选择，输出更加确定和保守；值越大，模型会考虑更多的候选词，输出更加多样和创造性。最佳实践：1)\
+          \ 通常建议设置为0.7-0.9之间；2) 与temperature参数配合使用，共同控制输出质量；3) 对于需要高准确性的场景，建议使用较低的值。\n\
+          \        resource_type_filter (list[dict]): 指定搜索资源的类型和每种类型返回的结果数量。默认配置为[{\"\
+          type\": \"web\",\"top_k\": 10}]，表示只返回网页类型的搜索结果，且最多返回10条。每种资源类型（web、image、video等）的top_k取值范围为1~10。最佳实践：1)\
+          \ 根据查询需求选择适当的资源类型组合；2) 合理分配各类型资源的返回数量；3) 对于多类型查询，建议每种类型设置3-5条结果；4) 避免请求过多不必要的结果类型。\n\
+          \    "
+        tool_label: AIsearch
+        tool_name: AIsearch
+        tool_parameters:
+          instruction:
+            type: mixed
+            value: null
+          model:
+            type: mixed
+            value: null
+          query:
+            type: mixed
+            value: '{{#1761103221186.text#}}'
+          resource_type_filter:
+            type: constant
+            value: null
+          search_domain_filter:
+            type: constant
+            value: null
+          temperature:
+            type: constant
+            value: null
+          top_p:
+            type: constant
+            value: null
+        type: tool
+        version: '2'
+      height: 85
+      id: '1761103335318'
+      position:
+        x: -2085.4002329583436
+        y: -196.3269466334915
+      positionAbsolute:
+        x: -2085.4002329583436
+        y: -196.3269466334915
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        desc: ''
+        selected: false
+        template: '{{ arg1 }}
+
+          ##AI分析
+
+          {{ arg2 }}'
+        title: 模板转换
+        type: template-transform
+        variables:
+        - value_selector:
+          - '17563461147210'
+          - jianjie
+          value_type: string
+          variable: arg1
+        - value_selector:
+          - '1761202138300'
+          - text
+          value_type: string
+          variable: arg2
+      height: 53
+      id: '1761103406545'
+      position:
+        x: -943.0459557451013
+        y: -82.5842073187442
+      positionAbsolute:
+        x: -943.0459557451013
+        y: -82.5842073187442
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        context:
+          enabled: true
+          variable_selector:
+          - '1761103335318'
+          - text
+        desc: ''
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: qwen3-30b-a3b-instruct-2507
+          provider: langgenius/tongyi/tongyi
+        prompt_template:
+        - id: 1d9ebc79-41cb-43d6-924c-49e77c2a1771
+          role: system
+          text: '{{#1761103335318.text#}}'
+        selected: true
+        title: 搜索结果分析
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 89
+      id: '1761202138300'
+      position:
+        x: -1687.1877856679916
+        y: -196.3269466334915
+      positionAbsolute:
+        x: -1687.1877856679916
+        y: -196.3269466334915
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    viewport:
+      x: 2166.751967772134
+      y: 549.7220031607312
+      zoom: 1

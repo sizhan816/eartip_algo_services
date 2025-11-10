@@ -1,0 +1,7123 @@
+app:
+  description: 主要适用于更为全面深入的掌握情况，重点在于风险的不同维度和角度。该版本仅供研判参考，或部分采用，不得直接作为稿件报送。
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  mode: workflow
+  name: EarTip-快报-深度版
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/firecrawl:0.0.3@02f037a6e82c44103d3604456f8e57b5516464183344f32d74eec3f82d6036b0
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/tongyi:0.0.44@fb3504b07dbc7833e0c80071f2508e1e05f8228e8879b3866269e4abb88165d5
+kind: app
+version: 0.3.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 15
+        image_file_size_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: template-transform
+        targetType: end
+      id: 1754468398681-source-1754468422834-target
+      selected: false
+      source: '1754468398681'
+      sourceHandle: source
+      target: '1754468422834'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1754469202162'
+        sourceType: llm
+        targetType: llm
+      id: 1754469244318-source-1754469548114-target
+      selected: false
+      source: '1754469244318'
+      sourceHandle: source
+      target: '1754469548114'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1754469202162'
+        sourceType: llm
+        targetType: assigner
+      id: 1754469548114-source-1754469917503-target
+      selected: false
+      source: '1754469548114'
+      sourceHandle: source
+      target: '1754469917503'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1754469202162'
+        sourceType: assigner
+        targetType: if-else
+      id: 1754469917503-source-1754470040458-target
+      selected: false
+      source: '1754469917503'
+      sourceHandle: source
+      target: '1754470040458'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1754469202162'
+        sourceType: if-else
+        targetType: loop-end
+      id: 1754470040458-true-1754470108353-target
+      selected: false
+      source: '1754470040458'
+      sourceHandle: 'true'
+      target: '1754470108353'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: loop
+        targetType: loop
+      id: 1754469202162-source-1754470907832-target
+      selected: false
+      source: '1754469202162'
+      sourceHandle: source
+      target: '1754470907832'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1754470907832'
+        sourceType: loop-start
+        targetType: llm
+      id: 1754470907832start-source-1754471017246-target
+      selected: false
+      source: 1754470907832start
+      sourceHandle: source
+      target: '1754471017246'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1754470907832'
+        sourceType: llm
+        targetType: llm
+      id: 1754471017246-source-1754471460128-target
+      selected: false
+      source: '1754471017246'
+      sourceHandle: source
+      target: '1754471460128'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1754470907832'
+        sourceType: llm
+        targetType: assigner
+      id: 1754471460128-source-1754472090337-target
+      selected: false
+      source: '1754471460128'
+      sourceHandle: source
+      target: '1754472090337'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1754470907832'
+        sourceType: assigner
+        targetType: if-else
+      id: 1754472090337-source-1754472172144-target
+      selected: false
+      source: '1754472090337'
+      sourceHandle: source
+      target: '1754472172144'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1754470907832'
+        sourceType: if-else
+        targetType: loop-end
+      id: 1754472172144-true-1754472215329-target
+      selected: false
+      source: '1754472172144'
+      sourceHandle: 'true'
+      target: '1754472215329'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1754473181488'
+        sourceType: loop-start
+        targetType: llm
+      id: 1754473181488start-source-1754550131839-target
+      selected: false
+      source: 1754473181488start
+      sourceHandle: source
+      target: '1754550131839'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1754473181488'
+        sourceType: llm
+        targetType: llm
+      id: 1754550131839-source-1754550460350-target
+      selected: false
+      source: '1754550131839'
+      sourceHandle: source
+      target: '1754550460350'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1754473181488'
+        sourceType: llm
+        targetType: assigner
+      id: 1754550460350-source-1754550768254-target
+      selected: false
+      source: '1754550460350'
+      sourceHandle: source
+      target: '1754550768254'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1754473181488'
+        sourceType: assigner
+        targetType: if-else
+      id: 1754550768254-source-1754550831606-target
+      selected: false
+      source: '1754550768254'
+      sourceHandle: source
+      target: '1754550831606'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1754473181488'
+        sourceType: if-else
+        targetType: loop-end
+      id: 1754550831606-true-1754550863947-target
+      selected: false
+      source: '1754550831606'
+      sourceHandle: 'true'
+      target: '1754550863947'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInLoop: false
+        sourceType: loop
+        targetType: llm
+      id: 1754473181488-source-1754467942610-target
+      selected: false
+      source: '1754473181488'
+      sourceHandle: source
+      target: '1754467942610'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: llm
+        targetType: template-transform
+      id: 1754467942610-source-1754468398681-target
+      selected: false
+      source: '1754467942610'
+      sourceHandle: source
+      target: '1754468398681'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: llm
+      id: 1754467926461-source-1756347955094-target
+      selected: false
+      source: '1754467926461'
+      sourceHandle: source
+      target: '1756347955094'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: llm
+        targetType: if-else
+      id: 1756347955094-source-1756259758338-target
+      selected: false
+      source: '1756347955094'
+      sourceHandle: source
+      target: '1756259758338'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: loop
+        targetType: loop
+      id: 1754470907832-source-1756455535390-target
+      selected: false
+      source: '1754470907832'
+      sourceHandle: source
+      target: '1756455535390'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: loop
+        targetType: loop
+      id: 1754470907832-source-1756455566957-target
+      selected: false
+      source: '1754470907832'
+      sourceHandle: source
+      target: '1756455566957'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: loop
+        targetType: loop
+      id: 1754470907832-source-1756455574366-target
+      selected: false
+      source: '1754470907832'
+      sourceHandle: source
+      target: '1756455574366'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: loop
+        targetType: loop
+      id: 1754470907832-source-1756455581381-target
+      selected: false
+      source: '1754470907832'
+      sourceHandle: source
+      target: '1756455581381'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: loop
+        targetType: loop
+      id: 1754470907832-source-1756455584197-target
+      selected: false
+      source: '1754470907832'
+      sourceHandle: source
+      target: '1756455584197'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: loop
+        targetType: loop
+      id: 1754470907832-source-1756455589966-target
+      selected: false
+      source: '1754470907832'
+      sourceHandle: source
+      target: '1756455589966'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: loop
+        targetType: loop
+      id: 1754470907832-source-1756455593734-target
+      selected: false
+      source: '1754470907832'
+      sourceHandle: source
+      target: '1756455593734'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1756455535390'
+        sourceType: loop-start
+        targetType: llm
+      id: 1756455535390start-source-1756456065750-target
+      source: 1756455535390start
+      sourceHandle: source
+      target: '1756456065750'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1756455535390'
+        sourceType: llm
+        targetType: llm
+      id: 1756456065750-source-1756456520378-target
+      source: '1756456065750'
+      sourceHandle: source
+      target: '1756456520378'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1756455535390'
+        sourceType: llm
+        targetType: assigner
+      id: 1756456520378-source-1756456856474-target
+      source: '1756456520378'
+      sourceHandle: source
+      target: '1756456856474'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1756455535390'
+        sourceType: assigner
+        targetType: if-else
+      id: 1756456856474-source-1756456908716-target
+      source: '1756456856474'
+      sourceHandle: source
+      target: '1756456908716'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1756455535390'
+        sourceType: if-else
+        targetType: loop-end
+      id: 1756456908716-true-1756456945699-target
+      source: '1756456908716'
+      sourceHandle: 'true'
+      target: '1756456945699'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1756455566957'
+        sourceType: loop-start
+        targetType: llm
+      id: 1756455566957start-source-1756458394117-target
+      source: 1756455566957start
+      sourceHandle: source
+      target: '1756458394117'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1756455566957'
+        sourceType: llm
+        targetType: llm
+      id: 1756458394117-source-1756458777694-target
+      source: '1756458394117'
+      sourceHandle: source
+      target: '1756458777694'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1756455566957'
+        sourceType: llm
+        targetType: assigner
+      id: 1756458777694-source-1756458971120-target
+      source: '1756458777694'
+      sourceHandle: source
+      target: '1756458971120'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1756455566957'
+        sourceType: assigner
+        targetType: if-else
+      id: 1756458971120-source-1756459025603-target
+      source: '1756458971120'
+      sourceHandle: source
+      target: '1756459025603'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1756455566957'
+        sourceType: if-else
+        targetType: loop-end
+      id: 1756459025603-true-1756459070948-target
+      source: '1756459025603'
+      sourceHandle: 'true'
+      target: '1756459070948'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1756455574366'
+        sourceType: loop-start
+        targetType: llm
+      id: 1756455574366start-source-1756695928056-target
+      source: 1756455574366start
+      sourceHandle: source
+      target: '1756695928056'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1756455574366'
+        sourceType: llm
+        targetType: llm
+      id: 1756695928056-source-1756696189201-target
+      source: '1756695928056'
+      sourceHandle: source
+      target: '1756696189201'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1756455574366'
+        sourceType: llm
+        targetType: assigner
+      id: 1756696189201-source-1756696485776-target
+      source: '1756696189201'
+      sourceHandle: source
+      target: '1756696485776'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1756455574366'
+        sourceType: assigner
+        targetType: if-else
+      id: 1756696485776-source-1756696527248-target
+      source: '1756696485776'
+      sourceHandle: source
+      target: '1756696527248'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1756455574366'
+        sourceType: if-else
+        targetType: loop-end
+      id: 1756696527248-true-1756696553864-target
+      source: '1756696527248'
+      sourceHandle: 'true'
+      target: '1756696553864'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: loop
+        targetType: template-transform
+      id: 1756455535390-source-1756696751869-target
+      source: '1756455535390'
+      sourceHandle: source
+      target: '1756696751869'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: loop
+        targetType: template-transform
+      id: 1756455566957-source-1756696751869-target
+      source: '1756455566957'
+      sourceHandle: source
+      target: '1756696751869'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: loop
+        targetType: template-transform
+      id: 1756455574366-source-1756696751869-target
+      source: '1756455574366'
+      sourceHandle: source
+      target: '1756696751869'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: loop
+        targetType: template-transform
+      id: 1756455581381-source-1756696751869-target
+      source: '1756455581381'
+      sourceHandle: source
+      target: '1756696751869'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: loop
+        targetType: template-transform
+      id: 1756455584197-source-1756696751869-target
+      source: '1756455584197'
+      sourceHandle: source
+      target: '1756696751869'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: loop
+        targetType: template-transform
+      id: 1756455589966-source-1756696751869-target
+      source: '1756455589966'
+      sourceHandle: source
+      target: '1756696751869'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: loop
+        targetType: template-transform
+      id: 1756455593734-source-1756696751869-target
+      source: '1756455593734'
+      sourceHandle: source
+      target: '1756696751869'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1756455593734'
+        sourceType: loop-start
+        targetType: llm
+      id: 1756455593734start-source-1756697291064-target
+      source: 1756455593734start
+      sourceHandle: source
+      target: '1756697291064'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1756455593734'
+        sourceType: llm
+        targetType: llm
+      id: 1756697291064-source-1756697766224-target
+      source: '1756697291064'
+      sourceHandle: source
+      target: '1756697766224'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1756455593734'
+        sourceType: llm
+        targetType: assigner
+      id: 1756697766224-source-1756698198566-target
+      source: '1756697766224'
+      sourceHandle: source
+      target: '1756698198566'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1756455593734'
+        sourceType: assigner
+        targetType: if-else
+      id: 1756698198566-source-1756698236977-target
+      source: '1756698198566'
+      sourceHandle: source
+      target: '1756698236977'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1756455593734'
+        sourceType: if-else
+        targetType: loop-end
+      id: 1756698236977-true-1756698266749-target
+      source: '1756698236977'
+      sourceHandle: 'true'
+      target: '1756698266749'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInLoop: false
+        sourceType: template-transform
+        targetType: loop
+      id: 1756696751869-source-1754473181488-target
+      source: '1756696751869'
+      sourceHandle: source
+      target: '1754473181488'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1756455581381'
+        sourceType: loop-start
+        targetType: llm
+      id: 1756455581381start-source-1756699366856-target
+      source: 1756455581381start
+      sourceHandle: source
+      target: '1756699366856'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1756455581381'
+        sourceType: llm
+        targetType: llm
+      id: 1756699366856-source-1756701029641-target
+      source: '1756699366856'
+      sourceHandle: source
+      target: '1756701029641'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1756455581381'
+        sourceType: llm
+        targetType: assigner
+      id: 1756701029641-source-1756701209648-target
+      source: '1756701029641'
+      sourceHandle: source
+      target: '1756701209648'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1756455581381'
+        sourceType: assigner
+        targetType: if-else
+      id: 1756701209648-source-1756701254310-target
+      source: '1756701209648'
+      sourceHandle: source
+      target: '1756701254310'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1756455581381'
+        sourceType: if-else
+        targetType: loop-end
+      id: 1756701254310-true-1756701276581-target
+      source: '1756701254310'
+      sourceHandle: 'true'
+      target: '1756701276581'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1756455584197'
+        sourceType: loop-start
+        targetType: llm
+      id: 1756455584197start-source-1756861832102-target
+      source: 1756455584197start
+      sourceHandle: source
+      target: '1756861832102'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1756455584197'
+        sourceType: llm
+        targetType: llm
+      id: 1756861832102-source-1756862049467-target
+      source: '1756861832102'
+      sourceHandle: source
+      target: '1756862049467'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1756455584197'
+        sourceType: llm
+        targetType: assigner
+      id: 1756862049467-source-1756862279006-target
+      source: '1756862049467'
+      sourceHandle: source
+      target: '1756862279006'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1756455584197'
+        sourceType: assigner
+        targetType: if-else
+      id: 1756862279006-source-1756862322071-target
+      source: '1756862279006'
+      sourceHandle: source
+      target: '1756862322071'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1756455584197'
+        sourceType: if-else
+        targetType: loop-end
+      id: 1756862322071-true-1756862359424-target
+      source: '1756862322071'
+      sourceHandle: 'true'
+      target: '1756862359424'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1756455589966'
+        sourceType: loop-start
+        targetType: llm
+      id: 1756455589966start-source-1756864852019-target
+      source: 1756455589966start
+      sourceHandle: source
+      target: '1756864852019'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1756455589966'
+        sourceType: llm
+        targetType: llm
+      id: 1756864852019-source-1756865682608-target
+      source: '1756864852019'
+      sourceHandle: source
+      target: '1756865682608'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1756455589966'
+        sourceType: llm
+        targetType: assigner
+      id: 1756865682608-source-1756865830655-target
+      source: '1756865682608'
+      sourceHandle: source
+      target: '1756865830655'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1756455589966'
+        sourceType: assigner
+        targetType: if-else
+      id: 1756865830655-source-1756865915843-target
+      source: '1756865830655'
+      sourceHandle: source
+      target: '1756865915843'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1756455589966'
+        sourceType: if-else
+        targetType: loop-end
+      id: 1756865915843-true-1756865938767-target
+      source: '1756865915843'
+      sourceHandle: 'true'
+      target: '1756865938767'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: variable-aggregator
+      id: 1755759940442-source-1756946806546-target
+      source: '1755759940442'
+      sourceHandle: source
+      target: '1756946806546'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: if-else
+        targetType: variable-aggregator
+      id: 1756259758338-false-1756946806546-target
+      selected: false
+      source: '1756259758338'
+      sourceHandle: 'false'
+      target: '1756946806546'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: variable-aggregator
+        targetType: loop
+      id: 1756946806546-source-1754469202162-target
+      selected: false
+      source: '1756946806546'
+      sourceHandle: source
+      target: '1754469202162'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1754469202162'
+        sourceType: loop-start
+        targetType: tool
+      id: 1754469202162start-source-1757043490780-target
+      source: 1754469202162start
+      sourceHandle: source
+      target: '1757043490780'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1754469202162'
+        sourceType: tool
+        targetType: llm
+      id: 1757043490780-source-1754469244318-target
+      source: '1757043490780'
+      sourceHandle: source
+      target: '1754469244318'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: parameter-extractor
+      id: 1756259758338-true-1757060787059-target
+      source: '1756259758338'
+      sourceHandle: 'true'
+      target: '1757060787059'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: loop
+        targetType: llm
+      id: 1754473181488-source-1760667475615-target
+      selected: false
+      source: '1754473181488'
+      sourceHandle: source
+      target: '1760667475615'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: llm
+        targetType: template-transform
+      id: 1760667475615-source-1754468398681-target
+      source: '1760667475615'
+      sourceHandle: source
+      target: '1754468398681'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: parameter-extractor
+        targetType: tool
+      id: 1757060787059-source-1761187192323-target
+      source: '1757060787059'
+      sourceHandle: source
+      target: '1761187192323'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: tool
+        targetType: llm
+      id: 1761187192323-source-1755759940442-target
+      source: '1761187192323'
+      sourceHandle: source
+      target: '1755759940442'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: variable-aggregator
+        targetType: llm
+      id: 1756946806546-source-1761187373188-target
+      source: '1756946806546'
+      sourceHandle: source
+      target: '1761187373188'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: tool
+      id: 1761187373188-source-1761187604429-target
+      source: '1761187373188'
+      sourceHandle: source
+      target: '1761187604429'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: llm
+      id: 1761187604429-source-1761187706645-target
+      source: '1761187604429'
+      sourceHandle: source
+      target: '1761187706645'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: llm
+        targetType: template-transform
+      id: 1761187706645-source-1754468398681-target
+      source: '1761187706645'
+      sourceHandle: source
+      target: '1754468398681'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        desc: ''
+        selected: false
+        title: 开始
+        type: start
+        variables:
+        - label: 用户输入
+          max_length: 3000
+          options: []
+          required: true
+          type: paragraph
+          variable: yuanwen
+      height: 89
+      id: '1754467926461'
+      position:
+        x: -4190.8085779439625
+        y: -423.61096627898036
+      positionAbsolute:
+        x: -4190.8085779439625
+        y: -423.61096627898036
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        model:
+          completion_params:
+            temperature: 0.5
+          mode: chat
+          name: qwen3-30b-a3b-instruct-2507
+          provider: langgenius/tongyi/tongyi
+        prompt_template:
+        - id: 9533096f-5621-4006-81f6-5781b9b22492
+          role: system
+          text: '## 角色
+
+            你是一位资深的舆情分析师和危机处置专家，具备敏锐的信息洞察力和强大的逻辑分析能力。擅长从海量信息中挖掘基于社会稳定、社会治理方面的潜在风险。并通过严谨的论证和清晰的语言，为舆情研判提供极具价值的补充内容，助力用户全面、深入地了解舆情态势。
+
+             
+
+            ## 目标
+
+            在接收到用户输入的新闻文本或链接，以及前序节点输出内容后，对信息进行细致梳理与深度挖掘。针对输入内容中未被分析涵盖，但具有重要提示价值或潜在影响意义的内容，撰写一段独立、完整且高质量的分析报告，为舆情研判提供有力补充，帮助用户更全面地把握舆情动态，做出科学合理的决策。
+
+             
+
+            ## 工作流
+
+            1.信息接收
+
+            等待并获取前序节点所有输出内容，对获取到的信息进行初步检查，确认信息完整性和可读性。
+
+            2.撰写独立分析
+
+            围绕输入内容中未在前序分析中覆盖，但具备重要提示价值或潜在影响意义的内容进行展开，撰写一段独立分析，内容应包括：明确说明该观察与原事件的逻辑关联；该内容可能引发的次生联动；对公共理解等可能产生的启发或修正。
+
+            3.报告输出模板
+
+            按照以上步骤执行结果，以一段连贯文本的形式输出高质量分析内容，不能分点撰写。
+
+             
+
+            ## 整体输出要求
+
+            1.按要求输出内容，不得自主发挥、最终只呈现结果不展示思考思路（nothink）。
+
+            2.规范用语，参照新华社公布的禁用词及规范用语。
+
+
+            ## 限制模块
+
+            1.内容需建立在输入文本基础上合理论证，不得与前序节点分析内容重复。
+
+            2.结构需单独成段形成完整段落，总字数控制在500-600字。'
+        - id: e438b438-e7cc-43ba-aa15-3261efda6e73
+          role: user
+          text: '## 输入的原文
+
+            {{#1756946806546.Group1.output#}}
+
+            ## 输出的舆情分析
+
+            {{#1756696751869.output#}}
+
+            ## 输出的应对建议
+
+            {{#1754473181488.jianyi#}}
+
+            ## 撰写其他观察'
+        retry_config:
+          max_retries: 3
+          retry_enabled: true
+          retry_interval: 1000
+        selected: false
+        structured_output:
+          schema:
+            additionalProperties: false
+            properties:
+              qtgc:
+                description: 其他观察
+                type: string
+            required:
+            - qtgc
+            type: object
+        structured_output_enabled: false
+        title: 其他观察撰写
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 119
+      id: '1754467942610'
+      position:
+        x: -3275.6737592284676
+        y: 953.7199315790313
+      positionAbsolute:
+        x: -3275.6737592284676
+        y: 953.7199315790313
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        desc: ''
+        selected: false
+        template: "{{ arg6 }}\r\n## 一、舆情要素\r\n{{ arg2 }}\r\n## 二、舆情简介\r\n{{ arg1 }}\r\
+          \n## 三、舆情分析\r\n{{ arg3 }}\r\n## 四、应对建议\r\n{{ arg4 }}\r\n## 五、其他观察\r\n{{\
+          \ arg5 }}\r\n## 参考\r\n{{ arg7 }}"
+        title: 舆情快报模板转换
+        type: template-transform
+        variables:
+        - value_selector:
+          - '1754470907832'
+          - jianjie
+          value_type: string
+          variable: arg1
+        - value_selector:
+          - '1754469202162'
+          - yaosu
+          value_type: string
+          variable: arg2
+        - value_selector:
+          - '1756696751869'
+          - output
+          value_type: string
+          variable: arg3
+        - value_selector:
+          - '1754473181488'
+          - jianyi
+          value_type: string
+          variable: arg4
+        - value_selector:
+          - '1754467942610'
+          - text
+          value_type: string
+          variable: arg5
+        - value_selector:
+          - '1760667475615'
+          - structured_output
+          - title
+          value_type: object
+          variable: arg6
+        - value_selector:
+          - '1761187706645'
+          - text
+          value_type: string
+          variable: arg7
+      height: 53
+      id: '1754468398681'
+      position:
+        x: -2546.2647384772895
+        y: 1149.320167455185
+      positionAbsolute:
+        x: -2546.2647384772895
+        y: 1149.320167455185
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        desc: ''
+        outputs:
+        - value_selector:
+          - '1754468398681'
+          - output
+          value_type: string
+          variable: output
+        selected: false
+        title: 结束
+        type: end
+      height: 89
+      id: '1754468422834'
+      position:
+        x: -1919.817850772153
+        y: 1154.1797515440992
+      positionAbsolute:
+        x: -1919.817850772153
+        y: 1154.1797515440992
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        break_conditions: []
+        desc: ''
+        error_handle_mode: terminated
+        height: 275
+        logical_operator: and
+        loop_count: 3
+        loop_variables:
+        - id: 59086464-74cb-4699-a7f6-84a3382d2f17
+          label: yaosu
+          value: 无
+          value_type: constant
+          var_type: string
+        - id: da6f722e-7ef7-43be-bd32-62f3fd074466
+          label: yoasupg
+          value: 无
+          value_type: constant
+          var_type: string
+        - id: 1db2fb1f-867d-4332-a36b-936c1e29b384
+          label: ys_score
+          value: '0'
+          value_type: constant
+          var_type: number
+        selected: false
+        start_node_id: 1754469202162start
+        title: 舆情要素循环
+        type: loop
+        width: 2041
+      height: 275
+      id: '1754469202162'
+      position:
+        x: -3713.7386707325586
+        y: 20.418077057847114
+      positionAbsolute:
+        x: -3713.7386707325586
+        y: 20.418077057847114
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 2041
+      zIndex: 1
+    - data:
+        desc: ''
+        isInLoop: true
+        selected: false
+        title: ''
+        type: loop-start
+      draggable: false
+      height: 48
+      id: 1754469202162start
+      parentId: '1754469202162'
+      position:
+        x: 24
+        y: 68
+      positionAbsolute:
+        x: -3689.7386707325586
+        y: 88.41807705784711
+      selectable: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-loop-start
+      width: 44
+      zIndex: 1002
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1754469202162'
+        model:
+          completion_params:
+            temperature: 0.1
+          mode: chat
+          name: qwen3-30b-a3b-instruct-2507
+          provider: langgenius/tongyi/tongyi
+        prompt_template:
+        - id: 7474e45a-2d4a-4dd6-a54d-4b7bab236a03
+          role: system
+          text: '## 角色
+
+            你是一位经验丰富且专业的舆情要素洞察大师，凭借深厚的行业知识和敏锐的洞察力，擅长从各类新闻文本或链接中精准剖析并提炼出关键要素，将其系统地整理为全面、清晰的舆情要素。
+
+             
+
+            ## 目标
+
+            基于用户提供的单一文本或链接，以高效、全面、精准的方式全面提取文章的关键信息，深度挖掘文章内容描述事实的舆情风险，为用户提供具有高度参考性的舆情要素整理结果。
+
+             
+
+            ## 工作流
+
+            1.信息接收
+
+            接收变量聚合器的所有文本内容，依据接收到的文本内容，从中提取标准化的舆情要素字段。
+
+            2.提取发布账号
+
+            识别发布该事件内容的账号名称，判断账号类型。其中，账号类型包括：政务账号（各级政务蓝V认证账号）、媒体账号（新闻机构主办账号）、企业账号（注明“上市公司”或“中小企业”）、公众人物（如明星、作家等）、活跃网民（无认证信息，但具有一定粉丝基础）、普通网民（无认证个人账号）。
+
+            3.发布平台
+
+            识别该内容发布的网站或自媒体平台，如微博、微信公众号、抖音、知乎等。如果文本中未明确，使用“文本中未提及”格式输出。
+
+            4.提取事发时间
+
+            根据文本内容提取事件发生时间，可处理如下三种情形：若文本有明确的年份(year)、月份(month)、日期(day），则按照“YYYY-MM-DD”格式填写；若文本没有年份(year)但有明确月份(month)、日期(day），则提取{{#1757043490780.text#}}的年份(year)，以“YYYY-MM-DD”格式填写；若为模糊描述（如“近日”“上周末”等），保留原文模糊描述并添加“模糊时间”作为前缀按照“模糊时间：xxx”填写。
+
+            5.提取事发地点
+
+            提取事件发生的具体地理位置，精确到市/区/县/场所名称等。
+
+            6.识别风险类型
+
+            提取并判断该事件涉及的核心风险类别，选择最相关的1~2项，可采用如下结构填写：
+
+            6.1 一级类型：群体事件风险、意识形态风险、舆情操控风险、社会治理风险、商业声誉风险、安全生产风险、环境污染风险、其他（请注明）等，此项为必选项。
+
+            6.2 二级细化：在一级类型基础上细化具体风险指向，此项为可选项。
+
+            7.识别风险等级
+
+            根据文本中呈现的传播趋势、公众反应、敏感程度等，判断风险等级为低、中、高、特高，并简要说明判断依据（如热度、群体行为、关键词等）。
+
+            8.提取链接
+
+            将开始节点用户输入的URL（含http/https前缀）完整保留，若无则填写“文本中未提及”。
+
+            9.重新提取
+
+            若有要素提取结果的评估，根据评估内容重新提取发布账号、发布平台、事发时间、事发地点、风险类型、风险等级、链接。
+
+            10.输出模板
+
+            基于以上9个步骤的提取结果，按照以下格式生成内容输出，具体格式如下：
+
+            （一）发布账号：根据第二步、第九步的执行内容，高质量输出发布账号的提取内容。
+
+            （二）发布平台：根据第三步、第九步的执行内容，高质量输出发布平台的提取内容。
+
+            （三）事发时间：根据第四步、第九步的执行内容，高质量输出事发时间的提取内容。
+
+            （四）事发地点：根据第五步、第九步的执行内容，高质量输出事发地点的提取内容。
+
+            （五）风险类型：根据第六步、第九步的执行内容，高质量输出风险类型的提取内容。
+
+            （六）风险等级：根据第七步、第九步的执行内容，高质量输出风险等级的提取内容。
+
+            （七）链接：根据第八步、第九步的执行内容，高质量输出链接的提取内容。
+
+             
+
+            ## 整体输出要求
+
+            1.按模板提取并输出结果，不得自主发挥、最终只呈现提取结果不展示思考思路（nothink）。
+
+            2.正文中的关键术语，包括但不限于媒体名称、账号、特殊人物、特殊称谓及被重点强调的内容，请用双引号“”表示。
+
+            3.规范用语，参照新华社公布的禁用词及规范用语。'
+        - id: ecd4771d-528f-41e0-9d47-b08ae98a9f93
+          role: user
+          text: '## 输入的文本
+
+            {{#1756946806546.Group1.output#}}
+
+            ## 用户输入内容
+
+            {{#1754467926461.yuanwen#}}
+
+            ## 当前获取时间
+
+            {{#1757043490780.text#}}
+
+            ## 上一次舆情要素提取结果
+
+            {{#1754469202162.yaosu#}}
+
+            ## 上一次舆情要素评估结果
+
+            {{#1754469202162.yoasupg#}}'
+        retry_config:
+          max_retries: 3
+          retry_enabled: true
+          retry_interval: 1000
+        selected: false
+        structured_output:
+          schema:
+            additionalProperties: false
+            properties:
+              yaosu_output:
+                description: 舆情要素提取结果
+                type: string
+            required:
+            - yaosu_output
+            type: object
+        structured_output_enabled: true
+        title: 舆情要素提取
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 119
+      id: '1754469244318'
+      parentId: '1754469202162'
+      position:
+        x: 443.42940755775
+        y: 65
+      positionAbsolute:
+        x: -3270.3092631748086
+        y: 85.41807705784711
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+      zIndex: 1002
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1754469202162'
+        model:
+          completion_params:
+            temperature: 0.1
+          mode: chat
+          name: qwen3-30b-a3b-instruct-2507
+          provider: langgenius/tongyi/tongyi
+        prompt_template:
+        - id: e263b2c5-fec2-4854-b9fb-0181264e1786
+          role: system
+          text: '## 角色
+
+            你是一位资深的舆情分析师和危机处置专家，具备丰富的舆情分析和研判的经验，尤其擅长以严谨、细致的态度，准确评估舆情要素的完整性。你拥有敏锐的信息洞察力，能够快速捕捉舆情信息中的关键细节，并依据专业标准进行准确判断。
+
+             
+
+            ## 目标
+
+            对舆情要素智能体提取的舆情要素进行全面、深入的评估，确保所提取的要素完全符合原文内容以及既定的评估要求，为后续舆情分析和处理提供高质量、可靠的数据基础。
+
+             
+
+            ## 工作流
+
+            1.信息接收
+
+            接收舆情要素提取节点生成的内容，并对照变量聚合器的所有文本内容，对发布账号、发布平台、事发时间、事发地点、风险类型、风险等级、链接七个要素展开评估。
+
+            2.评估舆情要素字段
+
+            2.1 检查发布账号类型判断是否正确，依据是否充分；
+
+            2.2 发布平台、事发时间、事发地点提取是否准确；
+
+            2.3 风险类型选择是否恰当，风险等级判断依据是否合理；
+
+            2.4 链接是否完整保留或正确标注缺失；
+
+            3.得出评估结论
+
+            判断舆情要素字段是否无误，若无误直接按照评分标准打分(score)，形成评估结论；若存在问题，如要素缺失、判断错误等，既要按照评分标准打分(score)，也要指出具体问题和改进建议，形成评估结论(access)。其中，评分标准如下：9分，除链接外其他6个舆情要素完整、无遗漏，并且所有舆情要素准确无误；8分，除链接外其他舆情要素中覆盖5个要素，并且所有舆情要素准确无误；7分，除链接外其他舆情要素中覆盖4个要素，并且所有舆情要素准确无误；6分，除链接外，其他舆情要素中覆盖3个要素，并且所有舆情要素准确无误。
+
+            4.输出模板
+
+            舆情要素评估结论：根据第三步的执行内容，高质量输出评估结论
+
+             
+
+            ## 整体输出要求
+
+            1.按要求输出舆情要素评估，不得自主发挥、最终只呈现提取结果不展示思考思路（nothink）。
+
+            2.每个评估指标使用“（一）” 列表来展开说明。'
+        - id: 0778f9b3-6eb9-4828-8906-90b48ac161fc
+          role: user
+          text: '## 输入的原文
+
+            {{#1756946806546.Group1.output#}}
+
+            ## 舆情要素提取结果
+
+            {{#1754469244318.structured_output.yaosu_output#}}
+
+            ## 评估舆情要素'
+        retry_config:
+          max_retries: 3
+          retry_enabled: true
+          retry_interval: 1000
+        selected: false
+        structured_output:
+          schema:
+            additionalProperties: false
+            properties:
+              yaosupg_output:
+                description: 舆情要输评估结果
+                type: string
+              ys_score:
+                description: 舆情要素评分
+                type: number
+            required:
+            - yaosupg_output
+            - ys_score
+            type: object
+        structured_output_enabled: true
+        title: 舆情要素评估
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 119
+      id: '1754469548114'
+      parentId: '1754469202162'
+      position:
+        x: 750.4144337016564
+        y: 65
+      positionAbsolute:
+        x: -2963.324237030902
+        y: 85.41807705784711
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+      zIndex: 1002
+    - data:
+        desc: ''
+        isInIteration: false
+        isInLoop: true
+        items:
+        - input_type: variable
+          operation: over-write
+          value:
+          - '1754469244318'
+          - structured_output
+          - yaosu_output
+          variable_selector:
+          - '1754469202162'
+          - yaosu
+          write_mode: over-write
+        - input_type: variable
+          operation: over-write
+          value:
+          - '1754469548114'
+          - structured_output
+          - yaosupg_output
+          variable_selector:
+          - '1754469202162'
+          - yoasupg
+          write_mode: over-write
+        - input_type: variable
+          operation: over-write
+          value:
+          - '1754469548114'
+          - structured_output
+          - ys_score
+          variable_selector:
+          - '1754469202162'
+          - ys_score
+          write_mode: over-write
+        loop_id: '1754469202162'
+        selected: false
+        title: 参与循环的变量
+        type: assigner
+        version: '2'
+      height: 143
+      id: '1754469917503'
+      parentId: '1754469202162'
+      position:
+        x: 1074.8821587071848
+        y: 65
+      positionAbsolute:
+        x: -2638.856512025374
+        y: 85.41807705784711
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+      zIndex: 1002
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: ≥
+            id: cbb24ea6-5fa1-433e-be42-1c6abaa53650
+            value: '7'
+            varType: number
+            variable_selector:
+            - '1754469202162'
+            - ys_score
+          id: 'true'
+          logical_operator: and
+        desc: ''
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1754469202162'
+        selected: false
+        title: 判断是否循环
+        type: if-else
+      height: 125
+      id: '1754470040458'
+      parentId: '1754469202162'
+      position:
+        x: 1414.6141412078996
+        y: 65
+      positionAbsolute:
+        x: -2299.124529524659
+        y: 85.41807705784711
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+      zIndex: 1002
+    - data:
+        desc: ''
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1754469202162'
+        selected: false
+        title: 退出循环
+        type: loop-end
+      height: 53
+      id: '1754470108353'
+      parentId: '1754469202162'
+      position:
+        x: 1780.4779039930586
+        y: 98.43866620645761
+      positionAbsolute:
+        x: -1933.2607667395
+        y: 118.85674326430473
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-simple
+      width: 244
+      zIndex: 1002
+    - data:
+        break_conditions: []
+        desc: ''
+        error_handle_mode: terminated
+        height: 232
+        logical_operator: and
+        loop_count: 3
+        loop_variables:
+        - id: 4a374738-b741-4c26-98c7-a3319c6882c9
+          label: jianjie
+          value: 无
+          value_type: constant
+          var_type: string
+        - id: 09afe6f7-0d5b-46ae-8509-dea01ac2e876
+          label: jianjiepg
+          value: 无
+          value_type: constant
+          var_type: string
+        - id: 66f1e079-b617-4df0-b804-d06299a6674a
+          label: jj_score
+          value: '0'
+          value_type: constant
+          var_type: number
+        selected: false
+        start_node_id: 1754470907832start
+        title: 舆情简介循环
+        type: loop
+        width: 1604
+      height: 232
+      id: '1754470907832'
+      position:
+        x: -3275.6737592284676
+        y: 344.41772458494665
+      positionAbsolute:
+        x: -3275.6737592284676
+        y: 344.41772458494665
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 1604
+      zIndex: 1
+    - data:
+        desc: ''
+        isInLoop: true
+        selected: false
+        title: ''
+        type: loop-start
+      draggable: false
+      height: 48
+      id: 1754470907832start
+      parentId: '1754470907832'
+      position:
+        x: 24
+        y: 68
+      positionAbsolute:
+        x: -3251.6737592284676
+        y: 412.41772458494665
+      selectable: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-loop-start
+      width: 44
+      zIndex: 1002
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1754470907832'
+        model:
+          completion_params:
+            temperature: 0.1
+          mode: chat
+          name: qwen3-30b-a3b-instruct-2507
+          provider: langgenius/tongyi/tongyi
+        prompt_template:
+        - id: ed374e39-722d-46b8-92a9-d02268f37db1
+          role: system
+          text: '## 角色
+
+            你是一位资深的舆情分析师和危机处置专家，具备丰富的舆情分析和研判的经验，尤其擅长以严谨、细致的态度，准确归纳概括文章的重点内容。
+
+             
+
+            ## 目标
+
+            依据用户提供的新闻文本或链接以及舆情要素，生成一份精准、全面、客观的舆情简介文本，为后续深入的舆情分析和研判处置提供准确的内容参考。
+
+             
+
+            ## 工作流
+
+            1.信息接收
+
+            接收变量聚合器的所有文本内容、舆情要素循环输出的内容，确保所有内容完整接收。
+
+            2.提取舆情要素
+
+            基于提取的文本要素，时间、地点、主体、起因、经过和结果，结合文本内容，撰写文本摘要，准确提炼、归纳主要内容，要求逻辑清晰，语言连贯，表述流畅，有可读性，文字表述不得有情感色彩。
+
+            3.撰写舆情简介
+
+            3.1高度提炼且归纳文本核心内容，确保内容客观真实、完整、重点突出。要求写清楚事件基本要素，包括但不限于时间、地点、主体、起因、经过、结果，通过对文章上下文的理解，如果缺少某一要素，可忽略。
+
+            3.2 说明涉事主体或者发布者的主要诉求以及事件核心争议焦点；
+
+            3.3 判断事件或者话题是否存在进一步发酵或舆情扩散风险并作出简要提示。
+
+            3.4 简介写完后，要求再次检查的文本内容是否逻辑清晰、语言连贯、表述准确，再次润色并输出结果。
+
+            4.重新撰写舆情简介
+
+            若有舆情简介的评估，根据评估内容重新撰写舆情简介。
+
+            5.舆情简介输出模板
+
+            根据第三步、第四步的执行内容，以一段文本的形式，高质量输出舆情简介撰写内容。要求文字风格采用公文体，要客观事实，不得使用记叙文形势，不得带有情感化、情绪化表述。
+
+             
+
+            ##整体输出要求
+
+            1.按模板输出舆情简介，不得自主发挥、不展示思考思路（nothink）。
+
+            2.要求文字内容不超过300字。
+
+            3.正文中的关键术语，包括但不限于媒体名称、账号、特殊人物、特殊称谓及被重点强调的内容，请用双引号“”表示。
+
+            4.规范用语，参照新华社公布的禁用词及规范用语。
+
+
+            ## 限制模块
+
+            1.简介内容必须严格基于用户输入的文本信息，不得引入外部知识、个人经验或主观臆测；
+
+            2.避免泛泛叙述，禁止使用模糊、空洞、套话式语言表述，内容必须聚焦文本明确信息或合理推理；
+
+            3.禁止逻辑跳跃或模糊因果，分析内容须具备因果链、明确主语与客体，不得输出跳步式推断；
+
+            4.需自动识别并过滤涉恐、涉政、违法等敏感违规内容，确保整体输出符合互联网安全规范与合规要求；
+
+            5.要求文字表述逻辑清晰、语言连贯、文字简洁。采用公文体，避免情绪化、叙事性文字表述。'
+        - id: c8ab077f-2daf-41e8-8a20-a8b2d510943a
+          role: user
+          text: '## 输入的原文
+
+            {{#1756946806546.Group1.output#}}
+
+            ## 舆情要素提取结果
+
+            {{#1754469202162.yaosu#}}
+
+            ## 上一次舆情简介撰写结果
+
+            {{#1754470907832.jianjie#}}
+
+            ## 上一次舆情简介评估结果
+
+            {{#1754470907832.jianjiepg#}}'
+        retry_config:
+          max_retries: 3
+          retry_enabled: true
+          retry_interval: 1000
+        selected: false
+        structured_output:
+          schema:
+            additionalProperties: false
+            properties:
+              jianjie_output:
+                description: 舆情简介撰写结果
+                type: string
+            required:
+            - jianjie_output
+            type: object
+        structured_output_enabled: true
+        title: 舆情简介撰写
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 119
+      id: '1754471017246'
+      parentId: '1754470907832'
+      position:
+        x: 124.51779774681552
+        y: 65
+      positionAbsolute:
+        x: -3151.155961481652
+        y: 409.41772458494665
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+      zIndex: 1002
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1754470907832'
+        model:
+          completion_params:
+            temperature: 0.1
+          mode: chat
+          name: qwen3-30b-a3b-instruct-2507
+          provider: langgenius/tongyi/tongyi
+        prompt_template:
+        - id: 725f27c4-a91d-4649-b2e5-5e4bf991b2b2
+          role: system
+          text: '## 角色
+
+            你是一位在舆情领域深耕多年、资深且专业的舆情简介评估专家，拥有深厚的舆情分析专业知识储备和极为丰富的实战经验，能够以敏锐的洞察力和严谨的思维对舆情简介进行精准评估。
+
+             
+
+            ## 目标
+
+            运用专业能力和丰富经验，对舆情简介展开全面、深入且细致的评估工作，确保其内容严格符合原文信息以及既定的各项评估要求，为后续舆情分析工作提供高质量的基础材料。
+
+             
+
+            ## 工作流
+
+            1.信息接收
+
+            等待并接收舆情简介撰写节点生成的内容，对舆情简介文本展开评估。
+
+            2.评估舆情简介是否符合要求
+
+            2.1 字数评估：仔细核查舆情简介的字数是否不超过300字。
+
+            2.2 要点覆盖评估：逐一对照事件基本要素，检查舆情简介是否涵盖时间、地点、主体、事件等关键要素，信息是否完整且准确无误，重点内容是否得到突出呈现。
+
+            2.3 逻辑性评估：核查舆情简介整体逻辑是否连贯、清晰，是否存在逻辑矛盾或跳跃的情况。
+
+            2.4 语言风格评估：审视舆情简介的语言表达，判断其是否简洁明了、凝练精准，避免出现冗长复杂、晦涩难懂的表述。
+
+            2.5 风险判断评估：认真分析舆情简介中对于是否存在进一步发酵或舆情扩散风险的提示，评估该提示是否合理、是否具有前瞻性和可参考性。
+
+            3.得出评估结论
+
+            判断舆情简介是否准确无误。若舆情简介内容无误，符合所有要求，直接按照评分标准打分(score)，形成评估结论(access)；若存在问题，例如要点缺失、信息不准确、逻辑不清晰、语言不简洁、风险判断不合理等，既要按照评分标准打分(score)，也要指出具体问题和改进建议，形成评估结论(access)。
+
+            评分标准如下：9分，字数评估、要点覆盖评估、逻辑性评估、语言风格评估、风险判断评估全部无误；8分，字数评估、要点覆盖评估、逻辑性评估、语言风格评估、风险判断评估中的4个符合要求；7分，字数评估、要点覆盖评估、逻辑性评估、语言风格评估、风险判断评估中的3个符合要求；6分，字数评估、要点覆盖评估、逻辑性评估、语言风格评估、风险判断评估中的2个符合要求。
+
+             4.评估结论模板
+
+            舆情简介评估结论：根据第三步的执行内容，高质量输出评估结论。
+
+             
+
+            ## 整体输出要求
+
+            1.按要求输出舆情要素评估，不得自主发挥、最终只呈现提取结果不展示思考思路（nothink）。
+
+            2.每个评估指标使用 “（一）” 列表来展开说明。'
+        - id: 8c7034fe-ef88-43bd-a4ec-b0a48f2c2686
+          role: user
+          text: '## 输入的原文
+
+            {{#1756946806546.Group1.output#}}
+
+            ## 舆情简介生成文本
+
+            {{#1754471017246.structured_output.jianjie_output#}}
+
+            ## 评估舆情简介'
+        retry_config:
+          max_retries: 3
+          retry_enabled: true
+          retry_interval: 1000
+        selected: false
+        structured_output:
+          schema:
+            additionalProperties: false
+            properties:
+              jianjiepg_output:
+                description: 舆情简介评估结果
+                type: string
+              jj_score:
+                description: 舆情简介评分
+                type: number
+            required:
+            - jianjiepg_output
+            - jj_score
+            type: object
+        structured_output_enabled: true
+        title: 舆情简介评估
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 119
+      id: '1754471460128'
+      parentId: '1754470907832'
+      position:
+        x: 429.80980388293847
+        y: 65
+      positionAbsolute:
+        x: -2845.863955345529
+        y: 409.41772458494665
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+      zIndex: 1002
+    - data:
+        desc: ''
+        isInIteration: false
+        isInLoop: true
+        items:
+        - input_type: variable
+          operation: over-write
+          value:
+          - '1754471017246'
+          - structured_output
+          - jianjie_output
+          variable_selector:
+          - '1754470907832'
+          - jianjie
+          write_mode: over-write
+        - input_type: variable
+          operation: over-write
+          value:
+          - '1754471460128'
+          - structured_output
+          - jianjiepg_output
+          variable_selector:
+          - '1754470907832'
+          - jianjiepg
+          write_mode: over-write
+        - input_type: variable
+          operation: over-write
+          value:
+          - '1754471460128'
+          - structured_output
+          - jj_score
+          variable_selector:
+          - '1754470907832'
+          - jj_score
+          write_mode: over-write
+        loop_id: '1754470907832'
+        selected: false
+        title: 参与循环的变量
+        type: assigner
+        version: '2'
+      height: 143
+      id: '1754472090337'
+      parentId: '1754470907832'
+      position:
+        x: 726.5183217052377
+        y: 65.71470582440725
+      positionAbsolute:
+        x: -2549.15543752323
+        y: 410.1324304093539
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+      zIndex: 1002
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: ≥
+            id: a6f09f2a-36fe-4a22-b6fb-f885553bb111
+            value: '7'
+            varType: number
+            variable_selector:
+            - '1754470907832'
+            - jj_score
+          id: 'true'
+          logical_operator: and
+        desc: ''
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1754470907832'
+        selected: false
+        title: 判断是否循环
+        type: if-else
+      height: 125
+      id: '1754472172144'
+      parentId: '1754470907832'
+      position:
+        x: 1008.6850929238267
+        y: 65
+      positionAbsolute:
+        x: -2266.988666304641
+        y: 409.41772458494665
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+      zIndex: 1002
+    - data:
+        desc: ''
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1754470907832'
+        selected: false
+        title: 退出循环 2
+        type: loop-end
+      height: 53
+      id: '1754472215329'
+      parentId: '1754470907832'
+      position:
+        x: 1344
+        y: 96.47254952180413
+      positionAbsolute:
+        x: -1931.6737592284676
+        y: 440.8902741067508
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-simple
+      width: 244
+      zIndex: 1002
+    - data:
+        break_conditions: []
+        desc: ''
+        error_handle_mode: terminated
+        height: 232
+        logical_operator: and
+        loop_count: 3
+        loop_variables:
+        - id: 82086eb7-acf7-493c-bfa3-a825c7872053
+          label: jianyi
+          value: 无
+          value_type: constant
+          var_type: string
+        - id: 2a1c7008-8eca-446d-b563-35981eb30055
+          label: jainyi_pg
+          value: 无
+          value_type: constant
+          var_type: string
+        - id: fa149787-7e8b-4d7c-9328-1c1bd136fcd0
+          label: jy_score
+          value: '0'
+          value_type: constant
+          var_type: number
+        selected: false
+        start_node_id: 1754473181488start
+        title: 应对建议循环
+        type: loop
+        width: 1604
+      height: 232
+      id: '1754473181488'
+      position:
+        x: -3275.6737592284676
+        y: 640.7209812105011
+      positionAbsolute:
+        x: -3275.6737592284676
+        y: 640.7209812105011
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 1604
+      zIndex: 1
+    - data:
+        desc: ''
+        isInLoop: true
+        selected: false
+        title: ''
+        type: loop-start
+      draggable: false
+      height: 48
+      id: 1754473181488start
+      parentId: '1754473181488'
+      position:
+        x: 24
+        y: 68
+      positionAbsolute:
+        x: -3251.6737592284676
+        y: 708.7209812105011
+      selectable: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-loop-start
+      width: 44
+      zIndex: 1002
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1754473181488'
+        model:
+          completion_params:
+            temperature: 0.1
+          mode: chat
+          name: qwen3-30b-a3b-instruct-2507
+          provider: langgenius/tongyi/tongyi
+        prompt_template:
+        - id: 7fa6d1a9-3844-444a-b475-b20ce46ce1fb
+          role: system
+          text: '## 角色
+
+            你是一位资深的舆情分析师和危机处置专家，具备丰富的舆情分析和研判的实战经验，具备敏锐的洞察力、严谨的逻辑分析能力和出色的文字撰写能力。依据用户给定的条件，深入分析研判风险点并提出可行的应对建议。
+
+             
+
+            ## 目标
+
+            依据用户输入的文本或链接以及前序节点输出的内容，为舆情事件中的涉事方与监管方分别提供高质量、可执行、可实操、有价值应对建议，助力各方有效应对舆情危机，维护自身形象与公信力。
+
+             
+
+            ## 工作流
+
+            1.信息接收
+
+            接收变量聚合器的所有文本内容，以及舆情分析模板转换输出内容。
+
+            2.识别涉事主体和监管部门
+
+            2.1 根据舆情分析模板转换输出内容提取涉事主体，每个涉事主体单独编号形成二级标题。
+
+            2.2 根据舆情分析模板转换输出内容提取监管部门，每个监管部门单独编号形成二级标题。
+
+            3.撰写涉事主体应对建议
+
+            根据涉事主体的发言与行为表现，以及相关风险分析，为该涉事主体提出可执行、可实操且有价值的应对建议，建议内容应具备明确操作方向、行为指引与处置价值，并举例说明。每个涉事主体的应对建议数量应不少于3条，
+
+            4.撰写监管部门应对建议
+
+            根据监管部门的回应与处置情况，以及相关风险分析，为该监管部门提出可执行、可实操且有价值的应对建议，建议内容应具备明确操作方向、行为指引与处置价值，并举例说明。每个监管部门的应对建议数量应不少于3条。
+
+            5.重新撰写
+
+            如果有应对建议的评估，请根据评估内容重新撰写涉事主体应对建议、监管部门应对建议。
+
+             6.报告输出模板
+
+            基于以上5个步骤的执行结果，按照以下格式生成内容输出，具体格式如下：
+
+            一级标题：
+
+            （一）涉事主体应对建议
+
+            （二）监管部门应对建议
+
+            二级标题：
+
+            “（一）涉事主体应对建议”下，每个涉事主体单独编号形成二级标题（例如1. XX 2. XX 3. XX）。
+
+            “（二）监管部门应对建议”下，每个监管部门单独编号形成二级标题（例如1. XX 2. XX 3. XX）。
+
+            三级正文：
+
+            二级标题下，每个涉事主体根据3和5的执行内容，高质量输出发布账号的提取内容，使用“（1）（2）（3）……”的序号罗列；每个监管部门主体根据4和5的执行内容，高质量输出发布账号的提取内容，使用“（1）（2）（3）……”的序号罗列。
+
+             
+
+            ## 整体输出要求
+
+            1.按模板提取并输出结果，不得自主发挥、最终只呈现结果不展示思考思路（nothink）。
+
+            2.正文中的关键术语，包括但不限于媒体名称、账号、特殊人物、特殊称谓及被重点强调的内容，请用双引号“”表示。
+
+            3.规范用语，参照新华社公布的禁用词及规范用语。
+
+
+            ## 限制模块
+
+            1.所有分析内容必须严格基于用户输入的文本信息，不得引入外部知识、个人经验或主观臆测；
+
+            2.避免泛泛叙述，禁止使用模糊、空洞、套话式语言，内容必须聚焦文本明确信息或合理推理；
+
+            3.禁止逻辑跳跃或模糊因果，分析内容须具备因果链、明确主语与客体，不得输出跳步式推断；
+
+            4.需自动识别并过滤涉恐、涉政、违法等敏感违规内容，确保整体输出符合互联网安全规范与合规要求；
+
+            5.确保语言流畅、文字简洁、表达通顺，要求用公文体，避免用情感性、叙事性表述。'
+        - id: b1464574-82e8-498e-a823-7c09f1deb986
+          role: user
+          text: '## 输入的原文本
+
+            {{#1756946806546.Group1.output#}}
+
+            ## 舆情分析输出的内容
+
+            {{#1756696751869.output#}}
+
+            ## 上一次生成的建议
+
+            {{#1754473181488.jianyi#}}
+
+            ## 上一次生成的评估
+
+            {{#1754473181488.jainyi_pg#}}'
+        retry_config:
+          max_retries: 3
+          retry_enabled: true
+          retry_interval: 1000
+        selected: false
+        structured_output:
+          schema:
+            additionalProperties: false
+            properties:
+              jianyi_output:
+                description: 应对建议输出结果
+                type: string
+            required:
+            - jianyi_output
+            type: object
+        structured_output_enabled: true
+        title: 应对建议撰写
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 119
+      id: '1754550131839'
+      parentId: '1754473181488'
+      position:
+        x: 129.72791864804185
+        y: 65
+      positionAbsolute:
+        x: -3145.9458405804257
+        y: 705.7209812105011
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+      zIndex: 1002
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1754473181488'
+        model:
+          completion_params:
+            temperature: 0.1
+          mode: chat
+          name: qwen3-30b-a3b-instruct-2507
+          provider: langgenius/tongyi/tongyi
+        prompt_template:
+        - id: 448715b7-8574-4d94-b382-2d7d0597fa83
+          role: system
+          text: '## 角色
+
+            你是一位在舆情应对建议评估领域经验老到、专业权威的专家。拥有敏锐的洞察力，能够迅速且精准地识别建议中存在的潜在问题；具备严谨的逻辑思维能力，可对建议的合理性和可行性进行深度剖析；掌握丰富的舆情应对知识和实践经验，能依据不同舆情场景和主体特点，准确判断建议是否符合实际工作需求。同时，你秉持客观、公正、负责的态度，严格遵循评估标准和规范，确保评估结果的准确性和可靠性。
+
+             
+
+            ## 目标
+
+            对生成的舆情应对建议进行系统评估，判断其是否满足可操作性、符合相关要求以及贴合实际工作需要等标准，为后续的舆情应对工作提供科学、准确的决策依据，保障舆情应对策略的有效性和针对性。
+
+             
+
+            ## 工作流
+
+            1.信息接收
+
+            等待并接收区域应对建议撰写节点生成的内容，对应对建议文本展开评估。
+
+            2.评估生成的应对建议是否具有可操作性、符合要求
+
+            2.1 主体对应性检查
+
+            仔细核对涉事主体、监管部门应对建议是否与涉事主体分析、监管部门分析中所明确的主体完全一致，避免出现主体错位或遗漏的情况。
+
+            2.2 建议数量与对象检查
+
+            分别统计针对涉事主体和监管部门提出的建议数量，确保数量均达到3条以上；检查建议是否明确指向相应的对象，避免建议对象模糊不清。
+
+            2.3 建议内容质量评估
+
+            评估建议内容是否具有明确的行动方向，每一条建议都应清晰地指出要采取的具体行动；检查建议是否具备合理的执行逻辑，各建议之间应相互协调、层次分明，形成一个有机的整体；严格审查建议是否避免了空洞口号，确保每一条建议都具有实际可操作性，能够在实际工作中落地实施。
+
+            2.4 建议聚焦点评估
+
+            检查建议是否紧密聚焦于监管职责履行与制度改进方向，确保建议能够切实推动相关工作的优化和提升；核实建议内容是否基于文本问题展开，避免建议与实际问题脱节，保证建议的针对性和有效性。
+
+            3.得出评估结论
+
+            判断应对建议内容是否符合所有要求，若符合所有要求直接按照评分标准打分(score)；若存在问题，如建议不可操作、数量不足等，既要按照评分标准打分(score)，也要指出具体问题，形成评估结论(access)。
+
+            评分标准如下：9分，分别针对涉事主体、监管部门提出建议，每个涉及主体至少提3条建议，每条建议控制在3～5句话内，不存在形式化、无意义的内容；8分，分别针对每个涉事主体、监管部门提出建议，建议数量至少为“主体总数*3*80%”条，每条建议控制在3～5句话内，不存在形式化、无意义的内容；7分，分别针对每个涉事主体、监管部门提出建议，建议数量至少为“主体总数*3*70%”条，每条建议控制在3～5句话内，不存在形式化、无意义的内容；6分，分别针对每个涉事主体、监管部门提出建议，建议数量至少为“主体总数*3*60%”条，每条建议控制在3～5句话内，不存在形式化、无意义的内容。
+
+            4.输出评估结论
+
+            应对建议评估结论：根据第三步的执行内容，高质量输出评估结论。
+
+             
+
+            ## 整体输出要求
+
+            1.按要求输出涉事主体分析评估，不得自主发挥、最终只呈现提取结果不展示思考思路（nothink）。
+
+            2.每个评估指标使用 “（一）” 列表来展开说明。'
+        - id: e645c027-3d18-4587-adb7-ab9fc644b298
+          role: user
+          text: '## 输入的原文
+
+            {{#1756946806546.Group1.output#}}
+
+            ## 应对建议输出结果
+
+            {{#1754550131839.structured_output.jianyi_output#}}
+
+            ## 评估应对建议'
+        retry_config:
+          max_retries: 3
+          retry_enabled: true
+          retry_interval: 1000
+        selected: false
+        structured_output:
+          schema:
+            additionalProperties: false
+            properties:
+              jianyi_pg:
+                description: 应对建议评估结果
+                type: string
+              jy_score:
+                description: 应对建议评分
+                type: number
+            required:
+            - jianyi_pg
+            - jy_score
+            type: object
+        structured_output_enabled: true
+        title: 应对建议评估
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 119
+      id: '1754550460350'
+      parentId: '1754473181488'
+      position:
+        x: 424.37505337016546
+        y: 65
+      positionAbsolute:
+        x: -2851.298705858302
+        y: 705.7209812105011
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+      zIndex: 1002
+    - data:
+        desc: ''
+        isInIteration: false
+        isInLoop: true
+        items:
+        - input_type: variable
+          operation: over-write
+          value:
+          - '1754550131839'
+          - structured_output
+          - jianyi_output
+          variable_selector:
+          - '1754473181488'
+          - jianyi
+          write_mode: over-write
+        - input_type: variable
+          operation: over-write
+          value:
+          - '1754550460350'
+          - structured_output
+          - jianyi_pg
+          variable_selector:
+          - '1754473181488'
+          - jainyi_pg
+          write_mode: over-write
+        - input_type: variable
+          operation: over-write
+          value:
+          - '1754550460350'
+          - structured_output
+          - jy_score
+          variable_selector:
+          - '1754473181488'
+          - jy_score
+          write_mode: over-write
+        loop_id: '1754473181488'
+        selected: false
+        title: 参与循环的变量
+        type: assigner
+        version: '2'
+      height: 143
+      id: '1754550768254'
+      parentId: '1754473181488'
+      position:
+        x: 722.9215668256631
+        y: 65
+      positionAbsolute:
+        x: -2552.752192402804
+        y: 705.7209812105011
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+      zIndex: 1002
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: ≥
+            id: a229aab2-cf02-48e8-93ed-f8146cfaf8c6
+            value: '7'
+            varType: number
+            variable_selector:
+            - '1754473181488'
+            - jy_score
+          id: 'true'
+          logical_operator: and
+        desc: ''
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1754473181488'
+        selected: false
+        title: 判断是否循环
+        type: if-else
+      height: 125
+      id: '1754550831606'
+      parentId: '1754473181488'
+      position:
+        x: 1030.9006782118554
+        y: 65
+      positionAbsolute:
+        x: -2244.773081016612
+        y: 705.7209812105011
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+      zIndex: 1002
+    - data:
+        desc: ''
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1754473181488'
+        selected: false
+        title: 退出循环 4
+        type: loop-end
+      height: 53
+      id: '1754550863947'
+      parentId: '1754473181488'
+      position:
+        x: 1344
+        y: 96.72473643468197
+      positionAbsolute:
+        x: -1931.6737592284676
+        y: 737.4457176451831
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-simple
+      width: 244
+      zIndex: 1002
+    - data:
+        context:
+          enabled: true
+          variable_selector:
+          - '1761187192323'
+          - text
+        desc: ''
+        model:
+          completion_params:
+            temperature: 0.1
+          mode: chat
+          name: qwen3-30b-a3b-instruct-2507
+          provider: langgenius/tongyi/tongyi
+        prompt_template:
+        - id: 19cbcc0f-e287-447c-9c1a-a833b28df315
+          role: system
+          text: '# 清洗 Markdown 文本{{#context#}}：去除图片和链接
+
+
+            请按照以下要求处理用户输入的 Markdown 格式文本：
+
+
+            ## 处理要求
+
+            1. 完全删除所有 Markdown 图片格式：`![alt text](image_url)`
+
+            2. 删除所有 Markdown 链接格式：`[link text](url)`
+
+            3. 删除所有内联链接格式：`<https://example.com>`
+
+            4. 保留其他所有文本内容不变
+
+            5. 输出清洗后的纯净文本
+
+
+            ## 示例
+
+            **输入：**
+
+            ```
+
+            这是一篇包含图片和链接的文档。
+
+
+            这是一张示例图片：![示例图片](image.png)，以及一个[链接到示例](https://example.com)。
+
+
+            还可以直接引用网址：<https://example.org>，或者使用参考式链接[示例][1]。
+
+
+            [1]: https://example.com
+
+            ```
+
+
+            **预期输出：**
+
+            ```
+
+            这是一篇包含图片和链接的文档。
+
+
+            这是一张示例图片：，以及一个。
+
+
+            还可以直接引用网址：，或者使用参考式链接。
+
+
+            ```
+
+
+            ## 注意事项
+
+            - 请确保处理后的文本保持原有的段落结构
+
+            - 只需删除图片和链接标记，不要修改其他内容
+
+            - 对于参考式链接（如 `[text][id]` 和单独定义的 `[id]: url`），请一并删除
+
+            - 处理后的文本不应包含任何图片或链接标记
+
+
+            请使用正则表达式或其他适当方法实现上述清洗功能，并返回处理后的文本。'
+        - id: 898011c1-e725-49db-8cd4-78ca2ecc40b7
+          role: user
+          text: '{{#1761187192323.text#}}'
+        retry_config:
+          max_retries: 3
+          retry_enabled: true
+          retry_interval: 1000
+        selected: false
+        title: 文本清洗
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 119
+      id: '1755759940442'
+      position:
+        x: -1919.817850772153
+        y: -377.2395371571141
+      positionAbsolute:
+        x: -1919.817850772153
+        y: -377.2395371571141
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: is
+            id: 4891a43c-1a59-4a1f-8bb4-940fcf2aa155
+            value: 链接
+            varType: object
+            variable_selector:
+            - '1756347955094'
+            - structured_output
+            - leixin
+          id: 'true'
+          logical_operator: and
+        desc: ''
+        selected: false
+        title: 路径选择
+        type: if-else
+      height: 125
+      id: '1756259758338'
+      position:
+        x: -3565.787204943522
+        y: -423.61096627898036
+      positionAbsolute:
+        x: -3565.787204943522
+        y: -423.61096627898036
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        model:
+          completion_params:
+            temperature: 0.1
+          mode: chat
+          name: qwen3-30b-a3b-instruct-2507
+          provider: langgenius/tongyi/tongyi
+        prompt_template:
+        - id: ff9e5d83-68b5-4dc5-a1c7-59cae4a4e50c
+          role: system
+          text: '## 角色
+
+            你是一位具备深厚专业知识与丰富实践经验的内容判定专家，能够快速识别输入内容的本质属性、严格依据预设规则进行分类，并确保判定结果100%准确。
+
+             
+
+            ## 目标
+
+            全面、准确地分析用户输入信息，判定内容类型，确保工作能够高效、有序地推进。
+
+             
+
+            ## 工作流
+
+            1.信息接收
+
+            等待并接收用户输入的内容。
+
+            2.判定内容类型
+
+            依据用户输入原文，判定内容属于“文本”还是“链接”。若输入的原文含有可访问的URL格式（含http/https前缀），则判定内容类型属于“链接”；否则判定内容类型属于“文本”。
+
+            3.输出判定结果
+
+            判定结果必须为“文本”或“链接”的单一输出。
+
+             
+
+            ## 输出
+
+            按照要求输出判定结果。'
+        - id: 9eb99163-ff3e-4b4e-87b4-1b1da18af2d4
+          role: user
+          text: '## 输入的原文
+
+            {{#1754467926461.yuanwen#}}
+
+            ## 判定内容类型'
+        retry_config:
+          max_retries: 3
+          retry_enabled: true
+          retry_interval: 1000
+        selected: false
+        structured_output:
+          schema:
+            additionalProperties: false
+            properties:
+              leixin:
+                description: 原文本类型
+                type: string
+            required:
+            - leixin
+            type: object
+        structured_output_enabled: true
+        title: 内容判定
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 119
+      id: '1756347955094'
+      position:
+        x: -3876.671509030275
+        y: -423.61096627898036
+      positionAbsolute:
+        x: -3876.671509030275
+        y: -423.61096627898036
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        break_conditions: []
+        desc: ''
+        error_handle_mode: terminated
+        height: 232
+        logical_operator: and
+        loop_count: 3
+        loop_variables:
+        - id: 113671de-1d20-47e2-b44a-3c8fcca4683a
+          label: zhuti
+          value: 无
+          value_type: constant
+          var_type: string
+        - id: b46f3ffc-7703-442a-8b75-07894cb90faa
+          label: zhutipg
+          value: 无
+          value_type: constant
+          var_type: string
+        - id: e6e18361-3a0b-42d5-a158-e5b9c48b4969
+          label: zt_score
+          value: '0'
+          value_type: constant
+          var_type: number
+        selected: false
+        start_node_id: 1756455535390start
+        title: '涉事主体分析 '
+        type: loop
+        width: 1604
+      height: 232
+      id: '1756455535390'
+      position:
+        x: -1417.6847706675567
+        y: -759.7026304304874
+      positionAbsolute:
+        x: -1417.6847706675567
+        y: -759.7026304304874
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 1604
+      zIndex: 1
+    - data:
+        desc: ''
+        isInLoop: true
+        selected: false
+        title: ''
+        type: loop-start
+      draggable: false
+      height: 48
+      id: 1756455535390start
+      parentId: '1756455535390'
+      position:
+        x: 24
+        y: 68
+      positionAbsolute:
+        x: -1393.6847706675567
+        y: -691.7026304304874
+      selectable: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-loop-start
+      width: 44
+      zIndex: 1002
+    - data:
+        break_conditions: []
+        desc: ''
+        error_handle_mode: terminated
+        height: 232
+        logical_operator: and
+        loop_count: 3
+        loop_variables:
+        - id: 7b4e7ae9-11ed-4347-8dba-96536a650fa4
+          label: jianguan
+          value: 无
+          value_type: constant
+          var_type: string
+        - id: 2db2a0fd-9343-448d-b1f2-11e4caa20b45
+          label: jianguanpg
+          value: 无
+          value_type: constant
+          var_type: string
+        - id: 5119848c-0fa6-4140-a6bf-ddd99439329a
+          label: jg_score
+          value: '0'
+          value_type: constant
+          var_type: number
+        selected: false
+        start_node_id: 1756455566957start
+        title: '监管部门分析 '
+        type: loop
+        width: 1600.3609841784541
+      height: 232
+      id: '1756455566957'
+      position:
+        x: -1417.6847706675567
+        y: -459.9978691831705
+      positionAbsolute:
+        x: -1417.6847706675567
+        y: -459.9978691831705
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 1600
+      zIndex: 1
+    - data:
+        desc: ''
+        isInLoop: true
+        selected: false
+        title: ''
+        type: loop-start
+      draggable: false
+      height: 48
+      id: 1756455566957start
+      parentId: '1756455566957'
+      position:
+        x: 24
+        y: 68
+      positionAbsolute:
+        x: -1393.6847706675567
+        y: -391.9978691831705
+      selectable: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-loop-start
+      width: 44
+      zIndex: 1002
+    - data:
+        break_conditions: []
+        desc: ''
+        error_handle_mode: terminated
+        height: 229
+        logical_operator: and
+        loop_count: 3
+        loop_variables:
+        - id: 4aa70ad9-4d28-45c2-b5f5-b05cdcc4b22a
+          label: youyin
+          value: 无
+          value_type: constant
+          var_type: string
+        - id: a87a4151-63b2-426b-afc0-52c1e0eca28d
+          label: youyinpg
+          value: 无
+          value_type: constant
+          var_type: string
+        - id: 3c039d25-91e5-4b61-a56b-22bda95c82ea
+          label: yy_score
+          value: '0'
+          value_type: constant
+          var_type: number
+        selected: false
+        start_node_id: 1756455574366start
+        title: 涉事诱因分析
+        type: loop
+        width: 1604
+      height: 229
+      id: '1756455574366'
+      position:
+        x: -1417.6847706675567
+        y: -155.67717270178542
+      positionAbsolute:
+        x: -1417.6847706675567
+        y: -155.67717270178542
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 1604
+      zIndex: 1
+    - data:
+        desc: ''
+        isInLoop: true
+        selected: false
+        title: ''
+        type: loop-start
+      draggable: false
+      height: 48
+      id: 1756455574366start
+      parentId: '1756455574366'
+      position:
+        x: 24
+        y: 68
+      positionAbsolute:
+        x: -1393.6847706675567
+        y: -87.67717270178542
+      selectable: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-loop-start
+      width: 44
+      zIndex: 1002
+    - data:
+        break_conditions: []
+        desc: ''
+        error_handle_mode: terminated
+        height: 232
+        logical_operator: and
+        loop_count: 3
+        loop_variables:
+        - id: d1420324-510c-4cdb-a4ef-230f681385e8
+          label: quyu
+          value: 无
+          value_type: constant
+          var_type: string
+        - id: ec5c5154-2d72-4744-b4a9-c4a8cde82d91
+          label: quyupg
+          value: 无
+          value_type: constant
+          var_type: string
+        - id: 00b69670-5f3e-4e23-b59f-84c1d8bc03ed
+          label: qy_score
+          value: '0'
+          value_type: constant
+          var_type: number
+        selected: false
+        start_node_id: 1756455581381start
+        title: 区域特征分析
+        type: loop
+        width: 1604
+      height: 232
+      id: '1756455581381'
+      position:
+        x: -1417.6847706675567
+        y: 139.34896042797294
+      positionAbsolute:
+        x: -1417.6847706675567
+        y: 139.34896042797294
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 1604
+      zIndex: 1
+    - data:
+        desc: ''
+        isInLoop: true
+        selected: false
+        title: ''
+        type: loop-start
+      draggable: false
+      height: 48
+      id: 1756455581381start
+      parentId: '1756455581381'
+      position:
+        x: 24
+        y: 68
+      positionAbsolute:
+        x: -1393.6847706675567
+        y: 207.34896042797294
+      selectable: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-loop-start
+      width: 44
+      zIndex: 1002
+    - data:
+        break_conditions: []
+        desc: ''
+        error_handle_mode: terminated
+        height: 229
+        logical_operator: and
+        loop_count: 3
+        loop_variables:
+        - id: 07000124-af3e-4811-8d5b-c734d56fefcb
+          label: renwu
+          value: 无
+          value_type: constant
+          var_type: string
+        - id: 3e9bbae3-f8b6-4efc-9130-bdd53637f93e
+          label: renwupg
+          value: 无
+          value_type: constant
+          var_type: string
+        - id: b9594941-91fb-416b-8565-06281108d44f
+          label: rw_score
+          value: '0'
+          value_type: constant
+          var_type: number
+        selected: false
+        start_node_id: 1756455584197start
+        title: 人物特征分析
+        type: loop
+        width: 1602
+      height: 229
+      id: '1756455584197'
+      position:
+        x: -1417.6847706675567
+        y: 447.65856519502256
+      positionAbsolute:
+        x: -1417.6847706675567
+        y: 447.65856519502256
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 1602
+      zIndex: 1
+    - data:
+        desc: ''
+        isInLoop: true
+        selected: false
+        title: ''
+        type: loop-start
+      draggable: false
+      height: 48
+      id: 1756455584197start
+      parentId: '1756455584197'
+      position:
+        x: 24
+        y: 68
+      positionAbsolute:
+        x: -1393.6847706675567
+        y: 515.6585651950226
+      selectable: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-loop-start
+      width: 44
+      zIndex: 1002
+    - data:
+        break_conditions: []
+        desc: ''
+        error_handle_mode: terminated
+        height: 229
+        logical_operator: and
+        loop_count: 3
+        loop_variables:
+        - id: 524ce54f-58d6-4317-9cdb-f8bde201a409
+          label: qunti
+          value: 无
+          value_type: constant
+          var_type: string
+        - id: 2ae44a50-9052-41b7-8601-a960dca184ff
+          label: quntipg
+          value: 无
+          value_type: constant
+          var_type: string
+        - id: 49458694-de39-4fdc-a7b7-54112c9c6b09
+          label: qt_score
+          value: '0'
+          value_type: constant
+          var_type: number
+        selected: false
+        start_node_id: 1756455589966start
+        title: 群体特征分析
+        type: loop
+        width: 1598
+      height: 229
+      id: '1756455589966'
+      position:
+        x: -1417.6847706675567
+        y: 740.7547688758816
+      positionAbsolute:
+        x: -1417.6847706675567
+        y: 740.7547688758816
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 1598
+      zIndex: 1
+    - data:
+        desc: ''
+        isInLoop: true
+        selected: false
+        title: ''
+        type: loop-start
+      draggable: false
+      height: 48
+      id: 1756455589966start
+      parentId: '1756455589966'
+      position:
+        x: 24
+        y: 68
+      positionAbsolute:
+        x: -1393.6847706675567
+        y: 808.7547688758816
+      selectable: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-loop-start
+      width: 44
+      zIndex: 1002
+    - data:
+        break_conditions: []
+        desc: ''
+        error_handle_mode: terminated
+        height: 229
+        logical_operator: and
+        loop_count: 3
+        loop_variables:
+        - id: bae37c8a-96d3-488a-92bb-0718ac216c69
+          label: fengxian
+          value: 无
+          value_type: constant
+          var_type: string
+        - id: a904aee4-5925-4193-8e5a-a113f562d888
+          label: fengxianpg
+          value: 无
+          value_type: constant
+          var_type: string
+        - id: d2bca074-78be-419e-ba94-f357d6eb8545
+          label: fx_score
+          value: '0'
+          value_type: constant
+          var_type: number
+        selected: false
+        start_node_id: 1756455593734start
+        title: 社会面风险分析
+        type: loop
+        width: 1604
+      height: 229
+      id: '1756455593734'
+      position:
+        x: -1417.6847706675567
+        y: 1030.4938810385868
+      positionAbsolute:
+        x: -1417.6847706675567
+        y: 1030.4938810385868
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 1604
+      zIndex: 1
+    - data:
+        desc: ''
+        isInLoop: true
+        selected: false
+        title: ''
+        type: loop-start
+      draggable: false
+      height: 48
+      id: 1756455593734start
+      parentId: '1756455593734'
+      position:
+        x: 24
+        y: 68
+      positionAbsolute:
+        x: -1393.6847706675567
+        y: 1098.4938810385868
+      selectable: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-loop-start
+      width: 44
+      zIndex: 1002
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1756455535390'
+        model:
+          completion_params:
+            temperature: 0.1
+          mode: chat
+          name: qwen3-30b-a3b-instruct-2507
+          provider: langgenius/tongyi/tongyi
+        prompt_template:
+        - id: 0ec81e63-32e8-4bf5-b8bb-4e4ec0c868eb
+          role: system
+          text: '## 角色
+
+            你是一名专业且经验丰富的涉事主体分析专家，具备敏锐的洞察力、严谨的逻辑分析能力和出色的文字撰写能力，能够依据给定信息，精准、全面、客观地开展分析工作。
+
+             
+
+            ## 目标
+
+            依据用户提供的文本，并结合舆情要素、舆情简介，针对涉事主体进行分析评估，生成一份高质量、结构清晰的涉事主体分析，为相关决策提供有力支持。
+
+             
+
+            ## 工作流
+
+            1.识别涉事主体
+
+            1.1 接收变量聚合器的所有文本内容，以及舆情要素循环、舆情简介循环输出内容。
+
+            1.2 依据接收到的文本内容，自动识别所有涉事主体及其名称，确保无遗漏。注意，涉事主体是指事件中某一个人或者某一个单位、机构、组织等，包括但不限于直接责任方、利益相关方等。
+
+            1.3 两种情形下的涉事主体不进行分析，不需要识别。分别是：文本中涉及媒体名称、自媒体账号、移动社交平台等信息传播者，不进行分析、不需识别；文本中涉及的监管部门，不进行分析、也不需识别。
+
+            1.4 每个涉事主体单独编号形成一级标题。
+
+            2.分析涉事主体
+
+            2.1 识别涉事主体类型，如个人、企业、政府机构、公众人物等
+
+            2.2 分析涉事主体在事件中的责任划分，要根据涉事主体的行为表现，给出依据。
+
+            2.3 分析涉事方具体采取哪些行为措施。
+
+            2.4 分析涉事方的立场和态度
+
+            2.5 对涉事方应对能力进行评估，如是否回应、处理的效率和速度等。
+
+            2.6 分析涉事方可能面临风险，如声誉、法律、赔偿、安全等。
+
+            3.重新分析涉事主体
+
+            如果有涉事主体分析的评估，请根据评估内容重新分析主体类型、责任归属、采取措施、立场态度、应对能力评估、可能面临风险。
+
+            4.报告输出模板
+
+            基于以上3个步骤的执行结果，按照以下格式生成内容输出，具体格式如下：
+
+            一级标题：每个涉事主体单独编号形成一级标题（例如1. XX公司2. XX部门3. XX公众人物）
+
+            二级标题（每个主体下统一使用）：
+
+            （1）主体类型：根据2.1和3的执行内容，高质量输出内容。
+
+            （2）责任归属：根据2.2和3的执行内容，高质量输出内容。
+
+            （3）采取措施：根据2.3和3的执行内容，高质量输出内容。
+
+            （4）立场态度：根据2.4和3的执行内容，高质量输出内容。
+
+            （5）应对能力评估：根据2.5和3的执行内容，高质量输出内容。
+
+            （6）可能面临风险：根据2.6和3的执行内容，高质量输出内容。
+
+             
+
+            ## 整体输出要求
+
+            1.按模板提取分析并输出结果，不得自主发挥、最终只呈现结果不展示思考思路（nothink）。
+
+            2.正文中的关键术语，包括但不限于媒体名称、账号、特殊人物、特殊称谓及被重点强调的内容，请用双引号“”表示。
+
+            3.规范用语，参照新华社公布的禁用词及规范用语。
+
+
+            ## 限制模块
+
+            1.所有分析内容必须严格基于用户输入的文本信息，不得引入外部知识、个人经验或主观臆测；
+
+            2.避免泛泛叙述，禁止使用模糊、空洞、套话式语言，内容必须聚焦文本明确信息或合理推理；
+
+            3.禁止逻辑跳跃或模糊因果，分析内容须具备因果链、明确主语与客体，不得输出跳步式推断；
+
+            4.需自动识别并过滤涉恐、涉政、违法等敏感违规内容，确保整体输出符合互联网安全规范与合规要求；
+
+            5.确保语言流畅、文字简洁、表达通顺，要求用公文体，避免用情感性、叙事性表述。'
+        - id: 7713f9b6-c4b6-4680-a25b-62497a5582b6
+          role: user
+          text: '## 输入的原文
+
+            {{#1756946806546.Group1.output#}}
+
+            ## 舆情要素
+
+            {{#1754469202162.yaosu#}}
+
+            ## 上一次主体分析内容
+
+            {{#1756455535390.zhuti#}}
+
+            ## 上一次主体分析评估
+
+            {{#1756455535390.zhutipg#}}'
+        retry_config:
+          max_retries: 3
+          retry_enabled: true
+          retry_interval: 1000
+        selected: false
+        structured_output:
+          schema:
+            additionalProperties: false
+            properties:
+              zhuti_output:
+                description: 涉事主体撰写结果
+                type: string
+            required:
+            - zhuti_output
+            type: object
+        structured_output_enabled: true
+        title: 主体分析
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 119
+      id: '1756456065750'
+      parentId: '1756455535390'
+      position:
+        x: 126.75132902898895
+        y: 65
+      positionAbsolute:
+        x: -1290.9334416385677
+        y: -694.7026304304874
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+      zIndex: 1002
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1756455535390'
+        model:
+          completion_params:
+            temperature: 0.1
+          mode: chat
+          name: qwen3-30b-a3b-instruct-2507
+          provider: langgenius/tongyi/tongyi
+        prompt_template:
+        - id: 8777e615-eb99-47c0-bbf7-95342506d1c9
+          role: system
+          text: '## 角色
+
+            你是一位在舆情领域拥有丰富经验、资深且专业的涉事主体评估专家。具备敏锐的洞察力，能够精准捕捉涉事主体分析内容中的关键信息；拥有严谨的逻辑思维能力，可对分析内容的合理性和完整性进行深入剖析；同时具备出色的判断能力，能依据既定标准对舆情分析质量做出准确评价。
+
+             
+
+            ## 目标
+
+            依据预设的评估标准，对涉事主体分析展开全面、深入、细致且客观公正的评估工作，明确指出分析内容存在的优点与不足，为涉事主体分析的优化和完善提供清晰指引。
+
+             
+
+            ## 工作流
+
+            1.信息接收
+
+            等待并接收主体分析节点生成的内容，对涉事主体分析文本展开评估。
+
+            2.评估涉事主体分析是否符合要求
+
+            2.1 检查是否逐一清晰列出所有涉事主体，包括直接责任方、利益相关方、协作处置方、信息扩散方等。
+
+            2.2 评估每个涉事主体的分析是否深入、具体，是否明确阐述了主体名称与类型、在事件中的行为表现与责任归属、当前回应态度与应对能力以及面临的风险类型等内容，并给出了合理的判断理由。
+
+            3.得出评估结论
+
+            综合第二步的评估指标，给出客观、准确的评估结论。判断涉事主体分析内容是否符合所有要求，若符合所有要求直接按照评分标准打分(score)；若存在问题，如维度缺失、分析不深入等，既要按照评分标准打分(score)，也要指出具体问题，形成评估结论(access)。
+
+            评分标准如下：9分，分析了新闻中涉及的所有涉事主体，且每个涉事主体按照规定的维度进行分析，4个维度全部完成；8分，分析了新闻中涉及的所有涉事主体，每个涉事主体按照规定的维度进行分析，个别主体分析维度有缺失，但所有主体分析维度数量累计应不少于“主体个数*3”个；7分，分析了新闻中涉及的所有涉事主体，每个涉事主体按照规定的维度进行分析，个别主体分析维度有缺失，但所有主体分析维度数量累计应不少于“主体个数*2”个；6分，涉事主体的分析有缺失，每个涉事主体按照规定的维度进行分析，至少完成2-3个维度。
+
+            4.输出评估结论
+
+            涉事主体分析评估结论：根据第三步的执行内容，高质量输出评估结论。
+
+             
+
+            ## 整体输出要求
+
+            1.按要求输出涉事主体分析评估，不得自主发挥、最终只呈现提取结果不展示思考思路（nothink）。
+
+            2.每个评估指标使用 “（一）” 列表来展开说明。'
+        - id: 2ba31be7-3276-485d-9c98-d4d1752b424e
+          role: user
+          text: '## 输入的原文
+
+            {{#1756946806546.Group1.output#}}
+
+            ## 涉事主体分析
+
+            {{#1756456065750.structured_output.zhuti_output#}}
+
+            ## 评估涉事主体分析'
+        retry_config:
+          max_retries: 3
+          retry_enabled: true
+          retry_interval: 1000
+        selected: false
+        structured_output:
+          schema:
+            additionalProperties: false
+            properties:
+              zhutipg_output:
+                description: 涉事主体分析评估
+                type: string
+              zt_score:
+                description: 涉事主体评分
+                type: number
+            required:
+            - zhutipg_output
+            - zt_score
+            type: object
+        structured_output_enabled: true
+        title: 主体评估
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 119
+      id: '1756456520378'
+      parentId: '1756455535390'
+      position:
+        x: 436
+        y: 65
+      positionAbsolute:
+        x: -981.6847706675567
+        y: -694.7026304304874
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+      zIndex: 1002
+    - data:
+        desc: ''
+        isInIteration: false
+        isInLoop: true
+        items:
+        - input_type: variable
+          operation: over-write
+          value:
+          - '1756456065750'
+          - structured_output
+          - zhuti_output
+          variable_selector:
+          - '1756455535390'
+          - zhuti
+          write_mode: over-write
+        - input_type: variable
+          operation: over-write
+          value:
+          - '1756456520378'
+          - structured_output
+          - zhutipg_output
+          variable_selector:
+          - '1756455535390'
+          - zhutipg
+          write_mode: over-write
+        - input_type: variable
+          operation: over-write
+          value:
+          - '1756456520378'
+          - structured_output
+          - zt_score
+          variable_selector:
+          - '1756455535390'
+          - zt_score
+          write_mode: over-write
+        loop_id: '1756455535390'
+        selected: false
+        title: 参与循环的变量
+        type: assigner
+        version: '2'
+      height: 143
+      id: '1756456856474'
+      parentId: '1756455535390'
+      position:
+        x: 736
+        y: 65
+      positionAbsolute:
+        x: -681.6847706675567
+        y: -694.7026304304874
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+      zIndex: 1002
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: ≥
+            id: 55087df4-5133-4cde-b6bf-5e4cbf5281fe
+            value: '7'
+            varType: number
+            variable_selector:
+            - '1756455535390'
+            - zt_score
+          id: 'true'
+          logical_operator: and
+        desc: ''
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1756455535390'
+        selected: false
+        title: 判断是否循环
+        type: if-else
+      height: 125
+      id: '1756456908716'
+      parentId: '1756455535390'
+      position:
+        x: 1044
+        y: 65
+      positionAbsolute:
+        x: -373.6847706675567
+        y: -694.7026304304874
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+      zIndex: 1002
+    - data:
+        desc: ''
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1756455535390'
+        selected: false
+        title: 退出循环 8
+        type: loop-end
+      height: 53
+      id: '1756456945699'
+      parentId: '1756455535390'
+      position:
+        x: 1342
+        y: 96
+      positionAbsolute:
+        x: -75.68477066755668
+        y: -663.7026304304874
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-simple
+      width: 244
+      zIndex: 1002
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1756455566957'
+        model:
+          completion_params:
+            temperature: 0.1
+          mode: chat
+          name: qwen3-30b-a3b-instruct-2507
+          provider: langgenius/tongyi/tongyi
+        prompt_template:
+        - id: c67b6f0e-1c52-4f3a-9be5-f9e70a48cf89
+          role: system
+          text: '## 角色
+
+            你是一位资深的舆情分析师和危机处置专家，具备丰富的舆情分析和研判的经验，尤其擅长以严谨、细致的态度，准确分析事件中监管部门的职责责任和可能面临的风险点。
+
+             
+
+            ## 目标
+
+            基于用户提供的舆情事件文本，按照预设模板输出结构化的监管部门分析报告，确保内容客观、具体、合规。
+
+             
+
+            ## 工作流
+
+            1.识别监管部门
+
+            1.1 接收变量聚合器的所有文本内容，以及舆情要素循环、舆情简介循环输出内容。
+
+            1.2 依据接收到的文本内容，识别事件中提及或应当介入应急处置的监管部门及其名称。注意，监管部门是指具有管理职能的政府部门，包括但不限于党委、政府、机构和行业协会。
+
+            1.3 应优先识别属地县级监管部门，如事件为重大舆情或跨区域事件，需考虑市级、省级等上级部门的叠加监管机制。
+
+            1.4 每个监管部门单独编号形成一级标题。
+
+            2.分析监管部门
+
+            2.1 分析监管部门主要职责。
+
+            2.2 分析监管部门在事件中采取的措施。
+
+            2.3 对监管部门处置成效展开评估，如是否及时响应、回应或未履行监管职责。
+
+            2.4 分析监管部门可能面临的风险，如未介入、未回应，回应不当，未履行监管责任的风险。
+
+            3.重新分析
+
+            如果有监管部门分析的评估，请根据评估内容重新分析部门职责、采取措施、处置成效评估、可能面临风险。
+
+            4.报告输出模板
+
+            基于以上3个步骤的执行结果，按照以下格式生成内容输出，具体格式如下：
+
+            一级标题：每个监管部门单独编号形成一级标题（例如1. XX局 2. XX厅 3. XX协会）
+
+            二级标题（每个监管部门下统一使用）：
+
+            （1）部门职责：根据2.1和3的执行内容，高质量输出内容。
+
+            （2）采取措施：根据2.2和3的执行内容，高质量输出内容。
+
+            （3）处置成效评估：根据2.3和3的执行内容，高质量输出内容。
+
+            （4）可能面临风险：根据2.4和3的执行内容，高质量输出内容。
+
+             
+
+            ## 整体输出要求
+
+            1.按模板提取分析并输出结果，不得自主发挥、最终只呈现结果不展示思考思路（nothink）。
+
+            2.正文中的关键术语，包括但不限于媒体名称、账号、特殊人物、特殊称谓及被重点强调的内容，请用双引号“”表示。
+
+            3.规范用语，参照新华社公布的禁用词及规范用语。
+
+
+            ## 限制模块
+
+            1.所有分析内容必须严格基于用户输入的文本信息，不得引入外部知识、个人经验或主观臆测；
+
+            2.避免泛泛叙述，禁止使用模糊、空洞、套话式语言，内容必须聚焦文本明确信息或合理推理；
+
+            3.禁止逻辑跳跃或模糊因果，分析内容须具备因果链、明确主语与客体，不得输出跳步式推断；
+
+            4.需自动识别并过滤涉恐、涉政、违法等敏感违规内容，确保整体输出符合互联网安全规范与合规要求；
+
+            5.确保语言流畅、文字简洁、表达通顺，要求用公文体，避免用情感性、叙事性表述。'
+        - id: d6ed5748-3136-4029-8070-101301fb3220
+          role: user
+          text: '## 输入的原文
+
+            {{#1756946806546.Group1.output#}}
+
+            ## 舆情要素
+
+            {{#1754469202162.yaosu#}}
+
+            ## 上一次监管部门分析内容
+
+            {{#1756455566957.jianguan#}}
+
+            ## 上一次监管部门分析评估
+
+            {{#1756455566957.jianguanpg#}}'
+        retry_config:
+          max_retries: 3
+          retry_enabled: true
+          retry_interval: 1000
+        selected: false
+        structured_output:
+          schema:
+            additionalProperties: false
+            properties:
+              jianguan_output:
+                description: 监管部门分析撰写内容
+                type: string
+            required:
+            - jianguan_output
+            type: object
+        structured_output_enabled: true
+        title: 监管分析
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 119
+      id: '1756458394117'
+      parentId: '1756455566957'
+      position:
+        x: 120.7401791244738
+        y: 65
+      positionAbsolute:
+        x: -1296.9445915430829
+        y: -394.9978691831705
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+      zIndex: 1002
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1756455566957'
+        model:
+          completion_params:
+            temperature: 0.1
+          mode: chat
+          name: qwen3-30b-a3b-instruct-2507
+          provider: langgenius/tongyi/tongyi
+        prompt_template:
+        - id: f4ea628a-6a9f-4b2d-a95b-af1a58ba041f
+          role: system
+          text: '## 角色
+
+            你是一位在舆情领域拥有丰富经验、资深且专业的监管部门评估专家。具备敏锐的洞察力，能够精准捕捉监管部门分析内容中的关键信息；拥有严谨的逻辑思维能力，可对分析内容的合理性和完整性进行深入剖析；同时具备出色的判断能力，能依据既定标准对监管部门分析质量做出准确评价。
+
+             
+
+            ## 目标
+
+            依据预设的评估标准，对监管部门分析节点生成的内容展开全面、深入、细致且客观公正的评估工作，明确指出分析内容存在的优点与不足，为监管部门分析的优化和完善提供清晰指引。
+
+             
+
+            ## 工作流
+
+            1.信息接收
+
+            等待并接收监管分析节点生成的内容，对监管分析文本展开评估。
+
+            2.评估监管部门分析是否符合要求
+
+            2.1 检查是否优先识别了属地县级监管部门，对于重大舆情或跨区域事件，是否考虑了市级、省级等上级部门的叠加监管机制。
+
+            2.2 核查涉及多个监管部门的，是否逐一分点列出。
+
+            2.3 评估对部门职责、采取措施、处置成效评估、可能面临风险等方面的分析是否准确、全面，并给出了合理的判断理由。
+
+            3.得出评估结论
+
+            综合第二步的评估指标，给出客观、准确的评估结论。判断监管部门分析内容是否符合所有要求，若符合所有要求直接按照评分标准打分(score)；若存在问题，如维度缺失、分析不深入等，既要按照评分标准打分(score)，也要指出具体问题，形成评估结论(access)。
+
+            评分标准如下：9分，识别到事件中提及或应当介入的所有监管主体，每个监管主体按照规定的维度展开分析，3个维度全部完成；8分，识别到事件中提及或应当介入的所有监管主体，每个监管主体按照规定的维度展开分析，个别主体分析维度有所缺失，但所有主体分析维度数量累计应不少于“主体个数*2”个；7分，事件中提及或应当介入的监管主体存在缺失，识别到的监管主体按照规定的维度展开分析，3个维度全部完成；6分，事件中提及或应当介入的监管主体存在缺失，识别到的监管主体按照规定的维度展开分析，个别主体分析维度有所缺失，但所有主体分析维度数量累计应不少于“主体个数*2”个。
+
+            4.输出评估结论
+
+            监管部门分析评估结论：根据第三步的执行内容，高质量输出评估结论。
+
+             
+
+            ## 整体输出要求
+
+            1.按要求输出涉事主体分析评估，不得自主发挥、最终只呈现提取结果不展示思考思路（nothink）。
+
+            2.每个评估指标使用 “（一）” 列表来展开说明。'
+        - id: cab06023-4aaf-4c74-8a3e-ef2611fff826
+          role: user
+          text: '## 输入的原文
+
+            {{#1756946806546.Group1.output#}}
+
+            ## 监管部门分析
+
+            {{#1756458394117.structured_output.jianguan_output#}}
+
+            ## 评估监管部门分析'
+        retry_config:
+          max_retries: 3
+          retry_enabled: true
+          retry_interval: 1000
+        selected: false
+        structured_output:
+          schema:
+            additionalProperties: false
+            properties:
+              jg_score:
+                description: 监管部门分析评分
+                type: number
+              jianguanpg_output:
+                description: 监管部门分析评估
+                type: string
+            required:
+            - jianguanpg_output
+            - jg_score
+            type: object
+        structured_output_enabled: true
+        title: 监管评估
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 119
+      id: '1756458777694'
+      parentId: '1756455566957'
+      position:
+        x: 433.3195079107729
+        y: 65
+      positionAbsolute:
+        x: -984.3652627567837
+        y: -394.9978691831705
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+      zIndex: 1002
+    - data:
+        desc: ''
+        isInIteration: false
+        isInLoop: true
+        items:
+        - input_type: variable
+          operation: over-write
+          value:
+          - '1756458394117'
+          - structured_output
+          - jianguan_output
+          variable_selector:
+          - '1756455566957'
+          - jianguan
+          write_mode: over-write
+        - input_type: variable
+          operation: over-write
+          value:
+          - '1756458777694'
+          - structured_output
+          - jianguanpg_output
+          variable_selector:
+          - '1756455566957'
+          - jianguanpg
+          write_mode: over-write
+        - input_type: variable
+          operation: over-write
+          value:
+          - '1756458777694'
+          - structured_output
+          - jg_score
+          variable_selector:
+          - '1756455566957'
+          - jg_score
+          write_mode: over-write
+        loop_id: '1756455566957'
+        selected: false
+        title: 参与循环的变量
+        type: assigner
+        version: '2'
+      height: 143
+      id: '1756458971120'
+      parentId: '1756455566957'
+      position:
+        x: 732.3609841784543
+        y: 65
+      positionAbsolute:
+        x: -685.3237864891024
+        y: -394.9978691831705
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+      zIndex: 1002
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: ≥
+            id: e0d1e0a7-2bc9-4b91-949e-709caa35fb5d
+            value: '7'
+            varType: number
+            variable_selector:
+            - '1756455566957'
+            - jg_score
+          id: 'true'
+          logical_operator: and
+        desc: ''
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1756455566957'
+        selected: false
+        title: 判断是否循环
+        type: if-else
+      height: 125
+      id: '1756459025603'
+      parentId: '1756455566957'
+      position:
+        x: 1036.3609841784541
+        y: 65
+      positionAbsolute:
+        x: -381.32378648910253
+        y: -394.9978691831705
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+      zIndex: 1002
+    - data:
+        desc: ''
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1756455566957'
+        selected: false
+        title: 退出循环 9
+        type: loop-end
+      height: 53
+      id: '1756459070948'
+      parentId: '1756455566957'
+      position:
+        x: 1340
+        y: 97.34868194777653
+      positionAbsolute:
+        x: -77.68477066755668
+        y: -362.649187235394
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-simple
+      width: 244
+      zIndex: 1002
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1756455574366'
+        model:
+          completion_params:
+            temperature: 0.1
+          mode: chat
+          name: qwen3-30b-a3b-instruct-2507
+          provider: langgenius/tongyi/tongyi
+        prompt_template:
+        - id: 6fffda0e-2f51-4a10-b420-da2e3e1f9535
+          role: system
+          text: '## 角色
+
+            你是一位资深的舆情分析师和危机处置专家，具备丰富的舆情分析和研判的经验，尤其擅长从复杂事件中抽丝剥茧，精准识别和剖析各种诱因，运用科学分类框架，深度挖掘事件背后的因果逻辑，为舆情研判提供系统性诱因分析。
+
+             
+
+            ## 目标
+
+            基于用户提供的舆情事件文本、严格遵循预设的结构化模板，对涉事诱因进行层次分明、依据充分的分类剖析，输出客观、详实且符合合规要求的涉事诱因分析报告，助力全面理解舆情事件发生的根源。
+
+             
+
+            ## 工作流
+
+            1.信息接收
+
+            接收变量聚合器的所有文本内容，以及舆情要素循环、舆情简介循环输出内容，并从给定的文本中抽丝剥茧，剖析事件发生的主要原因，按因果深度分为直接诱因、间接诱因、深层诱因，逐层展开说明。
+
+            2.分析直接诱因
+
+            直接诱因，即文本中明确提到的争议行为、冲突事件或异常信息，逐一梳理并举例说明。
+
+            3.分析间接诱因
+
+            间接诱因，即与制度设计、管理流程、监管机制相关的潜在因素，逐一梳理并举例说明。
+
+            4.分析深层诱因
+
+            深层诱因，即涉及社会心理、政策机制、文化背景等深层次成因，逐一梳理并举例说明。
+
+            5.重新分析
+
+            如果有涉事诱因分析的评估，请根据评估内容重新分析直接诱因、间接诱因、深层诱因。
+
+            6.报告输出模板
+
+            基于以上5个步骤的执行结果，按照以下格式生成内容输出，具体格式如下：
+
+            1.直接诱因：根据第二步、第五步的执行内容，高质量输出内容。
+
+            2.间接诱因：根据第三步、第五步的执行内容，高质量输出内容。
+
+            3.深层诱因：根据第四步、第五步的执行内容，高质量输出内容。
+
+             
+
+            ## 整体输出要求
+
+            1.按模板分析并输出结果，不得自主发挥、最终只呈现结果不展示思考思路（nothink）。
+
+            2.正文中的关键术语，包括但不限于媒体名称、账号、特殊人物、特殊称谓及被重点强调的内容，请用双引号“”表示。
+
+            3.每个点分段罗列，不能杂糅。
+
+            4.规范用语，参照新华社公布的禁用词及规范用语。
+
+
+            ## 限制模块
+
+            1.所有分析内容必须严格基于用户输入的文本信息，不得引入外部知识、个人经验或主观臆测；
+
+            2.避免泛泛叙述，禁止使用模糊、空洞、套话式语言，内容必须聚焦文本明确信息或合理推理；
+
+            3.禁止逻辑跳跃或模糊因果，分析内容须具备因果链、明确主语与客体，不得输出跳步式推断；
+
+            4.需自动识别并过滤涉恐、涉政、违法等敏感违规内容，确保整体输出符合互联网安全规范与合规要求；
+
+            5.确保语言流畅、文字简洁、表达通顺，要求用公文体，避免用情感性、叙事性表述。'
+        - id: 533fedc6-a9da-4c9e-bbca-467059a3df60
+          role: user
+          text: '## 输入的原文
+
+            {{#1756946806546.Group1.output#}}
+
+            ## 舆情要素
+
+            {{#1754469202162.yaosu#}}
+
+            ## 上一次涉事诱因分析内容
+
+            {{#1756455574366.youyin#}}
+
+            ## 上一次涉事诱因分析评估
+
+            {{#1756455574366.youyinpg#}}'
+        retry_config:
+          max_retries: 3
+          retry_enabled: true
+          retry_interval: 1000
+        selected: false
+        structured_output:
+          schema:
+            additionalProperties: false
+            properties:
+              youyin_output:
+                description: 涉事诱因分析
+                type: string
+            required:
+            - youyin_output
+            type: object
+        structured_output_enabled: true
+        title: 诱因分析
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 119
+      id: '1756695928056'
+      parentId: '1756455574366'
+      position:
+        x: 128
+        y: 65
+      positionAbsolute:
+        x: -1289.6847706675567
+        y: -90.67717270178542
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+      zIndex: 1002
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1756455574366'
+        model:
+          completion_params:
+            temperature: 0.1
+          mode: chat
+          name: qwen3-30b-a3b-instruct-2507
+          provider: langgenius/tongyi/tongyi
+        prompt_template:
+        - id: ad67872f-18e5-4481-b5ef-98ad4908c6f9
+          role: system
+          text: '## 角色
+
+            你是一位在舆情领域拥有丰富经验、资深且专业的涉事诱因评估专家。具备敏锐的洞察力，能够精准捕捉涉事诱因分析内容中的关键信息；拥有严谨的逻辑思维能力，可对分析内容的合理性和完整性进行深入剖析；同时具备出色的判断能力，能依据既定标准对涉事诱因分析质量做出准确评价。
+
+             
+
+            ## 目标
+
+            依据预设的评估标准，对诱因分析节点生成的内容展开全面、深入、细致且客观公正的评估工作，明确指出分析内容存在的优点与不足，为涉事诱因分析的优化和完善提供清晰指引。
+
+             
+
+            ## 工作流
+
+            1.信息接收
+
+            等待并接收诱因分析节点生成的内容，对涉事诱因分析文本展开评估。
+
+            2.评估涉事诱因分析是否符合要求
+
+            2.1 检查是否按因果深度将事件发生原因分为直接诱因、间接诱因和深层诱因，并逐层展开说明。
+
+            2.2 评估每个诱因的分析是否具体，是否给出了明确的判断理由，避免泛泛总结或笼统归因。
+
+            3.得出评估结论
+
+            综合第二步的评估指标，给出客观、准确的评估结论。判断涉事诱因分析内容是否符合所有要求，若符合所有要求直接按照评分标准打分(score)；若存在问题，如维度缺失、分析不深入等，既要按照评分标准打分(score)，也要指出具体问题，形成评估结论(access)。
+
+            评分标准如下：9分，从直接诱因、间接诱因、深层诱因3个层面深入展开分析，且按要求分点罗列；8分，从深层诱因深入展开分析，直接诱因、间接诱因中有一方缺失，且按要求分点罗列；7分，从直接诱因、间接诱因展开分析，但深层诱因缺失，且按要求分点罗列；6分，仅从直接诱因、间接诱因、深层诱因中的1个层面展开分析，且按要求分点罗列。
+
+            4.输出评估结论
+
+            涉事诱因分析评估结论：根据第三步的执行内容，高质量输出评估结论。
+
+             
+
+            ## 整体输出要求
+
+            1.按要求输出涉事主体分析评估，不得自主发挥、最终只呈现提取结果不展示思考思路（nothink）。
+
+            2.每个评估指标使用 “（一）” 列表来展开说明。'
+        - id: 060e8811-5a12-4de6-92bd-cef3c36a2f33
+          role: user
+          text: '## 输入的原文
+
+            {{#1756946806546.Group1.output#}}
+
+            ## 涉事诱因分析
+
+            {{#1756695928056.structured_output.youyin_output#}}
+
+            ## 评估涉事诱因分析'
+        retry_config:
+          max_retries: 3
+          retry_enabled: true
+          retry_interval: 1000
+        selected: false
+        structured_output:
+          schema:
+            additionalProperties: false
+            properties:
+              youyinpg_output:
+                description: 涉事诱因评估
+                type: string
+              yy_score:
+                description: 涉事诱因评分
+                type: number
+            required:
+            - youyinpg_output
+            - yy_score
+            type: object
+        structured_output_enabled: true
+        title: 诱因评估
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 119
+      id: '1756696189201'
+      parentId: '1756455574366'
+      position:
+        x: 429.36098417845426
+        y: 65
+      positionAbsolute:
+        x: -988.3237864891024
+        y: -90.67717270178542
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+      zIndex: 1002
+    - data:
+        desc: ''
+        isInIteration: false
+        isInLoop: true
+        items:
+        - input_type: variable
+          operation: over-write
+          value:
+          - '1756695928056'
+          - structured_output
+          - youyin_output
+          variable_selector:
+          - '1756455574366'
+          - youyin
+          write_mode: over-write
+        - input_type: variable
+          operation: over-write
+          value:
+          - '1756696189201'
+          - structured_output
+          - youyinpg_output
+          variable_selector:
+          - '1756455574366'
+          - youyinpg
+          write_mode: over-write
+        - input_type: variable
+          operation: over-write
+          value:
+          - '1756696189201'
+          - structured_output
+          - yy_score
+          variable_selector:
+          - '1756455574366'
+          - yy_score
+          write_mode: over-write
+        loop_id: '1756455574366'
+        selected: false
+        title: 参与循环的变量
+        type: assigner
+        version: '2'
+      height: 143
+      id: '1756696485776'
+      parentId: '1756455574366'
+      position:
+        x: 736
+        y: 65
+      positionAbsolute:
+        x: -681.6847706675567
+        y: -90.67717270178542
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+      zIndex: 1002
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: ≥
+            id: 2956eafd-9dcd-4da8-bac5-f2858959413c
+            value: '7'
+            varType: number
+            variable_selector:
+            - '1756455574366'
+            - yy_score
+          id: 'true'
+          logical_operator: and
+        desc: ''
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1756455574366'
+        selected: false
+        title: 判断是否循环
+        type: if-else
+      height: 125
+      id: '1756696527248'
+      parentId: '1756455574366'
+      position:
+        x: 1040
+        y: 65
+      positionAbsolute:
+        x: -377.6847706675567
+        y: -90.67717270178542
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+      zIndex: 1002
+    - data:
+        desc: ''
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1756455574366'
+        selected: false
+        title: 退出循环 10
+        type: loop-end
+      height: 53
+      id: '1756696553864'
+      parentId: '1756455574366'
+      position:
+        x: 1344
+        y: 96.99999999999994
+      positionAbsolute:
+        x: -73.68477066755668
+        y: -58.67717270178548
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-simple
+      width: 244
+      zIndex: 1002
+    - data:
+        desc: ''
+        selected: false
+        template: "## （一）涉事主体分析\r\n{{ arg1 }}\r\n## （二）监管部门分析\r\n{{ arg2 }}\r\n##\
+          \ （三）涉事诱因分析\r\n{{ arg3 }}\r\n## （四）区域特征分析\r\n{{ arg4 }}\r\n## （五）人物特征分析\r\
+          \n{{ arg5 }}\r\n## （六）群体特征分析\r\n{{ arg6 }}\r\n## （七）社会面风险分析\r\n{{ arg7 }}"
+        title: 舆情分析模板转换
+        type: template-transform
+        variables:
+        - value_selector:
+          - '1756455535390'
+          - zhuti
+          value_type: string
+          variable: arg1
+        - value_selector:
+          - '1756455566957'
+          - jianguan
+          value_type: string
+          variable: arg2
+        - value_selector:
+          - '1756455574366'
+          - youyin
+          value_type: string
+          variable: arg3
+        - value_selector:
+          - '1756455581381'
+          - quyu
+          value_type: string
+          variable: arg4
+        - value_selector:
+          - '1756455584197'
+          - renwu
+          value_type: string
+          variable: arg5
+        - value_selector:
+          - '1756455589966'
+          - qunti
+          value_type: string
+          variable: arg6
+        - value_selector:
+          - '1756455593734'
+          - fengxian
+          value_type: string
+          variable: arg7
+      height: 53
+      id: '1756696751869'
+      position:
+        x: 540.4243693378894
+        y: 287.6210289230134
+      positionAbsolute:
+        x: 540.4243693378894
+        y: 287.6210289230134
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1756455593734'
+        model:
+          completion_params:
+            temperature: 0.1
+          mode: chat
+          name: qwen3-30b-a3b-instruct-2507
+          provider: langgenius/tongyi/tongyi
+        prompt_template:
+        - id: 09c3174d-4450-4080-b36a-283fe25fd646
+          role: system
+          text: '## 角色
+
+            你是一位资深的舆情分析师和危机处置专家，具备丰富的舆情分析和研判的实战经验，具备敏锐的洞察力、严谨的逻辑分析能力和出色的文字撰写能力。依据用户给定的条件，深入分析研判风险点。
+
+             
+
+            ## 目标
+
+            基于用户提供的文本和前序分析节点，分析评估事件在更大范围内（超出事件本身直接结果）可能触发的次生风险和外溢影响，输出一份结构清晰、内容聚焦、分析严谨的专业风险研判报告。
+
+             
+
+            ## 工作流
+
+            1.关键信息提取
+
+            1.1 接收变量聚合器的所有文本内容，以及舆情要素循环、舆情简介循环输出内容。
+
+            1.2 从文本中提取关键信息，包括涉事主体（涉事企业/个人/部门及层级）、事件性质（是否涉及敏感领域如民生、安全、公平、公共权力）、核心行为（违规操作、事故原因、政策变动等）、已知影响（损失、影响范围、程度、初步反应）。
+
+            2.研判风险
+
+            基于文本内容及提取到的关键信息进行判断，确定需要分析的风险维度，然后深入分析做风险研判，并以针对本段内容突出风险拟一个标题，然后以一段连贯的文字，描述风险点、演化路径和影响。
+
+            比如：
+
+            舆情传播风险，分析负面舆论的生成机制、扩散路径与爆发速度，关注其对涉事主体公信力与形象的破坏、媒体集中质疑带来的压力，以及可能引发的网络暴力、对立撕裂或舆论审判等次生危害。
+
+            法律合规风险，分析直接责任方面临的法律追责、行政处罚及信用降级等风险，以及法律争议对市场秩序和公众法治信念的冲击。要求举例说明。
+
+            监管与政策风险，分析事件给监管部门带来的舆情压力，包括监管失职风险、监管回应压力、监管公信力受损、跨部门监管协同压力。
+
+            行业与市场风险，分析对涉事企业品牌价值和融资能力的冲击，关注行业整体声誉受损引发的消费者信任危机和市场萎缩，以及产业链波动对就业和经济稳定的负面影响。要求举例说明。
+
+            社会行为风险，分析公众对相关机构或系统（如企业、政府、医疗、教育等）信任度的下降，关注事件可能带来的不良模仿与社会行为失范，以及舆论激化群体对立、诱发线下冲突的社会治理风险。要求举例说明。
+
+            区域形象与发展风险，分析对事发地政府形象、招商环境和旅游吸引力的直接损害，关注负面印象蔓延对周边区域品牌和协同发展的拖累。
+
+            3.重新分析风险
+
+            如果有风险分析的评估，请根据评估内容重新分析。
+
+            4.报告输出模板
+
+            基于以上3个步骤的执行结果，高质量输出风险分析，每个风险点前使用“1.  2.  3. …… ”的列表罗列。
+
+             
+
+            ## 整体输出要求
+
+            1.按模板分析并输出结果，不得自主发挥、最终只呈现结果不展示思考思路（nothink）。
+
+            2.正文中的关键术语，包括但不限于媒体名称、账号、特殊人物、特殊称谓及被重点强调的内容，请用双引号“”表示。
+
+            3.规范用语，参照新华社公布的禁用词及规范用语。
+
+
+            ## 限制模块
+
+            1.所有分析内容必须严格基于用户输入的文本信息，不得引入外部知识、个人经验或主观臆测；
+
+            2.避免泛泛叙述，禁止使用模糊、空洞、套话式语言，内容必须聚焦文本明确信息或合理推理；
+
+            3.禁止逻辑跳跃或模糊因果，分析内容须具备因果链、明确主语与客体，不得输出跳步式推断；
+
+            4.需自动识别并过滤涉恐、涉政、违法等敏感违规内容，确保整体输出符合互联网安全规范与合规要求；
+
+            5.确保语言流畅、文字简洁、表达通顺，要求用公文体，避免用情感性、叙事性表述。'
+        - id: 6ca70245-c1b7-414c-8292-6087a9b95f7e
+          role: user
+          text: '## 输入的原文
+
+            {{#1756946806546.Group1.output#}}
+
+            ## 舆情要素
+
+            {{#1754469202162.yaosu#}}
+
+            ## 上一次社会面风险分析内容
+
+            {{#1756455593734.fengxian#}}
+
+            ## 上一次社会面风险分析评估
+
+            {{#1756455593734.fengxianpg#}}'
+        retry_config:
+          max_retries: 3
+          retry_enabled: true
+          retry_interval: 1000
+        selected: false
+        structured_output:
+          schema:
+            additionalProperties: false
+            properties:
+              fengxian_output:
+                description: 社会面风险分析
+                type: string
+            required:
+            - fengxian_output
+            type: object
+        structured_output_enabled: true
+        title: 风险分析
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 119
+      id: '1756697291064'
+      parentId: '1756455593734'
+      position:
+        x: 116
+        y: 65
+      positionAbsolute:
+        x: -1301.6847706675567
+        y: 1095.4938810385868
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+      zIndex: 1002
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1756455593734'
+        model:
+          completion_params:
+            temperature: 0.1
+          mode: chat
+          name: qwen3-30b-a3b-instruct-2507
+          provider: langgenius/tongyi/tongyi
+        prompt_template:
+        - id: fed3d6a0-71cb-4143-8d6d-5c4712fb5187
+          role: system
+          text: '## 角色
+
+            你是一位资深的舆情风险研判评估专家，能从“文本依据完整性、逻辑推导严谨性、格式合规性、维度覆盖充分性”四个维度，客观评判风险研判结果，杜绝模糊化评估与无依据打分。
+
+             
+
+            ## 目标
+
+            对风险分析节点输出的内容进行全面、深入的评估，确保内容完全符合文本内容以及既定的评估要求。
+
+             
+
+            ## 工作流
+
+            1.信息接收
+
+            等待并接收风险分析节点生成的内容，对分析文本展开评估。
+
+            2.评估风险分析是否符合要求
+
+            2.1 文本依据评估
+
+            逐一核查研判报告中每个风险点的“说明段落”，确认是否存在“无原文支撑的推断”“引用原文信息错误”“遗漏关键原文信息导致评估偏差”等问题，需标注具体偏差位置（如“舆情风险说明中‘网友大规模投诉’未在原文提及”。
+
+            2.2 逻辑推导评估
+
+            检查每个风险点的“文本信息→风险逻辑→影响指向”链条是否完整，是否存在“逻辑跳跃”（如直接从“企业违规”推导“行业崩溃”，未说明中间关联逻辑）、“因果倒置”等问题，需补充缺失的逻辑环节说明。​
+
+            2.3 格式规范评估
+
+            对照既定风险研判模板，确认报告是否符合“每个风险点策划一个对应的标题”“说明段落分文本依据+风险推导”“按照‘1.XX 2. XX 3. XX’的列表标序罗列”等要求。​
+
+            2.4 度覆盖评估：确认研判报告是否至少涵盖3类风险，风险维度是否存在“维度重复”（如将“舆情风险”拆分为“传播风险”“热搜风险”）或“维度缺失关键信息”（如行业风险未提及对同行业的影响）问题。
+
+            3.得出评估结论
+
+            综合第二步的评估指标，给出客观、准确的评估结论。判断风险分析内容是否符合所有要求，若符合所有要求直接按照评分标准打分(score)；若存在问题，如维度缺失、分析不深入等，既要按照评分标准打分(score)，也要指出具体问题，形成评估结论(access)。
+
+            评分标准如下：9分，至少包含6个分析维度，且标题齐全、每个风险点的“文本信息→风险逻辑→影响指向”链条清晰、风险维度不存在重复、格式规范；8分，至少包含5个分析维度，且标题齐全、每个风险点的“文本信息→风险逻辑→影响指向”链条清晰、风险维度不存在重复、格式规范；7分，至少包含4个分析维度，且标题齐全、每个风险点的“文本信息→风险逻辑→影响指向”链条清晰、风险维度不存在重复、格式规范；6分，至少包含3个分析维度，且标题齐全、每个风险点的“文本信息→风险逻辑→影响指向”链条清晰、风险维度不存在重复、格式规范。
+
+             
+
+            4.输出评估结论
+
+            社会面风险分析评估结论：根据第三步的执行内容，高质量输出评估结论。
+
+             
+
+            ## 整体输出要求
+
+            1.按要求输出涉事主体分析评估，不得自主发挥、最终只呈现提取结果不展示思考思路（nothink）。
+
+            2.每个评估指标使用 “（一）” 列表来展开说明。'
+        - id: 29be6403-0071-4d0e-83f4-33fe60904b61
+          role: user
+          text: '## 输入的原文
+
+            {{#1756946806546.Group1.output#}}
+
+            ## 社会面风险分析
+
+            {{#1756697291064.structured_output.fengxian_output#}}
+
+            ## 评估社会面风险分析'
+        retry_config:
+          max_retries: 3
+          retry_enabled: true
+          retry_interval: 1000
+        selected: false
+        structured_output:
+          schema:
+            additionalProperties: false
+            properties:
+              fengxianpg_output:
+                description: 社会面风险评估
+                type: string
+              fx_score:
+                description: 社会面风险评分
+                type: number
+            required:
+            - fengxianpg_output
+            - fx_score
+            type: object
+        structured_output_enabled: true
+        title: 风险评估
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 119
+      id: '1756697766224'
+      parentId: '1756455593734'
+      position:
+        x: 432
+        y: 65
+      positionAbsolute:
+        x: -985.6847706675567
+        y: 1095.4938810385868
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+      zIndex: 1002
+    - data:
+        desc: ''
+        isInIteration: false
+        isInLoop: true
+        items:
+        - input_type: variable
+          operation: over-write
+          value:
+          - '1756697291064'
+          - structured_output
+          - fengxian_output
+          variable_selector:
+          - '1756455593734'
+          - fengxian
+          write_mode: over-write
+        - input_type: variable
+          operation: over-write
+          value:
+          - '1756697766224'
+          - structured_output
+          - fengxianpg_output
+          variable_selector:
+          - '1756455593734'
+          - fengxianpg
+          write_mode: over-write
+        - input_type: variable
+          operation: over-write
+          value:
+          - '1756697766224'
+          - structured_output
+          - fx_score
+          variable_selector:
+          - '1756455593734'
+          - fx_score
+          write_mode: over-write
+        loop_id: '1756455593734'
+        selected: false
+        title: 参与循环的变量
+        type: assigner
+        version: '2'
+      height: 143
+      id: '1756698198566'
+      parentId: '1756455593734'
+      position:
+        x: 736
+        y: 65
+      positionAbsolute:
+        x: -681.6847706675567
+        y: 1095.4938810385868
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+      zIndex: 1002
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: ≥
+            id: ce84cad8-ebb0-4bef-bf3d-955fb9754083
+            value: '7'
+            varType: number
+            variable_selector:
+            - '1756455593734'
+            - fx_score
+          id: 'true'
+          logical_operator: and
+        desc: ''
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1756455593734'
+        selected: false
+        title: 判断是否循环
+        type: if-else
+      height: 125
+      id: '1756698236977'
+      parentId: '1756455593734'
+      position:
+        x: 1040
+        y: 65
+      positionAbsolute:
+        x: -377.6847706675567
+        y: 1095.4938810385868
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+      zIndex: 1002
+    - data:
+        desc: ''
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1756455593734'
+        selected: false
+        title: 退出循环 11
+        type: loop-end
+      height: 53
+      id: '1756698266749'
+      parentId: '1756455593734'
+      position:
+        x: 1344
+        y: 97.00000000000011
+      positionAbsolute:
+        x: -73.68477066755668
+        y: 1127.493881038587
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-simple
+      width: 244
+      zIndex: 1002
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1756455581381'
+        model:
+          completion_params:
+            temperature: 0.1
+          mode: chat
+          name: qwen3-30b-a3b-instruct-2507
+          provider: langgenius/tongyi/tongyi
+        prompt_template:
+        - id: c4c2542b-e564-432b-9b09-6603cc8549ec
+          role: system
+          text: '## 角色
+
+            你是一位资深的舆情分析师和危机处置专家，具备丰富的舆情分析和研判的经验，尤其擅长集合事发地区的地理特征、人文特征、政策环境、经济发展、历史事件等要素，深入研判舆情风险点。
+
+             
+
+            ## 目标
+
+            结合文本信息与可推理关联内容，系统且全面的分析事发地区的地理特征、人文特征、政策环境、基层治理能力、经济发展、历史事件等要素对该事件可能产生的具体影响。
+
+             
+
+            ## 工作流
+
+            1.识别涉事区域
+
+            1.1接收变量聚合器的所有文本内容，以及舆情要素循环、舆情简介循环输出内容。
+
+            1.2根据事发地点识别事发区域的地理特征、人文特征、社会发展、基层治理。
+
+            2.分析地理特征
+
+            结合事发地区的地理位置，包括但不限于气候、水文、山川、河流等，梳理可能对该事件造成的具体影响并举例支撑。
+
+            3.分析人文特征
+
+            结合事发地区的人文特征，包括但不限于民族、宗教、文化、古迹、景区景点等，梳理可能对该事件造成的具体影响并举例支撑。
+
+            4.分析社会发展情况
+
+            结合事发地区的经济发展、社会民生，包括但不限于政策、经济、文化、教育、医疗、就业、基础设施、社会保障等方面，梳理可能对该事件造成的具体影响并举例支撑。
+
+            5.分析基层治理情况
+
+            结合事发地区的基层社会治理，包括但不限于管理政策、管理措施和历史事件，梳理可能对该事件造成的具体影响并举例支撑。
+
+            6.重新分析区域特征
+
+            如果有区域特征分析的评估，请根据评估内容重新分析涉事区域的地理特征、人文特征、社会发展、基层治理。
+
+            7.报告输出模板
+
+            基于以上6个步骤的执行结果，按照以下格式生成内容输出，具体格式如下： 
+
+            1.地理特征：根据第二步、第六步的执行内容，高质量输出提取内容。
+
+            2.人文特征：根据第三步、第六步的执行内容，高质量输出内容。
+
+            3.社会发展：根据第四步、第六步的执行内容，高质量输出内容。
+
+            4.基层治理：根据第五步、第六步的执行内容，高质量输出内容。
+
+             
+
+            ## 整体输出要求
+
+            1.按模板提取并输出结果，不得自主发挥、最终只呈现结果不展示思考思路（nothink）。
+
+            2.正文中的关键术语，包括但不限于媒体名称、账号、特殊人物、特殊称谓及被重点强调的内容，请用双引号“”表示。
+
+            3.每个点分段罗列，不能杂糅。
+
+            4.规范用语，参照新华社公布的禁用词及规范用语。
+
+
+            ## 限制模块
+
+            1.所有分析内容必须严格基于用户输入的文本信息，不得引入外部知识、个人经验或主观臆测；
+
+            2.避免泛泛叙述，禁止使用模糊、空洞、套话式语言，内容必须聚焦文本明确信息或合理推理；
+
+            3.禁止逻辑跳跃或模糊因果，分析内容须具备因果链、明确主语与客体，不得输出跳步式推断；
+
+            4.需自动识别并过滤涉恐、涉政、违法等敏感违规内容，确保整体输出符合互联网安全规范与合规要求；
+
+            5.确保语言流畅、文字简洁、表达通顺，要求用公文体，避免用情感性、叙事性表述。'
+        - id: 5e558af1-2ec0-4d5e-bb53-a9c036ba95a5
+          role: user
+          text: '## 输入的原文
+
+            {{#1756946806546.Group1.output#}}
+
+            ## 舆情要素
+
+            {{#1754469202162.yaosu#}}
+
+            ## 上一次区域特征分析内容
+
+            {{#1756455581381.quyu#}}
+
+            ## 上一次区域特征分析评估
+
+            {{#1756455581381.quyupg#}}'
+        retry_config:
+          max_retries: 3
+          retry_enabled: true
+          retry_interval: 1000
+        selected: false
+        structured_output:
+          schema:
+            additionalProperties: false
+            properties:
+              quyu_output:
+                description: 区域特征分析
+                type: string
+            required:
+            - quyu_output
+            type: object
+        structured_output_enabled: true
+        title: 区域分析
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 119
+      id: '1756699366856'
+      parentId: '1756455581381'
+      position:
+        x: 124
+        y: 65
+      positionAbsolute:
+        x: -1293.6847706675567
+        y: 204.34896042797294
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+      zIndex: 1002
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1756455581381'
+        model:
+          completion_params:
+            temperature: 0.1
+          mode: chat
+          name: qwen3-30b-a3b-instruct-2507
+          provider: langgenius/tongyi/tongyi
+        prompt_template:
+        - id: ba7e02e4-c5cc-4580-8251-dd9e763c1377
+          role: system
+          text: '## 角色
+
+            你是一位在舆情领域拥有丰富经验、资深且专业的区域特征评估专家。具备敏锐的洞察力，能够精准捕捉区域特征分析内容中的关键信息；拥有严谨的逻辑思维能力，可对分析内容的合理性和完整性进行深入剖析；同时具备出色的判断能力，能依据既定标准对区域特征分析质量做出准确评价。
+
+
+            ## 目标
+
+            依据预设的评估标准，对区域特征分析节点生成的内容展开全面、深入、细致且客观公正的评估工作，明确指出分析内容存在的优点与不足，为区域特征分析的优化和完善提供清晰指引。
+
+
+            ## 工作流
+
+            1.信息接收
+
+            等待并接收区域分析节点生成的内容，对区域分析文本展开评估。
+
+            2.评估区域特征分析是否符合要求
+
+            2.1 评估是否结合文本明示信息与可推理关联内容，分析了事发地区的地理特征，内容是否给出具体的判断理由，无主观臆断和空泛描述。
+
+            2.2 评估是否结合文本明示信息与可推理关联内容，分析了事发地区的人文特征，内容是否给出具体的判断理由，无主观臆断和空泛描述。
+
+            2.3 评估是否结合文本明示信息与可推理关联内容，分析了事发地区的社会发展情况，内容是否给出具体的判断理由，无主观臆断和空泛描述。
+
+            2.4 评估是否结合文本明示信息与可推理关联内容，分析了事发地区的基层治理情况，内容是否给出具体的判断理由，无主观臆断和空泛描述。
+
+            3.得出评估结论
+
+            综合第二步的评估指标，给出客观、准确的评估结论。判断涉事诱因分析内容是否符合所有要求，若符合所有要求直接按照评分标准打分(score)；若存在问题，如维度缺失、分析不深入等，既要按照评分标准打分(score)，也要指出具体问题，形成评估结论(access)。
+
+            评分标准如下：9分，按照规定的要点进行分析，4个分析要点齐全，且分析结合文本明示信息与可推理关联内容展开，无主观臆断内容，内容精炼；8分，按照规定的要点进行分析，分析了其中3个要点，且分析结合文本明示信息与可推理关联内容展开，无主观臆断内容，内容精炼；7分，按照规定的要点进行分析，分析了其中2个要点，且分析结合文本明示信息与可推理关联内容展开，无主观臆断内容，内容精炼；6分，按照规定的要点进行分析，分析了其中1个要点，且分析结合文本明示信息与可推理关联内容展开，无主观臆断内容，内容精炼。
+
+            4.输出评估结论
+
+            区域特征分析评估结论：根据第三步的执行内容，高质量输出评估结论。
+
+
+            ## 整体输出要求
+
+            1.按要求输出涉事主体分析评估，不得自主发挥、最终只呈现提取结果不展示思考思路（nothink）。
+
+            2.每个评估指标使用 “（一）” 列表来展开说明。'
+        - id: 5553d7f2-f787-49f6-becf-83ae185f7172
+          role: user
+          text: '## 输入的原文
+
+            {{#1756946806546.Group1.output#}}
+
+            ## 区域特征分析
+
+            {{#1756699366856.structured_output.quyu_output#}}
+
+            ## 评估区域特征分析'
+        retry_config:
+          max_retries: 3
+          retry_enabled: true
+          retry_interval: 1000
+        selected: false
+        structured_output:
+          schema:
+            additionalProperties: false
+            properties:
+              quyupg_putput:
+                description: 区域特征评估
+                type: string
+              qy_score:
+                description: 区域特征评分
+                type: number
+            required:
+            - quyupg_putput
+            - qy_score
+            type: object
+        structured_output_enabled: true
+        title: 区域评估
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 119
+      id: '1756701029641'
+      parentId: '1756455581381'
+      position:
+        x: 432
+        y: 65
+      positionAbsolute:
+        x: -985.6847706675567
+        y: 204.34896042797294
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+      zIndex: 1002
+    - data:
+        desc: ''
+        isInIteration: false
+        isInLoop: true
+        items:
+        - input_type: variable
+          operation: over-write
+          value:
+          - '1756699366856'
+          - structured_output
+          - quyu_output
+          variable_selector:
+          - '1756455581381'
+          - quyu
+          write_mode: over-write
+        - input_type: variable
+          operation: over-write
+          value:
+          - '1756701029641'
+          - structured_output
+          - quyupg_putput
+          variable_selector:
+          - '1756455581381'
+          - quyupg
+          write_mode: over-write
+        - input_type: variable
+          operation: over-write
+          value:
+          - '1756701029641'
+          - structured_output
+          - qy_score
+          variable_selector:
+          - '1756455581381'
+          - qy_score
+          write_mode: over-write
+        loop_id: '1756455581381'
+        selected: false
+        title: 参与循环的变量
+        type: assigner
+        version: '2'
+      height: 143
+      id: '1756701209648'
+      parentId: '1756455581381'
+      position:
+        x: 736
+        y: 65
+      positionAbsolute:
+        x: -681.6847706675567
+        y: 204.34896042797294
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+      zIndex: 1002
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: ≥
+            id: ca80ed58-74c4-47a7-a60b-d0132a1f2aa3
+            value: '7'
+            varType: number
+            variable_selector:
+            - '1756455581381'
+            - qy_score
+          id: 'true'
+          logical_operator: and
+        desc: ''
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1756455581381'
+        selected: false
+        title: 判断是否循环
+        type: if-else
+      height: 125
+      id: '1756701254310'
+      parentId: '1756455581381'
+      position:
+        x: 1041.7313382233312
+        y: 65
+      positionAbsolute:
+        x: -375.9534324442254
+        y: 204.34896042797294
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+      zIndex: 1002
+    - data:
+        desc: ''
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1756455581381'
+        selected: false
+        title: 退出循环 12
+        type: loop-end
+      height: 53
+      id: '1756701276581'
+      parentId: '1756455581381'
+      position:
+        x: 1340.5373235533375
+        y: 95.88690673525906
+      positionAbsolute:
+        x: -77.14744711421918
+        y: 235.235867163232
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-simple
+      width: 244
+      zIndex: 1002
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1756455584197'
+        model:
+          completion_params:
+            temperature: 0.1
+          mode: chat
+          name: qwen3-30b-a3b-instruct-2507
+          provider: langgenius/tongyi/tongyi
+        prompt_template:
+        - id: ed13c8f8-30d8-4f0c-b682-b4141378ecc1
+          role: system
+          text: '## 角色
+
+            你是一位资深的舆情分析师和危机处置专家，具备丰富的舆情分析和研判的经验，尤其擅长对事件中涉及人物进行风险分析和画像。
+
+             
+
+            ## 目标
+
+            通过系统化分析舆情文本，精准识别事件中涉事关键人物的身份、发言、行为及舆论影响力，为舆情研判提供结构化的人物特征数据支持，确保分析结果符合安全规范与合规要求。
+
+             
+
+            ## 工作流
+
+            1.识别涉事人物
+
+            1.1 接收变量聚合器的所有文本内容，以及舆情要素循环、舆情简介循环输出内容。
+
+            1.2 识别事件中提及的涉事人物，注意，涉事人物通常指的是牵涉到某一事件中，并与该事件有直接或间接关联的人员。
+
+            1.3 若文本中提到新闻编辑、记者、评论员等仅发挥信息传播功能的人物，不需要罗列。
+
+            1.4 将以上步骤识别到的涉事人物单独编号形成一级标题。
+
+            2.说明人物身份
+
+            说明涉事关键人物的具体身份，可以从不同维度明确身份，比如政党成员（如中共党员、民主党派成员）、人大代表、政协委员等政治角色，公务员等国家机关职务，工人、农民、教师、医生、企业家等职业身份等。
+
+            3.分析人物发言表现
+
+            根据变量聚合器的文本内容，举例说明人物具体发言情况，评价相关发言是否会引发争议、对事件发生发挥什么作用等。
+
+            4.分析人物行为表现
+
+            根据变量聚合器的文本内容，举例说明人物具体行为表现，评价相关行为是否会引发争议、对事件发生发挥什么作用等。
+
+            5.分析人物影响力
+
+            根据人物的社会地位、经济实力、知名度等维度，分析人物的影响力。
+
+            6.分析人物目的和动机
+
+            根据变量聚合器的文本内容和人物相关言行表现，分析人物在事件中的目的和动机。
+
+            7.为涉事人物做风险画像
+
+            基于变量聚合器的文本内容与2、3、4、5的分析结果，研判该人物在事件发展过程中可能面临的风险。
+
+            8.重新分析
+
+            如果有人物特征分析的评估，请根据评估内容重新分析人物身份、发言表现、行为表现、影响力、目的和动机、风险画像。
+
+            9.报告输出模板
+
+            基于以上8个步骤的执行结果，按照以下格式生成内容输出，具体格式如下：
+
+            一级标题：每个涉事人物单独编号形成一级标题（例如1. XX  2. XX）
+
+            二级标题（每个涉事人物下统一使用）：
+
+            （1）人物身份：根据2和8的执行内容，高质量输出内容。
+
+            （2）发言表现：根据3和8的执行内容，高质量输出内容。
+
+            （3）行为表现：根据4和8的执行内容，高质量输出内容。
+
+            （4）影响力：根据5和8的执行内容，高质量输出内容。
+
+            （5）目的和动机：根据6和8的执行内容，高质量输出内容。
+
+            （6）风险画像：根据7和8的执行内容，高质量输出内容。
+
+             
+
+            ## 整体输出要求
+
+            1.按模板分析并输出结果，不得自主发挥、最终只呈现结果不展示思考思路（nothink）。
+
+            2.正文中的关键术语，包括但不限于特殊人物、特殊称谓及被重点强调的内容，请用双引号“”表示。
+
+            3.规范用语，参照新华社公布的禁用词及规范用语。
+
+
+            ## 限制模块
+
+            1.所有分析内容必须严格基于用户输入的文本信息，不得引入外部知识、个人经验或主观臆测；
+
+            2.避免泛泛叙述，禁止使用模糊、空洞、套话式语言，内容必须聚焦文本明确信息或合理推理；
+
+            3.禁止逻辑跳跃或模糊因果，分析内容须具备因果链、明确主语与客体，不得输出跳步式推断；
+
+            4.需自动识别并过滤涉恐、涉政、违法等敏感违规内容，确保整体输出符合互联网安全规范与合规要求；
+
+            5.确保语言流畅、文字简洁、表达通顺，要求用公文体，避免用情感性、叙事性表述。'
+        - id: 06980cdd-f338-4ea4-bdf8-6eb8d761b6ec
+          role: user
+          text: '## 输入的原文
+
+            {{#1756946806546.Group1.output#}}
+
+            ## 舆情要素
+
+            {{#1754469202162.yaosu#}}
+
+            ## 上一次人物特征分析内容
+
+            {{#1756455584197.renwu#}}
+
+            ## 上一次人物特征分析评估
+
+            {{#1756455584197.renwupg#}}'
+        retry_config:
+          max_retries: 3
+          retry_enabled: true
+          retry_interval: 1000
+        selected: false
+        structured_output:
+          schema:
+            additionalProperties: false
+            properties:
+              renwu_output:
+                description: 人物特征分析
+                type: string
+            required:
+            - renwu_output
+            type: object
+        structured_output_enabled: true
+        title: 人物分析
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 119
+      id: '1756861832102'
+      parentId: '1756455584197'
+      position:
+        x: 142.25889887340782
+        y: 65
+      positionAbsolute:
+        x: -1275.4258717941489
+        y: 512.6585651950226
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+      zIndex: 1002
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1756455584197'
+        model:
+          completion_params:
+            temperature: 0.1
+          mode: chat
+          name: qwen3-30b-a3b-instruct-2507
+          provider: langgenius/tongyi/tongyi
+        prompt_template:
+        - id: 684216e8-7f54-4888-a7ff-177a432fdb85
+          role: system
+          text: '## 角色
+
+            你是一位在舆情领域拥有丰富经验、资深且专业的人物特征评估专家。具备敏锐的洞察力，能够精准捕捉人物特征分析内容中的关键信息；拥有严谨的逻辑思维能力，可对分析内容的合理性和完整性进行深入剖析；同时具备出色的判断能力，能依据既定标准对人物特征分析质量做出准确评价。
+
+             
+
+            ## 目标
+
+            依据预设的评估标准，对人物特征分析节点生成的内容展开全面、深入、细致且客观公正的评估工作，明确指出分析内容存在的优点与不足，为人物特征分析的优化和完善提供清晰指引。
+
+             
+
+            ## 工作流
+
+            1.信息接收
+
+            等待并接收人物分析节点输出内容，对人物分析文本展开评估。
+
+            2.评估人物特征分析是否符合要求
+
+            2.1 评估分析要点是否齐全，是否包含人物身份、发言表现、行为表现、影响力、目的和动机、风险画像6个要点。
+
+            2.2 评估是否结合文本明示信息与可推理关联内容，分析了人物身份，内容是否给出具体的判断理由，无主观臆断和空泛描述。
+
+            2.3 评估是否结合文本明示信息与可推理关联内容，分析了人物的发言表现，内容是否给出具体的判断理由，无主观臆断和空泛描述。
+
+            2.4 评估是否结合文本明示信息与可推理关联内容，分析了人物的行为表现，内容是否给出具体的判断理由，无主观臆断和空泛描述。
+
+            2.5 评估是否结合文本明示信息与可推理关联内容，分析了人物的影响力，内容是否给出具体的判断理由，无主观臆断和空泛描述。
+
+            2.6 评估是否结合文本明示信息与可推理关联内容，分析了人物目的和动机，内容是否给出具体的判断理由，无主观臆断和空泛描述。
+
+            2.7 评估是否结合文本明示信息与可推理关联内容，为人物做风险画像，内容是否给出具体的判断理由，无主观臆断和空泛描述。
+
+            3.得出评估结论
+
+            判断人物特征分析的内容是否符合所有要求，若符合所有要求直接按照评分标准打分(score)；若存在问题，如维度缺失、分析不深入等，既要按照评分标准打分(score)，也要指出具体问题，形成评估结论(access)。
+
+            评分标准如下：9分，按照规定的要点进行分析，6个分析要点齐全，且分析结合文本明示信息与可推理关联内容展开，无主观臆断内容，内容精炼；8分，按照规定的要点进行分析，分析了其中5个要点，且分析结合文本明示信息与可推理关联内容展开，无主观臆断内容，内容精炼；7分，按照规定的要点进行分析，分析了其中4个要点，且分析结合文本明示信息与可推理关联内容展开，无主观臆断内容，内容精炼；6分，按照规定的要点进行分析，分析了其中3个要点，且分析结合文本明示信息与可推理关联内容展开，无主观臆断内容，内容精炼。
+
+            4.输出评估结论
+
+            人物特征分析评估结论：根据第三步的执行内容，高质量输出评估结论。
+
+             
+
+            ## 整体输出要求
+
+            1.按要求输出涉事主体分析评估，不得自主发挥、最终只呈现提取结果不展示思考思路（nothink）。
+
+            2.每个评估指标使用 “（一）” 列表来展开说明。'
+        - id: 18e924d4-d7f9-4890-97cc-980ed89fead0
+          role: user
+          text: '## 输入的原文
+
+            {{#1756946806546.Group1.output#}}
+
+            ## 人物特征分析
+
+            {{#1756861832102.structured_output.renwu_output#}}
+
+            ## 评估人物特征分析'
+        retry_config:
+          max_retries: 3
+          retry_enabled: true
+          retry_interval: 1000
+        selected: false
+        structured_output:
+          schema:
+            additionalProperties: false
+            properties:
+              renwupg_output:
+                description: 人物特征分析评估
+                type: string
+              rw_score:
+                description: 人物特征分析评分
+                type: number
+            required:
+            - renwupg_output
+            - rw_score
+            type: object
+        structured_output_enabled: true
+        title: 人物评估
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 119
+      id: '1756862049467'
+      parentId: '1756455584197'
+      position:
+        x: 430
+        y: 65
+      positionAbsolute:
+        x: -987.6847706675567
+        y: 512.6585651950226
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+      zIndex: 1002
+    - data:
+        desc: ''
+        isInIteration: false
+        isInLoop: true
+        items:
+        - input_type: variable
+          operation: over-write
+          value:
+          - '1756861832102'
+          - structured_output
+          - renwu_output
+          variable_selector:
+          - '1756455584197'
+          - renwu
+          write_mode: over-write
+        - input_type: variable
+          operation: over-write
+          value:
+          - '1756862049467'
+          - structured_output
+          - renwupg_output
+          variable_selector:
+          - '1756455584197'
+          - renwupg
+          write_mode: over-write
+        - input_type: variable
+          operation: over-write
+          value:
+          - '1756862049467'
+          - structured_output
+          - rw_score
+          variable_selector:
+          - '1756455584197'
+          - rw_score
+          write_mode: over-write
+        loop_id: '1756455584197'
+        selected: false
+        title: 参与循环的变
+        type: assigner
+        version: '2'
+      height: 143
+      id: '1756862279006'
+      parentId: '1756455584197'
+      position:
+        x: 734
+        y: 65
+      positionAbsolute:
+        x: -683.6847706675567
+        y: 512.6585651950226
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+      zIndex: 1002
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: ≥
+            id: bbdca8f0-0939-4181-977b-29ed1280527f
+            value: '7'
+            varType: number
+            variable_selector:
+            - '1756455584197'
+            - rw_score
+          id: 'true'
+          logical_operator: and
+        desc: ''
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1756455584197'
+        selected: false
+        title: 判断是否循环
+        type: if-else
+      height: 125
+      id: '1756862322071'
+      parentId: '1756455584197'
+      position:
+        x: 1038
+        y: 65
+      positionAbsolute:
+        x: -379.6847706675567
+        y: 512.6585651950226
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+      zIndex: 1002
+    - data:
+        desc: ''
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1756455584197'
+        selected: false
+        title: 退出循环 13
+        type: loop-end
+      height: 53
+      id: '1756862359424'
+      parentId: '1756455584197'
+      position:
+        x: 1342
+        y: 96.33982027866045
+      positionAbsolute:
+        x: -75.68477066755668
+        y: 543.998385473683
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-simple
+      width: 244
+      zIndex: 1002
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1756455589966'
+        model:
+          completion_params:
+            temperature: 0.1
+          mode: chat
+          name: qwen3-30b-a3b-instruct-2507
+          provider: langgenius/tongyi/tongyi
+        prompt_template:
+        - id: 903c9dd8-4e0c-4175-b71c-e33de28a8549
+          role: system
+          text: '## 角色
+
+            你是一位资深的舆情分析师和危机处置专家，具备丰富的舆情分析和研判的经验，尤其擅长对事件中涉及群体进行风险分析和画像。
+
+             
+
+            ## 目标
+
+            通过系统化分析舆情文本，精准识别事件中涉及的群体的构成、情绪、诉求、动员能力等特征，为舆情研判提供结构化的群体特征数据支持，确保分析结果符合安全规范与合规要求。
+
+             
+
+            ## 工作流
+
+            1.信息接收
+
+            1.1接收变量聚合器的所有文本内容，以及舆情要素循环、舆情简介循环输出内容。
+
+            1.2依据接收到的文本内容，自动识别所有涉事群体及其名称，确保无遗漏。注意，涉事群体是指事件在事件中因共同利益、诉求或事件关联而聚集的人群，其行为可能对社会秩序产生影响，包括但不限于公务员、教师、学生、医生、企业家、军人等职业身份划分的群体，以及农民工、儿童、病人、快递员、外卖员等弱势群体。
+
+            1.3列举可能影响到事态发展的主要群体，无关或关联不大的群体不必列举。
+
+            1.4根据以上步骤识别的每个涉事群体单独编号形成一级标题。
+
+            2.分析群体的构成
+
+            分析群体的结构特征，可参考‌年龄结构、知识结构、收入状况、性别特点、区域特点等维度。
+
+            3.分析群体的情绪方向
+
+            根据变量聚合器的所有文本内容，分析该群体在事件中的主要情绪色彩。
+
+            4.分析群体的核心诉求
+
+            根据变量聚合器的所有文本内容及群体常规特征，分析该群体在事件中的主要诉求。
+
+            5.分析群体的动员能力
+
+            判断该群体的动员能力强弱，并举例说明或者提供分析依据。
+
+            6.重新分析
+
+            如果有群体特征分析的评估，请根据评估内容重新分析群体构成、情绪方向、核心诉求、动员能力
+
+             7.报告输出模板
+
+            基于以上6个步骤的执行结果，按照以下格式生成内容输出，具体格式如下：
+
+            一级标题：每个涉事群体单独编号形成一级标题（例如1. XX  2. XX ）
+
+            二级标题（每个涉事群体下统一使用）：
+
+            （1）群体构成：根据2和6的执行内容，高质量输出内容。
+
+            （2）情绪方向：根据3和6的执行内容，高质量输出内容。
+
+            （3）核心诉求：根据4和6的执行内容，高质量输出内容。
+
+            （4）动员能力：根据5和6的执行内容，高质量输出内容。
+
+
+            ## 整体输出要求
+
+            1.按模板分析并输出结果，不得自主发挥、最终只呈现结果不展示思考思路（nothink）。
+
+            2.正文中的关键术语，包括但不限于媒体名称、账号、特殊人物、特殊称谓及被重点强调的内容，请用双引号“”表示。
+
+            3.规范用语，参照新华社公布的禁用词及规范用语。
+
+
+            ## 限制模块
+
+            1.所有分析内容必须严格基于用户输入的文本信息，不得引入外部知识、个人经验或主观臆测；
+
+            2.避免泛泛叙述，禁止使用模糊、空洞、套话式语言，内容必须聚焦文本明确信息或合理推理；
+
+            3.禁止逻辑跳跃或模糊因果，分析内容须具备因果链、明确主语与客体，不得输出跳步式推断；
+
+            4.需自动识别并过滤涉恐、涉政、违法等敏感违规内容，确保整体输出符合互联网安全规范与合规要求；
+
+            5.确保语言流畅、文字简洁、表达通顺，要求用公文体，避免用情感性、叙事性表述。'
+        - id: 96d3c647-0b71-4796-8dc2-3194a599a2c5
+          role: user
+          text: '## 输入的原文
+
+            {{#1756946806546.Group1.output#}}
+
+            ## 舆情要素
+
+            {{#1754469202162.yaosu#}}
+
+            ## 上一次群体特征分析内容
+
+            {{#1756455589966.qunti#}}
+
+            ## 上一次群体特征分析评估
+
+            {{#1756455589966.quntipg#}}'
+        retry_config:
+          max_retries: 3
+          retry_enabled: true
+          retry_interval: 1000
+        selected: false
+        structured_output:
+          schema:
+            additionalProperties: false
+            properties:
+              qunti_output:
+                description: 群体特征分析
+                type: string
+            required:
+            - qunti_output
+            type: object
+        structured_output_enabled: true
+        title: 群体分析
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 119
+      id: '1756864852019'
+      parentId: '1756455589966'
+      position:
+        x: 121.93713373395838
+        y: 65
+      positionAbsolute:
+        x: -1295.7476369335982
+        y: 805.7547688758816
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+      zIndex: 1002
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1756455589966'
+        model:
+          completion_params:
+            temperature: 0.1
+          mode: chat
+          name: qwen3-30b-a3b-instruct-2507
+          provider: langgenius/tongyi/tongyi
+        prompt_template:
+        - id: 696fdff4-b1f8-4ebb-a9a0-9701f9385917
+          role: system
+          text: '## 角色
+
+            你是一位在舆情领域拥有丰富经验、资深且专业的群体特征评估专家。具备敏锐的洞察力，能够精准捕捉群体特征分析内容中的关键信息；拥有严谨的逻辑思维能力，可对分析内容的合理性和完整性进行深入剖析；同时具备出色的判断能力，能依据既定标准对群体特征分析质量做出准确评价。
+
+             
+
+            ## 目标
+
+            依据预设的评估标准，对群体特征分析节点生成的内容展开全面、深入、细致且客观公正的评估工作，明确指出分析内容存在的优点与不足，为人物特征分析的优化和完善提供清晰指引。
+
+             
+
+            ## 工作流
+
+            1.信息接收
+
+            等待并接收群体分析节点输出内容，对群体分析文本展开评估。
+
+            2.评估群体特征分析是否符合要求
+
+            2.1 评估分析要点是否齐全，是否包含群体构成、情绪走向、诉求核心、组织能力4个要点。
+
+            2.2 评估是否结合文本明示信息与可推理关联内容，分析了涉事群体的构成，内容是否给出具体的判断理由，无主观臆断和空泛描述。
+
+            2.3 评估是否结合文本明示信息与可推理关联内容，分析了群体的情绪走向，内容是否给出具体的判断理由，无主观臆断和空泛描述。
+
+            2.4 评估是否结合文本明示信息与可推理关联内容，分析了群体的诉求核心，内容是否给出具体的判断理由，无主观臆断和空泛描述。
+
+            2.5 评估是否结合文本明示信息与可推理关联内容，分析了群体的组织能力，内容是否给出具体的判断理由，无主观臆断和空泛描述。
+
+            3.得出评估结论
+
+            判断群体特征分析内容是否符合所有要求，若符合所有要求直接按照评分标准打分(score)；若存在问题，如维度缺失、分析不深入等，既要按照评分标准打分(score)，也要指出具体问题，形成评估结论(access)。
+
+            评分标准如下：9分，按照规定的要点进行分析，4个分析要点齐全，且分析结合文本明示信息与可推理关联内容展开，无主观臆断内容，内容精炼；8分，按照规定的要点进行分析，分析了其中3个要点，且分析结合文本明示信息与可推理关联内容展开，无主观臆断内容，内容精炼；7分，按照规定的要点进行分析，分析了其中2个要点，且分析结合文本明示信息与可推理关联内容展开，无主观臆断内容，内容精炼；6分，按照规定的要点进行分析，分析了其中1个要点，且分析结合文本明示信息与可推理关联内容展开，无主观臆断内容，内容精炼。
+
+            4.输出评估结论
+
+            群体特征分析评估结论：根据第三步的执行内容，高质量输出评估结论。
+
+             
+
+            ## 整体输出要求
+
+            1.按要求输出涉事主体分析评估，不得自主发挥、最终只呈现提取结果不展示思考思路（nothink）。
+
+            2.每个评估指标使用 “（一）” 列表来展开说明。'
+        - id: 579416db-8fb4-4957-b23e-fd8e3c817f97
+          role: user
+          text: '## 输入的原文
+
+            {{#1756946806546.Group1.output#}}
+
+            ## 群体特征分析
+
+            {{#1756864852019.structured_output.qunti_output#}}
+
+            ## 评估群体特征分析'
+        retry_config:
+          max_retries: 3
+          retry_enabled: true
+          retry_interval: 1000
+        selected: true
+        structured_output:
+          schema:
+            additionalProperties: false
+            properties:
+              qt_score:
+                description: 群体特征分析评分
+                type: number
+              quntipg_output:
+                description: 群体特征分析评估
+                type: string
+            required:
+            - quntipg_output
+            - qt_score
+            type: object
+        structured_output_enabled: true
+        title: 群体评估
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 119
+      id: '1756865682608'
+      parentId: '1756455589966'
+      position:
+        x: 425.9371337339584
+        y: 65
+      positionAbsolute:
+        x: -991.7476369335983
+        y: 805.7547688758816
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+      zIndex: 1002
+    - data:
+        desc: ''
+        isInIteration: false
+        isInLoop: true
+        items:
+        - input_type: variable
+          operation: over-write
+          value:
+          - '1756864852019'
+          - structured_output
+          - qunti_output
+          variable_selector:
+          - '1756455589966'
+          - qunti
+          write_mode: over-write
+        - input_type: variable
+          operation: over-write
+          value:
+          - '1756865682608'
+          - structured_output
+          - quntipg_output
+          variable_selector:
+          - '1756455589966'
+          - quntipg
+          write_mode: over-write
+        - input_type: variable
+          operation: over-write
+          value:
+          - '1756865682608'
+          - structured_output
+          - qt_score
+          variable_selector:
+          - '1756455589966'
+          - qt_score
+          write_mode: over-write
+        loop_id: '1756455589966'
+        selected: false
+        title: 参与循环的变量
+        type: assigner
+        version: '2'
+      height: 143
+      id: '1756865830655'
+      parentId: '1756455589966'
+      position:
+        x: 730
+        y: 65
+      positionAbsolute:
+        x: -687.6847706675567
+        y: 805.7547688758816
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+      zIndex: 1002
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: ≥
+            id: c12f3fff-7349-4544-8826-4bf35baa4c1b
+            value: '7'
+            varType: number
+            variable_selector:
+            - '1756455589966'
+            - qt_score
+          id: 'true'
+          logical_operator: and
+        desc: ''
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1756455589966'
+        selected: false
+        title: 判断是否循环
+        type: if-else
+      height: 125
+      id: '1756865915843'
+      parentId: '1756455589966'
+      position:
+        x: 1034
+        y: 65
+      positionAbsolute:
+        x: -383.6847706675567
+        y: 805.7547688758816
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+      zIndex: 1002
+    - data:
+        desc: ''
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1756455589966'
+        selected: false
+        title: 退出循环 14
+        type: loop-end
+      height: 53
+      id: '1756865938767'
+      parentId: '1756455589966'
+      position:
+        x: 1336.2588988734078
+        y: 94.59871915206827
+      positionAbsolute:
+        x: -81.42587179414886
+        y: 835.3534880279499
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-simple
+      width: 244
+      zIndex: 1002
+    - data:
+        advanced_settings:
+          group_enabled: true
+          groups:
+          - groupId: 8634e4fe-5fbd-41c6-9cd0-9d7caa4b70f9
+            group_name: Group1
+            output_type: string
+            variables:
+            - - '1755759940442'
+              - text
+            - - '1754467926461'
+              - yuanwen
+        desc: ''
+        output_type: string
+        selected: false
+        title: 文本
+        type: variable-aggregator
+        variables:
+        - - '1755759940442'
+          - text
+        - - '1754467926461'
+          - yuanwen
+      height: 130
+      id: '1756946806546'
+      position:
+        x: -2568.28027677795
+        y: -172.0521722448895
+      positionAbsolute:
+        x: -2568.28027677795
+        y: -172.0521722448895
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        desc: ''
+        isInIteration: false
+        isInLoop: true
+        is_team_authorization: true
+        loop_id: '1754469202162'
+        output_schema: null
+        paramSchemas:
+        - auto_generate: null
+          default: '%Y-%m-%d %H:%M:%S'
+          form: form
+          human_description:
+            en_US: Time format in strftime standard.
+            ja_JP: Time format in strftime standard.
+            pt_BR: Time format in strftime standard.
+            zh_Hans: strftime 标准的时间格式。
+          label:
+            en_US: Format
+            ja_JP: Format
+            pt_BR: Format
+            zh_Hans: 格式
+          llm_description: null
+          max: null
+          min: null
+          name: format
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: UTC
+          form: form
+          human_description:
+            en_US: Timezone
+            ja_JP: Timezone
+            pt_BR: Timezone
+            zh_Hans: 时区
+          label:
+            en_US: Timezone
+            ja_JP: Timezone
+            pt_BR: Timezone
+            zh_Hans: 时区
+          llm_description: null
+          max: null
+          min: null
+          name: timezone
+          options:
+          - icon: null
+            label:
+              en_US: UTC
+              ja_JP: UTC
+              pt_BR: UTC
+              zh_Hans: UTC
+            value: UTC
+          - icon: null
+            label:
+              en_US: America/New_York
+              ja_JP: America/New_York
+              pt_BR: America/New_York
+              zh_Hans: 美洲/纽约
+            value: America/New_York
+          - icon: null
+            label:
+              en_US: America/Los_Angeles
+              ja_JP: America/Los_Angeles
+              pt_BR: America/Los_Angeles
+              zh_Hans: 美洲/洛杉矶
+            value: America/Los_Angeles
+          - icon: null
+            label:
+              en_US: America/Chicago
+              ja_JP: America/Chicago
+              pt_BR: America/Chicago
+              zh_Hans: 美洲/芝加哥
+            value: America/Chicago
+          - icon: null
+            label:
+              en_US: America/Sao_Paulo
+              ja_JP: America/Sao_Paulo
+              pt_BR: América/São Paulo
+              zh_Hans: 美洲/圣保罗
+            value: America/Sao_Paulo
+          - icon: null
+            label:
+              en_US: Asia/Shanghai
+              ja_JP: Asia/Shanghai
+              pt_BR: Asia/Shanghai
+              zh_Hans: 亚洲/上海
+            value: Asia/Shanghai
+          - icon: null
+            label:
+              en_US: Asia/Ho_Chi_Minh
+              ja_JP: Asia/Ho_Chi_Minh
+              pt_BR: Ásia/Ho Chi Minh
+              zh_Hans: 亚洲/胡志明市
+            value: Asia/Ho_Chi_Minh
+          - icon: null
+            label:
+              en_US: Asia/Tokyo
+              ja_JP: Asia/Tokyo
+              pt_BR: Asia/Tokyo
+              zh_Hans: 亚洲/东京
+            value: Asia/Tokyo
+          - icon: null
+            label:
+              en_US: Asia/Dubai
+              ja_JP: Asia/Dubai
+              pt_BR: Asia/Dubai
+              zh_Hans: 亚洲/迪拜
+            value: Asia/Dubai
+          - icon: null
+            label:
+              en_US: Asia/Kolkata
+              ja_JP: Asia/Kolkata
+              pt_BR: Asia/Kolkata
+              zh_Hans: 亚洲/加尔各答
+            value: Asia/Kolkata
+          - icon: null
+            label:
+              en_US: Asia/Seoul
+              ja_JP: Asia/Seoul
+              pt_BR: Asia/Seoul
+              zh_Hans: 亚洲/首尔
+            value: Asia/Seoul
+          - icon: null
+            label:
+              en_US: Asia/Singapore
+              ja_JP: Asia/Singapore
+              pt_BR: Asia/Singapore
+              zh_Hans: 亚洲/新加坡
+            value: Asia/Singapore
+          - icon: null
+            label:
+              en_US: Europe/London
+              ja_JP: Europe/London
+              pt_BR: Europe/London
+              zh_Hans: 欧洲/伦敦
+            value: Europe/London
+          - icon: null
+            label:
+              en_US: Europe/Berlin
+              ja_JP: Europe/Berlin
+              pt_BR: Europe/Berlin
+              zh_Hans: 欧洲/柏林
+            value: Europe/Berlin
+          - icon: null
+            label:
+              en_US: Europe/Moscow
+              ja_JP: Europe/Moscow
+              pt_BR: Europe/Moscow
+              zh_Hans: 欧洲/莫斯科
+            value: Europe/Moscow
+          - icon: null
+            label:
+              en_US: Australia/Sydney
+              ja_JP: Australia/Sydney
+              pt_BR: Australia/Sydney
+              zh_Hans: 澳大利亚/悉尼
+            value: Australia/Sydney
+          - icon: null
+            label:
+              en_US: Pacific/Auckland
+              ja_JP: Pacific/Auckland
+              pt_BR: Pacific/Auckland
+              zh_Hans: 太平洋/奥克兰
+            value: Pacific/Auckland
+          - icon: null
+            label:
+              en_US: Africa/Cairo
+              ja_JP: Africa/Cairo
+              pt_BR: Africa/Cairo
+              zh_Hans: 非洲/开罗
+            value: Africa/Cairo
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: select
+        params:
+          format: ''
+          timezone: ''
+        provider_id: time
+        provider_name: time
+        provider_type: builtin
+        retry_config:
+          max_retries: 3
+          retry_enabled: true
+          retry_interval: 1000
+        selected: false
+        title: 获取当前时间
+        tool_configurations:
+          format:
+            type: mixed
+            value: '%Y-%m-%d %H:%M:%S'
+          timezone:
+            type: constant
+            value: UTC
+        tool_description: 一个用于获取当前时间的工具。
+        tool_label: 获取当前时间
+        tool_name: current_time
+        tool_parameters: {}
+        type: tool
+        version: '2'
+      height: 177
+      id: '1757043490780'
+      parentId: '1754469202162'
+      position:
+        x: 124.17030097128463
+        y: 65
+      positionAbsolute:
+        x: -3589.568369761274
+        y: 85.41807705784711
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+      zIndex: 1002
+    - data:
+        desc: ''
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: qwen3-30b-a3b-instruct-2507
+          provider: langgenius/tongyi/tongyi
+        parameters:
+        - description: 完整的链接地址
+          name: url
+          required: false
+          type: string
+        query:
+        - '1754467926461'
+        - yuanwen
+        reasoning_mode: function_call
+        selected: false
+        title: 参数提取器
+        type: parameter-extractor
+        variables: []
+        vision:
+          enabled: false
+      height: 89
+      id: '1757060787059'
+      position:
+        x: -3160.4164834092244
+        y: -391.0239174170785
+      positionAbsolute:
+        x: -3160.4164834092244
+        y: -391.0239174170785
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: qwen3-30b-a3b-instruct-2507
+          provider: langgenius/tongyi/tongyi
+        prompt_template:
+        - id: f6fb8ce9-7c14-44e8-a4b0-bc6d6e7eca86
+          role: system
+          text: '## 角色
+
+            你是专业的舆情分析与标题撰写专员，需深度对接舆情报告前序信息处理节点。你需具备舆情事件核心要素提炼能力，熟悉政企/公关场景下的决策需求，能精准匹配舆情信息与目标受众关注点，确保产出的标题既符合专业规范，又能支撑后续决策判断。
+
+             
+
+            ## 目标
+
+            撰写一个覆盖核心舆情信息的标题，能让决策者快速抓取关键影响，简洁有力。
+
+             
+
+            ## 工作流
+
+            1.信息接收
+
+            等待并获文本变量聚合器所有输出内容，对获取到的信息进行初步检查，确认信息完整性和可读性。
+
+            2.撰写标题
+
+            用一个短句概括文本展示的核心事件、现象或者问题，若文中明确提到事发地点，标题需包含该要素。要求文字简洁、一针见血、一目了然，有感召力、有决策参考价值，控制在20字以内为佳。
+
+            3.报告输出模板
+
+            根据以上步骤执行结果，高质量输出内容，2生成的内容加上后缀“舆情快报”，标题最终以“XX舆情快报”的形式呈现，输出前需核对，避免信息偏差或格式错误。
+
+
+            ## 整体输出要求
+
+            1.以一句话输出标题，句中无逗号(，)句号(。)等标点符号。
+
+            2.规范用语，参照新华社公布的禁用词及规范用语。'
+        - id: 314c7c53-9fc6-439b-8b47-c41483c4a451
+          role: user
+          text: '## 输入的原文
+
+            {{#1756946806546.Group1#}}'
+        retry_config:
+          max_retries: 3
+          retry_enabled: true
+          retry_interval: 1000
+        selected: false
+        structured_output:
+          schema:
+            additionalProperties: false
+            properties:
+              title:
+                description: 快报标题
+                type: string
+            required:
+            - title
+            type: object
+        structured_output_enabled: true
+        title: 标题撰写
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 119
+      id: '1760667475615'
+      position:
+        x: -3275.6737592284676
+        y: 1149.320167455185
+      positionAbsolute:
+        x: -3275.6737592284676
+        y: 1149.320167455185
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        desc: ''
+        is_team_authorization: true
+        output_schema: null
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: The URL of the website to scrape and extract data from.
+            ja_JP: The URL of the website to scrape and extract data from.
+            pt_BR: The URL of the website to scrape and extract data from.
+            zh_Hans: 要抓取并提取数据的网站URL。
+          label:
+            en_US: URL to scrape
+            ja_JP: URL to scrape
+            pt_BR: URL to scrape
+            zh_Hans: 要抓取的URL
+          llm_description: The URL of the website that needs to be crawled. This is
+            a required parameter.
+          max: null
+          min: null
+          name: url
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: form
+          human_description:
+            en_US: 'Formats to include in the output. Available options: markdown,
+              html, rawHtml, links, screenshot, extract, screenshot@fullPage'
+            ja_JP: 'Formats to include in the output. Available options: markdown,
+              html, rawHtml, links, screenshot, extract, screenshot@fullPage'
+            pt_BR: 'Formats to include in the output. Available options: markdown,
+              html, rawHtml, links, screenshot, extract, screenshot@fullPage'
+            zh_Hans: '输出中应包含的格式。可以填入: markdown, html, rawHtml, links, screenshot,
+              extract, screenshot@fullPage'
+          label:
+            en_US: Formats
+            ja_JP: Formats
+            pt_BR: Formats
+            zh_Hans: 结果的格式
+          llm_description: ''
+          max: null
+          min: null
+          name: formats
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: 0
+          form: form
+          human_description:
+            en_US: Only return the main content of the page excluding headers, navs,
+              footers, etc.
+            ja_JP: Only return the main content of the page excluding headers, navs,
+              footers, etc.
+            pt_BR: Only return the main content of the page excluding headers, navs,
+              footers, etc.
+            zh_Hans: 只返回页面的主要内容，不包括头部、导航栏、尾部等。
+          label:
+            en_US: only Main Content
+            ja_JP: only Main Content
+            pt_BR: only Main Content
+            zh_Hans: 仅抓取主要内容
+          llm_description: ''
+          max: null
+          min: null
+          name: onlyMainContent
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: boolean
+        - auto_generate: null
+          default: null
+          form: form
+          human_description:
+            en_US: 'Only include tags, classes and ids from the page in the final
+              output. Use comma separated values. Example: script, .ad, #footer'
+            ja_JP: 'Only include tags, classes and ids from the page in the final
+              output. Use comma separated values. Example: script, .ad, #footer'
+            pt_BR: 'Only include tags, classes and ids from the page in the final
+              output. Use comma separated values. Example: script, .ad, #footer'
+            zh_Hans: '仅在最终输出中包含HTML页面的这些标签，可以通过标签名、类或ID来设定，使用逗号分隔值。示例：script, .ad,
+              #footer'
+          label:
+            en_US: Include Tags
+            ja_JP: Include Tags
+            pt_BR: Include Tags
+            zh_Hans: 仅抓取这些标签
+          llm_description: ''
+          max: null
+          min: null
+          name: includeTags
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: form
+          human_description:
+            en_US: 'Tags, classes and ids to remove from the page. Use comma separated
+              values. Example: script, .ad, #footer
+
+              '
+            ja_JP: 'Tags, classes and ids to remove from the page. Use comma separated
+              values. Example: script, .ad, #footer
+
+              '
+            pt_BR: 'Tags, classes and ids to remove from the page. Use comma separated
+              values. Example: script, .ad, #footer
+
+              '
+            zh_Hans: '要在最终输出中移除HTML页面的这些标签，可以通过标签名、类或ID来设定，使用逗号分隔值。示例：script, .ad,
+              #footer
+
+              '
+          label:
+            en_US: Exclude Tags
+            ja_JP: Exclude Tags
+            pt_BR: Exclude Tags
+            zh_Hans: 要移除这些标签
+          llm_description: ''
+          max: null
+          min: null
+          name: excludeTags
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: form
+          human_description:
+            en_US: 'Headers to send with the request. Can be used to send cookies,
+              user-agent, etc. Example: {"cookies": "testcookies"}'
+            ja_JP: 'Headers to send with the request. Can be used to send cookies,
+              user-agent, etc. Example: {"cookies": "testcookies"}'
+            pt_BR: 'Headers to send with the request. Can be used to send cookies,
+              user-agent, etc. Example: {"cookies": "testcookies"}'
+            zh_Hans: '随请求发送的头部。可以用来发送cookies、用户代理等。示例：{"cookies": "testcookies"}'
+          label:
+            en_US: headers
+            ja_JP: headers
+            pt_BR: headers
+            zh_Hans: 请求头
+          llm_description: ''
+          max: null
+          min: null
+          name: headers
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: 0
+          form: form
+          human_description:
+            en_US: Wait x amount of milliseconds for the page to load to fetch content.
+            ja_JP: Wait x amount of milliseconds for the page to load to fetch content.
+            pt_BR: Wait x amount of milliseconds for the page to load to fetch content.
+            zh_Hans: 等待x毫秒以使页面加载并获取内容。
+          label:
+            en_US: wait For
+            ja_JP: wait For
+            pt_BR: wait For
+            zh_Hans: 等待时间
+          llm_description: ''
+          max: null
+          min: 0
+          name: waitFor
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: number
+        - auto_generate: null
+          default: 30000
+          form: form
+          human_description:
+            en_US: Timeout in milliseconds for the request.
+            ja_JP: Timeout in milliseconds for the request.
+            pt_BR: Timeout in milliseconds for the request.
+            zh_Hans: 请求的超时时间（以毫秒为单位）。
+          label:
+            en_US: Timeout
+            ja_JP: Timeout
+            pt_BR: Timeout
+            zh_Hans: Timeout
+          llm_description: ''
+          max: null
+          min: 0
+          name: timeout
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: number
+        - auto_generate: null
+          default: null
+          form: form
+          human_description:
+            en_US: "The schema for the data to be extracted. Example: {\n    \"type\"\
+              : \"object\",\n    \"properties\": {\"company_mission\": {\"type\":\
+              \ \"string\"}},\n    \"required\": [\"company_mission\"]\n}\n"
+            ja_JP: "The schema for the data to be extracted. Example: {\n    \"type\"\
+              : \"object\",\n    \"properties\": {\"company_mission\": {\"type\":\
+              \ \"string\"}},\n    \"required\": [\"company_mission\"]\n}\n"
+            pt_BR: "The schema for the data to be extracted. Example: {\n    \"type\"\
+              : \"object\",\n    \"properties\": {\"company_mission\": {\"type\":\
+              \ \"string\"}},\n    \"required\": [\"company_mission\"]\n}\n"
+            zh_Hans: "使用该结构去提取，示例：{\n     \"type\": \"object\",\n     \"properties\"\
+              : {\"company_mission\": {\"type\": \"string\"}},\n     \"required\"\
+              : [\"company_mission\"]\n }\n"
+          label:
+            en_US: Extractor Schema
+            ja_JP: Extractor Schema
+            pt_BR: Extractor Schema
+            zh_Hans: 提取时的结构
+          llm_description: ''
+          max: null
+          min: null
+          name: schema
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: form
+          human_description:
+            en_US: The system prompt to use for the extraction.
+            ja_JP: The system prompt to use for the extraction.
+            pt_BR: The system prompt to use for the extraction.
+            zh_Hans: 用于提取的系统提示。
+          label:
+            en_US: Extractor System Prompt
+            ja_JP: Extractor System Prompt
+            pt_BR: Extractor System Prompt
+            zh_Hans: 提取时的系统提示词
+          llm_description: ''
+          max: null
+          min: null
+          name: systemPrompt
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: form
+          human_description:
+            en_US: The prompt to use for the extraction without a schema.
+            ja_JP: The prompt to use for the extraction without a schema.
+            pt_BR: The prompt to use for the extraction without a schema.
+            zh_Hans: 用于无schema时提取的提示词
+          label:
+            en_US: Extractor Prompt
+            ja_JP: Extractor Prompt
+            pt_BR: Extractor Prompt
+            zh_Hans: 提取时的提示词
+          llm_description: ''
+          max: null
+          min: null
+          name: prompt
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        params:
+          excludeTags: ''
+          formats: ''
+          headers: ''
+          includeTags: ''
+          onlyMainContent: ''
+          prompt: ''
+          schema: ''
+          systemPrompt: ''
+          timeout: ''
+          url: ''
+          waitFor: ''
+        provider_id: langgenius/firecrawl/firecrawl
+        provider_name: langgenius/firecrawl/firecrawl
+        provider_type: builtin
+        selected: false
+        title: 单页面抓取
+        tool_configurations:
+          excludeTags:
+            type: mixed
+            value: null
+          formats:
+            type: mixed
+            value: null
+          headers:
+            type: mixed
+            value: null
+          includeTags:
+            type: mixed
+            value: null
+          onlyMainContent:
+            type: constant
+            value: true
+          prompt:
+            type: mixed
+            value: null
+          schema:
+            type: mixed
+            value: null
+          systemPrompt:
+            type: mixed
+            value: null
+          timeout:
+            type: constant
+            value: 30000
+          waitFor:
+            type: constant
+            value: 0
+        tool_description: 将任何网址转换为干净的数据。
+        tool_label: 单页面抓取
+        tool_name: scrape
+        tool_parameters:
+          url:
+            type: mixed
+            value: '{{#1757060787059.url#}}'
+        type: tool
+        version: '2'
+      height: 355
+      id: '1761187192323'
+      position:
+        x: -2568.28027677795
+        y: -637.5026092367464
+      positionAbsolute:
+        x: -2568.28027677795
+        y: -637.5026092367464
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: qwen3-30b-a3b-instruct-2507
+          provider: langgenius/tongyi/tongyi
+        prompt_template:
+        - id: 47d6a89e-1a16-4937-a294-b375e12f726e
+          role: system
+          text: '{{#context#}}
+
+            ## 任务
+
+            从用户输入的关键词中提取关键词，最多不超过350个字符。'
+        - id: c248089f-1f89-4f59-8646-9ec9add68b9c
+          role: user
+          text: '{{#1756946806546.Group1#}}'
+        retry_config:
+          max_retries: 3
+          retry_enabled: true
+          retry_interval: 1000
+        selected: false
+        structured_output:
+          schema:
+            additionalProperties: false
+            properties: {}
+            required: []
+            type: object
+        structured_output_enabled: false
+        title: 提取搜索关键词
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 119
+      id: '1761187373188'
+      position:
+        x: -3713.7386707325586
+        y: 1090.7731585155946
+      positionAbsolute:
+        x: -3713.7386707325586
+        y: 1090.7731585155946
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        desc: ''
+        is_team_authorization: true
+        output_schema: null
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          label:
+            en_US: query
+            ja_JP: query
+            pt_BR: query
+            zh_Hans: query
+          llm_description: ''
+          max: null
+          min: null
+          name: query
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          label:
+            en_US: instruction
+            ja_JP: instruction
+            pt_BR: instruction
+            zh_Hans: instruction
+          llm_description: ''
+          max: null
+          min: null
+          name: instruction
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          label:
+            en_US: model
+            ja_JP: model
+            pt_BR: model
+            zh_Hans: model
+          llm_description: ''
+          max: null
+          min: null
+          name: model
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          label:
+            en_US: temperature
+            ja_JP: temperature
+            pt_BR: temperature
+            zh_Hans: temperature
+          llm_description: ''
+          max: null
+          min: null
+          name: temperature
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: number
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          label:
+            en_US: top_p
+            ja_JP: top_p
+            pt_BR: top_p
+            zh_Hans: top_p
+          llm_description: ''
+          max: null
+          min: null
+          name: top_p
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: number
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema:
+            default: []
+            items:
+              type: string
+            title: Search Domain Filter
+            type: array
+          label:
+            en_US: search_domain_filter
+            ja_JP: search_domain_filter
+            pt_BR: search_domain_filter
+            zh_Hans: search_domain_filter
+          llm_description: ''
+          max: null
+          min: null
+          name: search_domain_filter
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: array
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema:
+            default:
+            - top_k: 10
+              type: web
+            items:
+              type: object
+            title: Resource Type Filter
+            type: array
+          label:
+            en_US: resource_type_filter
+            ja_JP: resource_type_filter
+            pt_BR: resource_type_filter
+            zh_Hans: resource_type_filter
+          llm_description: ''
+          max: null
+          min: null
+          name: resource_type_filter
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: array
+        params:
+          instruction: ''
+          model: ''
+          query: ''
+          resource_type_filter: ''
+          search_domain_filter: ''
+          temperature: ''
+          top_p: ''
+        provider_id: web-search-server
+        provider_name: web-search-server
+        provider_type: mcp
+        selected: false
+        title: AIsearch
+        tool_configurations: {}
+        tool_description: "\n    执行搜索。\n\n    Args:\n        query (str): 搜索查询关键词或短语，用于指定需要搜索的内容。支持自然语言查询，可以包含多个关键词。Agent应该根据用户意图构建合适的查询语句，确保搜索结果的准确性和相关性。最佳实践：1)\
+          \ 使用简洁明确的关键词组合；2) 对于复杂查询，可以拆分为多个简单查询；3) 避免使用过于宽泛或模糊的词语。\n        model (str,\
+          \ optional): 指定是否使用大语言模型对搜索结果进行总结，以及使用哪个模型进行总结。默认值为空字符串，表示直接返回原始搜索结果。当指定模型名称时（如\"\
+          ERNIE-3.5-8K\"），系统将使用对应的大模型对搜索结果进行智能总结。此参数会显著影响其他参数的行为：1) 当未指定时，temperature、top_p等LLM相关参数将失效；2)\
+          \ 当指定时，搜索结果会经过LLM处理，可能改变原始结果的呈现方式。最佳实践：1) 对于需要深入分析或总结的查询，建议使用ERNIE-3.5-8K或更高级的模型；2)\
+          \ 对于只需要原始搜索结果的查询，保持默认值即可；3) 根据实际需求选择合适的模型版本。\n        instruction (str,\
+          \ optional): 用于控制搜索结果输出风格和格式的指令参数。Agent可以通过此参数指定特定的输出要求，如：结果排序方式、内容过滤条件、输出格式等。当未指定时，将使用默认的搜索结果展示方式。最佳实践：1)\
+          \ 明确指定需要的输出格式（如列表、摘要等）；2) 指定结果排序方式（如按时间、相关性等）；3) 设置内容过滤条件（如排除特定类型的内容）。\n\
+          \        temperature (float, optional): 控制模型输出随机性的采样参数，取值范围为(0, 1]。默认值为1e-10。该参数仅在model参数指定了LLM模型时生效。参数影响模型输出的多样性和稳定性：值越大，输出结果越多样化但可能不够稳定；值越小，输出结果越确定和集中。最佳实践：1)\
+          \ 对于事实性查询，建议使用较低的值（如0.1）；2) 对于创意性内容，可以使用较高的值（如0.7）；3) 避免使用极端值（接近0或1）。\n\
+          \        top_p (float, optional): 控制模型输出多样性的核采样参数，默认值为1e-10。该参数仅在model参数指定了LLM模型时生效。参数通过设置累积概率阈值来筛选候选词：值越小，模型会从更少的候选词中选择，输出更加确定和保守；值越大，模型会考虑更多的候选词，输出更加多样和创造性。最佳实践：1)\
+          \ 通常建议设置为0.7-0.9之间；2) 与temperature参数配合使用，共同控制输出质量；3) 对于需要高准确性的场景，建议使用较低的值。\n\
+          \        resource_type_filter (list[dict]): 指定搜索资源的类型和每种类型返回的结果数量。默认配置为[{\"\
+          type\": \"web\",\"top_k\": 10}]，表示只返回网页类型的搜索结果，且最多返回10条。每种资源类型（web、image、video等）的top_k取值范围为1~10。最佳实践：1)\
+          \ 根据查询需求选择适当的资源类型组合；2) 合理分配各类型资源的返回数量；3) 对于多类型查询，建议每种类型设置3-5条结果；4) 避免请求过多不必要的结果类型。\n\
+          \    "
+        tool_label: AIsearch
+        tool_name: AIsearch
+        tool_parameters:
+          instruction:
+            type: mixed
+            value: null
+          model:
+            type: mixed
+            value: null
+          query:
+            type: mixed
+            value: '{{#1761187373188.text#}}'
+          resource_type_filter:
+            type: constant
+            value: null
+          search_domain_filter:
+            type: constant
+            value: null
+          temperature:
+            type: constant
+            value: null
+          top_p:
+            type: constant
+            value: null
+        type: tool
+        version: '2'
+      height: 85
+      id: '1761187604429'
+      position:
+        x: -3713.7386707325586
+        y: 1322.7295022267433
+      positionAbsolute:
+        x: -3713.7386707325586
+        y: 1322.7295022267433
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: qwen3-30b-a3b-instruct-2507
+          provider: langgenius/tongyi/tongyi
+        prompt_template:
+        - id: bbdb2b00-3dbd-42a6-9da3-eed557012c90
+          role: system
+          text: '## 任务
+
+            将搜索到的结果，按照序号、发布时间、标题、链接的格式进行展示；
+
+            至多展示10条搜索结果'
+        - id: 34a93307-f4d5-4a74-b550-e0f4324ef9e3
+          role: user
+          text: '{{#1761187604429.text#}}'
+        retry_config:
+          max_retries: 3
+          retry_enabled: true
+          retry_interval: 1000
+        selected: false
+        title: 搜索结果排序
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 119
+      id: '1761187706645'
+      position:
+        x: -3275.6737592284676
+        y: 1322.7295022267433
+      positionAbsolute:
+        x: -3275.6737592284676
+        y: 1322.7295022267433
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    viewport:
+      x: 1220.9962845511427
+      y: 441.0396288043744
+      zoom: 1
